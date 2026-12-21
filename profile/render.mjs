@@ -981,7 +981,6 @@ function buildProjectsHeading(t) {
 function buildConnectHeading(t) {
   const W = 1280;
   const paras = [
-    "I'm interested in cybersecurity research, penetration testing, reverse engineering, security engineering, system administration, technical troubleshooting, and developing practical security solutions.",
     "I'm always open to collaborating on meaningful cybersecurity projects, CTF development, research, technical experimentation, and security tool development.",
   ];
   const lines = [];
