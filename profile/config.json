@@ -154,7 +154,7 @@
       },
       {
         "name": "Hydra",
-        "logo": "profile/logos/hydra.svg"
+        "icon": "hydra"
       },
       {
         "name": "Aircrack-ng",
