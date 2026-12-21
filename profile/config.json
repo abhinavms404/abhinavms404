@@ -59,7 +59,9 @@
       {
         "name": "PowerShell",
         "abbr": "PS"
-      },
+      }
+    ],
+    "web-dev": [
       {
         "name": "HTML5",
         "icon": "html5"
@@ -67,9 +69,29 @@
       {
         "name": "CSS3",
         "abbr": "CSS"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "javascript"
+      },
+      {
+        "name": "Django",
+        "icon": "django"
+      },
+      {
+        "name": "REST APIs",
+        "abbr": "API"
+      },
+      {
+        "name": "Git",
+        "icon": "git"
+      },
+      {
+        "name": "GitHub",
+        "icon": "github"
       }
     ],
-    "tools": [
+    "network-security": [
       {
         "name": "Nmap",
         "icon": "nmap"
@@ -109,7 +131,9 @@
       {
         "name": "NetExec",
         "abbr": "NX"
-      },
+      }
+    ],
+    "active-directory": [
       {
         "name": "Active Directory",
         "abbr": "AD"
@@ -139,6 +163,12 @@
         "abbr": "GP"
       },
       {
+        "name": "Windows Domain Enumeration",
+        "abbr": "WD"
+      }
+    ],
+    "android-re": [
+      {
         "name": "Ghidra",
         "icon": "ghidra"
       },
@@ -158,6 +188,20 @@
         "name": "Genymotion",
         "abbr": "GE"
       },
+      {
+        "name": "APK Analysis",
+        "abbr": "APK"
+      },
+      {
+        "name": "Static & Dynamic Analysis",
+        "abbr": "SD"
+      },
+      {
+        "name": "Android Application Security",
+        "abbr": "AS"
+      }
+    ],
+    "soc-siem": [
       {
         "name": "Splunk",
         "icon": "splunk"
@@ -179,6 +223,28 @@
         "abbr": "SO"
       },
       {
+        "name": "SIEM Log Analysis",
+        "abbr": "SI"
+      },
+      {
+        "name": "Threat Detection",
+        "abbr": "TD"
+      },
+      {
+        "name": "Network Traffic Analysis",
+        "abbr": "NT"
+      },
+      {
+        "name": "Incident Investigation",
+        "abbr": "II"
+      },
+      {
+        "name": "Threat Intelligence",
+        "abbr": "TI"
+      }
+    ],
+    "os-dev": [
+      {
         "name": "Kali Linux",
         "icon": "kalilinux"
       },
@@ -193,6 +259,22 @@
       {
         "name": "Ubuntu",
         "icon": "ubuntu"
+      },
+      {
+        "name": "Linux Administration",
+        "abbr": "LX"
+      },
+      {
+        "name": "Bash Terminal",
+        "icon": "gnubash"
+      },
+      {
+        "name": "Zsh",
+        "icon": "zsh"
+      },
+      {
+        "name": "Git & GitHub",
+        "abbr": "GH"
       },
       {
         "name": "VirtualBox",
@@ -225,22 +307,74 @@
       {
         "name": "APT",
         "abbr": "APT"
+      }
+    ],
+    "sysadmin": [
+      {
+        "name": "Linux & Windows Troubleshooting",
+        "abbr": "LT"
       },
       {
-        "name": "n8n",
+        "name": "OS Installation & Configuration",
+        "abbr": "OS"
+      },
+      {
+        "name": "Software Installation & Configuration",
+        "abbr": "SW"
+      },
+      {
+        "name": "Application Error Resolution",
+        "abbr": "AE"
+      },
+      {
+        "name": "Package & Dependency Management",
+        "abbr": "PK"
+      },
+      {
+        "name": "Bootloader & Boot Recovery",
+        "abbr": "BL"
+      },
+      {
+        "name": "Driver & Hardware Compatibility",
+        "abbr": "DR"
+      },
+      {
+        "name": "Network Connectivity Troubleshooting",
+        "abbr": "NC"
+      },
+      {
+        "name": "Virtual Machine Troubleshooting",
+        "abbr": "VM"
+      },
+      {
+        "name": "System Diagnostics & Maintenance",
+        "abbr": "MG"
+      }
+    ],
+    "automation": [
+      {
+        "name": "Python Automation",
+        "icon": "python"
+      },
+      {
+        "name": "n8n Workflow Automation",
         "icon": "n8n"
       },
       {
-        "name": "Django",
-        "icon": "django"
+        "name": "Custom Security Utilities",
+        "abbr": "CU"
       },
       {
-        "name": "Git",
-        "icon": "git"
+        "name": "Security Lab Development",
+        "abbr": "SL"
       },
       {
-        "name": "GitHub",
-        "icon": "github"
+        "name": "CTF Challenge Development",
+        "abbr": "CT"
+      },
+      {
+        "name": "Technical Research & Experimentation",
+        "abbr": "TR"
       }
     ]
   },

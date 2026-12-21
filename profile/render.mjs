@@ -1365,8 +1365,9 @@ for (const themeName of ['light', 'dark']) {
   const built = {
     header: buildHeader(t, themeName, photo, photoAlt),
     about: buildAbout(t),
-    'stack-languages': buildStack(t, 'languages'),
-    'stack-tools': buildStack(t, 'tools'),
+    ...Object.fromEntries(
+      Object.entries(Array.isArray(config.stack) ? { stack: config.stack } : (config.stack || {})).map(([g, list]) => [`stack-${g}`, buildStack(t, g, list)])
+    ),
     stats: buildStats(t),
     languages: buildLanguages(t),
     streak: buildStreak(t),
