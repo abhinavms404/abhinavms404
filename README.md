@@ -242,34 +242,7 @@ My interests span offensive security, network security, Active Directory, Androi
 
 # 06 / PROFESSIONAL EXPERIENCE
 
-## `$ cat experience.txt`
-
-### Offenso Hackers Academy
-
-**Research & Development (R&D) Team Member**
-
-November 2025 – July 2026
-
-- Participated in cybersecurity research and development activities.
-- Worked on security labs and vulnerable environments.
-- Developed and tested CTF challenges.
-- Explored reverse engineering, OSINT, and malware analysis.
-- Contributed to technical projects and research initiatives.
-- Supported cybersecurity events and student innovation activities.
-- Collaborated on security research and experimental projects.
-
-**Cybersecurity Researcher / Trainer**
-
-July 2026 – October 2026
-
-- Conducted practical cybersecurity training sessions.
-- Mentored students in networking, penetration testing, and security concepts.
-- Delivered technical sessions on API security and Active Directory.
-- Guided students through practical security labs and assignments.
-- Supported hands-on learning and technical problem-solving.
-- Assisted students with technical troubleshooting and lab environments.
-
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/experience.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/experience.svg"><img width="100%" alt="Experience — Kali terminal running cat experience.txt" src="profile/cards/light/experience.svg"></picture></p>
 
 # 07 / FEATURED PROJECTS & RESEARCH
 

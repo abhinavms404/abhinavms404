@@ -999,7 +999,7 @@ function buildConnectHeading(t) {
   return { w: W, h: H, body: parts.join('') };
 }
 
-function buildEducationTerminal(t) {
+function terminalCard(t, lines) {
   const W = 1280;
   const x0 = 34;
   const y0 = 30;
@@ -1007,6 +1007,34 @@ function buildEducationTerminal(t) {
   const fs = 17;
   const lh = 26;
   const pad = 24;
+  const titleH = 36;
+  const firstY = y0 + titleH + 26;
+  const lastY = firstY + (lines.length - 1) * lh;
+  const wh = lastY + 22 - y0;
+  const H = lastY + 22 + 30;
+  const parts = [frame(W, H, t)];
+  parts.push(`<rect x="${x0}" y="${y0}" width="${ww}" height="${N(wh)}" rx="14" fill="#0B0F14" stroke="#243041" stroke-width="1.5"/>`);
+  parts.push(`<line x1="${x0}" y1="${y0 + titleH}" x2="${x0 + ww}" y2="${y0 + titleH}" stroke="#243041" stroke-width="1.5"/>`);
+  ['#FF5F56', '#FFBD2E', '#27C93F'].forEach((c, i) => {
+    parts.push(`<circle cx="${x0 + 24 + i * 20}" cy="${y0 + titleH / 2}" r="5.5" fill="${c}"/>`);
+  });
+  parts.push(T(x0 + ww / 2, y0 + 23, 'Matrix@Abhinav: ~', 14, '#8B949E', { anchor: 'middle' }));
+  lines.forEach((segs, i) => {
+    if (!segs) return;
+    const y = firstY + i * lh;
+    let x = x0 + pad;
+    for (const [txt, fill, weight] of segs) {
+      parts.push(T(x, y, txt, fs, fill, { weight, cls: `f ${dc(80 + i * 45)}` }));
+      x += tw(txt, fs);
+    }
+    if (i === lines.length - 1) {
+      parts.push(`<rect x="${N(x + 8)}" y="${N(y - 15)}" width="10" height="19" rx="1.5" fill="#3FB950" class="blink"/>`);
+    }
+  });
+  return { w: W, h: H, body: parts.join('') };
+}
+
+function buildEducationTerminal(t) {
   const G = '#3FB950';
   const B = '#58A6FF';
   const Wt = '#E6EDF3';
@@ -1014,7 +1042,7 @@ function buildEducationTerminal(t) {
   const Dim = '#6E7681';
   const lines = [];
   const badge = (b) => `[${b}]`.padEnd(7);
-  lines.push([['abhinav@kali', G, 700], [':~$ ', Mu, 400], ['cat education.txt', Wt, 400]]);
+  lines.push([['Matrix@Abhinav', G, 700], [':~$ ', Mu, 400], ['cat education.txt', Wt, 400]]);
   lines.push(null);
   const deg = (b, title, school, meta, metaFill) => {
     lines.push([[badge(b), B, 700], [title, Wt, 700]]);
@@ -1027,33 +1055,46 @@ function buildEducationTerminal(t) {
   lines.push(null);
   deg('DCA', 'Diploma in Computer Applications', '', '2020 - 2021');
   lines.push(null);
-  lines.push([['abhinav@kali', G, 700], [':~$', Mu, 400]]);
+  lines.push([['Matrix@Abhinav', G, 700], [':~$', Mu, 400]]);
+  return terminalCard(t, lines);
+}
 
-  const titleH = 36;
-  const firstY = y0 + titleH + 26;
-  const lastY = firstY + (lines.length - 1) * lh;
-  const wh = lastY + 22 - y0;
-  const H = lastY + 22 + 30;
-  const parts = [frame(W, H, t)];
-  parts.push(`<rect x="${x0}" y="${y0}" width="${ww}" height="${N(wh)}" rx="14" fill="#0B0F14" stroke="#243041" stroke-width="1.5"/>`);
-  parts.push(`<line x1="${x0}" y1="${y0 + titleH}" x2="${x0 + ww}" y2="${y0 + titleH}" stroke="#243041" stroke-width="1.5"/>`);
-  ['#FF5F56', '#FFBD2E', '#27C93F'].forEach((c, i) => {
-    parts.push(`<circle cx="${x0 + 24 + i * 20}" cy="${y0 + titleH / 2}" r="5.5" fill="${c}"/>`);
-  });
-  parts.push(T(x0 + ww / 2, y0 + 23, 'abhinav@kali: ~', 14, Mu, { anchor: 'middle' }));
-  lines.forEach((segs, i) => {
-    if (!segs) return;
-    const y = firstY + i * lh;
-    let x = x0 + pad;
-    for (const [txt, fill, weight] of segs) {
-      parts.push(T(x, y, txt, fs, fill, { weight, cls: `f ${dc(80 + i * 45)}` }));
-      x += tw(txt, fs);
-    }
-    if (i === lines.length - 1) {
-      parts.push(`<rect x="${N(x + 8)}" y="${N(y - 15)}" width="10" height="19" rx="1.5" fill="${G}" class="blink"/>`);
-    }
-  });
-  return { w: W, h: H, body: parts.join('') };
+function buildExperienceTerminal(t) {
+  const G = '#3FB950';
+  const B = '#58A6FF';
+  const Wt = '#E6EDF3';
+  const Mu = '#8B949E';
+  const Dim = '#6E7681';
+  const lines = [];
+  lines.push([['Matrix@Abhinav', G, 700], [':~$ ', Mu, 400], ['cat experience.txt', Wt, 400]]);
+  lines.push(null);
+  lines.push([['Offenso Hackers Academy', Wt, 700]]);
+  const role = (title, dates, bullets) => {
+    lines.push([['> ', G, 700], [title, B, 700]]);
+    lines.push([['  ', Mu, 400], [dates, Dim, 400]]);
+    for (const b of bullets) lines.push([['  - ', Mu, 400], [b, Mu, 400]]);
+  };
+  role('Research & Development (R&D) Team Member', 'November 2025 - July 2026', [
+    'Participated in cybersecurity research and development activities.',
+    'Worked on security labs and vulnerable environments.',
+    'Developed and tested CTF challenges.',
+    'Explored reverse engineering, OSINT, and malware analysis.',
+    'Contributed to technical projects and research initiatives.',
+    'Supported cybersecurity events and student innovation activities.',
+    'Collaborated on security research and experimental projects.',
+  ]);
+  lines.push(null);
+  role('Cybersecurity Researcher / Trainer', 'July 2026 - October 2026', [
+    'Conducted practical cybersecurity training sessions.',
+    'Mentored students in networking, penetration testing, and security concepts.',
+    'Delivered technical sessions on API security and Active Directory.',
+    'Guided students through practical security labs and assignments.',
+    'Supported hands-on learning and technical problem-solving.',
+    'Assisted students with technical troubleshooting and lab environments.',
+  ]);
+  lines.push(null);
+  lines.push([['Matrix@Abhinav', G, 700], [':~$', Mu, 400]]);
+  return terminalCard(t, lines);
 }
 
 function buildMotto(t) {
@@ -1347,6 +1388,7 @@ function buildReadme(forceTheme, base) {
     );
   }
   rows.push(row(img('education', 'Education \u2014 Kali terminal output of cat education.txt', 100)));
+  rows.push(row(img('experience', 'Experience \u2014 Kali terminal output of cat experience.txt', 100)));
   rows.push(row(img('motto', 'Always learning. Always building. Always investigating.', 100)));
   rows.push(row(img('footer', 'git push origin main \u2014 everything up-to-date', 100)));
   return `<!-- Generated by profile/render.mjs \u2014 edit profile/config.json and let the workflow rebuild. -->\n${rows.join('\n\n')}\n`;
@@ -1539,6 +1581,7 @@ for (const themeName of ['light', 'dark']) {
     streak: buildStreak(t),
     'projects-heading': buildProjectsHeading(t),
     education: buildEducationTerminal(t),
+    experience: buildExperienceTerminal(t),
     motto: buildMotto(t),
   };
   (config.projects || []).forEach((p, i) => {
