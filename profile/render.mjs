@@ -28,39 +28,126 @@ const data = fetched || sampleData();
 /* themes                                                              */
 /* ------------------------------------------------------------------ */
 
+const PALETTE_CYCLE = config.paletteCycleSeconds ?? 240;
+const START_PALETTE = process.env.PALETTE === 'gold' ? 'gold' : 'pink';
+const OTHER_PALETTE = START_PALETTE === 'gold' ? 'pink' : 'gold';
+
+const PALETTES = {
+  pink: {
+    light: {
+      card: '#FFF7FB',
+      border: '#F3D1E2',
+      text: '#2B0B1D',
+      muted: '#8B5A75',
+      accent: '#E6007E',
+      accentDeep: '#A8005B',
+      accentText: '#E6007E',
+      sheen: '#FF9ACB',
+      empty: '#F9E3EF',
+      tile: '#FDF0F7',
+      tileBorder: '#F3D1E2',
+      tag: '#FCECF5',
+      tagBorder: '#F0C9DE',
+      shades: ['#F9E3EF', '#FBC6E1', '#F77FBF', '#E61E8C', '#A8005B'],
+      face: ['#8E0B4E', '#B30F63', '#D9147B', '#F02A92', '#F76BB4', '#FBB3D6', '#FDE4F1'],
+    },
+    dark: {
+      card: '#140912',
+      border: '#3A1F33',
+      text: '#FFF1F8',
+      muted: '#C39DB4',
+      accent: '#FF4DA6',
+      accentDeep: '#D81B7F',
+      accentText: '#FF4DA6',
+      sheen: '#FF9ACB',
+      empty: '#281323',
+      tile: '#1C0E19',
+      tileBorder: '#40203A',
+      tag: '#231120',
+      tagBorder: '#40203A',
+      shades: ['#281323', '#50133D', '#81175A', '#C51E84', '#FF4DA6'],
+      face: ['#3E0B2C', '#5F0F42', '#8A135A', '#B81A77', '#E62A96', '#FF5CAE', '#FF9ACB'],
+    },
+  },
+  gold: {
+    light: {
+      card: '#FEFAF0',
+      border: '#EAD8B2',
+      text: '#251A05',
+      muted: '#8A7446',
+      accent: '#C99700',
+      accentDeep: '#9A6E00',
+      accentText: '#A97C00',
+      sheen: '#FFD54A',
+      empty: '#F5EACF',
+      tile: '#FCF4E0',
+      tileBorder: '#EAD8B2',
+      tag: '#FAF1DA',
+      tagBorder: '#E7D4A6',
+      shades: ['#F5EACF', '#F0DC9F', '#E5BC50', '#D4A017', '#9A6E00'],
+      face: ['#6E4C05', '#956A09', '#BE8D0D', '#DDAE1E', '#EFC54F', '#F7DE9E', '#FDF1D5'],
+    },
+    dark: {
+      card: '#110E08',
+      border: '#3B3119',
+      text: '#FFF6E2',
+      muted: '#B9A67D',
+      accent: '#FFC62E',
+      accentDeep: '#D19A00',
+      accentText: '#FFC62E',
+      sheen: '#FFE08A',
+      empty: '#26200F',
+      tile: '#1A160A',
+      tileBorder: '#40351B',
+      tag: '#1F1A0C',
+      tagBorder: '#40351B',
+      shades: ['#26200F', '#4D3C0E', '#7D5F0B', '#C7940A', '#FFC62E'],
+      face: ['#3E3109', '#5F4A0B', '#876B0C', '#B88F0D', '#E6B714', '#FFCC3D', '#FFE39A'],
+    },
+  },
+};
+
+function flattenPalette(p) {
+  const flat = {};
+  for (const k of ['card', 'border', 'text', 'muted', 'accent', 'accentDeep', 'accentText', 'sheen', 'empty', 'tile', 'tileBorder', 'tag', 'tagBorder']) {
+    flat[k] = p[k];
+  }
+  p.shades.forEach((c, i) => {
+    flat[`shade${i}`] = c;
+  });
+  p.face.forEach((c, i) => {
+    flat[`face${i}`] = c;
+  });
+  return flat;
+}
+const VAR_NAMES = {
+  card: '--bg',
+  border: '--bd',
+  text: '--tx',
+  muted: '--mu',
+  accent: '--ac',
+  accentDeep: '--ad',
+  accentText: '--at',
+  sheen: '--sh',
+  empty: '--em',
+  tile: '--tl',
+  tileBorder: '--tb',
+  tag: '--tg',
+  tagBorder: '--gb',
+};
+const cssVarName = (key) =>
+  VAR_NAMES[key] || (key.startsWith('shade') ? `--s${key.slice(5)}` : key.startsWith('face') ? `--f${key.slice(4)}` : `--${key}`);
+function paletteVars(p) {
+  const vars = {};
+  for (const key of Object.keys(flattenPalette(p))) vars[key] = `var(${cssVarName(key)})`;
+  vars.shades = p.shades.map((_, i) => vars[`shade${i}`]);
+  vars.face = p.face.map((_, i) => vars[`face${i}`]);
+  return vars;
+}
+
 const THEMES = {
-  light: {
-    dark: false,
-    card: '#FBF3EC',
-    border: '#EAD3CC',
-    text: '#1E0B0C',
-    muted: '#7A5E5A',
-    accent: '#E1141A',
-    accentDeep: '#9A0B10',
-    empty: '#F1E2DD',
-    shades: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
-    face: ['#9A0B10', '#B80F15', '#E1141A', '#E85A52', '#F08A80', '#F7C6BF', '#FBDCD5'],
-    tile: '#F7EAE4',
-    tileBorder: '#EAD3CC',
-    tag: '#F5E6DF',
-    tagBorder: '#EAD3CC',
-  },
-  dark: {
-    dark: true,
-    card: '#140A0B',
-    border: '#2E1A1C',
-    text: '#FBF3EC',
-    muted: '#A98F8B',
-    accent: '#FF5A5E',
-    accentDeep: '#C4161C',
-    empty: '#24100F',
-    shades: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
-    face: ['#3A0F12', '#5A0D12', '#7A1015', '#9A1218', '#C4161C', '#E1141A', '#FF5A5E'],
-    tile: '#1A0D0E',
-    tileBorder: '#3A2224',
-    tag: '#201012',
-    tagBorder: '#3A2224',
-  },
+  light: { dark: false, ...paletteVars(PALETTES[START_PALETTE].light) },
+  dark: { dark: true, ...paletteVars(PALETTES[START_PALETTE].dark) },
 };
 
 const LANG_COLORS = {
@@ -422,6 +509,37 @@ async function loadPhotoGrid() {
     .toBuffer();
   const px = [];
   for (let i = 0; i < 1600; i++) px.push([raw[i * 3], raw[i * 3 + 1], raw[i * 3 + 2]]);
+
+  // optional oval mask: quantise luminance inside an ellipse and leave the rest empty
+  if (p.ellipse && typeof p.ellipse === 'object') {
+    const ex = p.ellipse.x ?? 0.5;
+    const ey = p.ellipse.y ?? 0.5;
+    const erx = p.ellipse.rx ?? 0.37;
+    const ery = p.ellipse.ry ?? 0.495;
+    const keep = [];
+    const lum = [];
+    for (let i = 0; i < 1600; i++) {
+      const c = i % 40;
+      const r = Math.floor(i / 40);
+      const x = (c + 0.5) / 40;
+      const y = (r + 0.5) / 40;
+      keep[i] = ((x - ex) / erx) ** 2 + ((y - ey) / ery) ** 2 <= 1;
+      lum[i] = 0.2126 * px[i][0] + 0.7152 * px[i][1] + 0.0722 * px[i][2];
+    }
+    const vals = lum.filter((_, i) => keep[i]).sort((a, b) => a - b);
+    const loP = p.lowPercentile ?? 3;
+    const hiP = p.highPercentile ?? 97;
+    const gamma = p.gamma ?? 1;
+    const lo = vals.length ? vals[Math.floor((vals.length - 1) * (loP / 100))] : 0;
+    const hi = vals.length ? vals[Math.floor((vals.length - 1) * (hiP / 100))] : 255;
+    return lum.map((v, i) => {
+      if (!keep[i]) return -1;
+      let n = hi > lo ? (v - lo) / (hi - lo) : 0.5;
+      n = Math.min(1, Math.max(0, n)) ** gamma;
+      return Math.max(0, Math.min(6, Math.round(n * 6)));
+    });
+  }
+
   const border = [];
   for (let x = 0; x < 40; x++) border.push(px[x], px[39 * 40 + x]);
   for (let y = 1; y < 39; y++) border.push(px[y * 40], px[y * 40 + 39]);
@@ -551,6 +669,22 @@ function buildHeader(t, themeName, photo) {
     `<rect x="${N(nx - 160)}" y="${N(ny - 6)}" width="160" height="${N(totalRows * nPitch + 12)}" fill="url(#swG)" class="sweep"/>`
   );
 
+  // twinkling sparkles floating around the name
+  const star = 'M0 -7C.65 -2.3 2.3 -.65 7 0C2.3 .65 .65 2.3 0 7C-.65 2.3 -2.3 .65 -7 0C-2.3 -.65 -.65 -2.3 0 -7Z';
+  const sparks = [
+    [413, 52, 4.6, 0],
+    [1262, 88, 5.2, 320],
+    [409, 172, 5.6, 680],
+    [1265, 178, 4.2, 1020],
+    [414, 262, 4.2, 1360],
+    [1258, 246, 5.4, 1700],
+  ];
+  for (const [sx, sy, ss, sd] of sparks) {
+    parts.push(
+      `<g transform="translate(${sx},${sy}) scale(${N(ss / 7)})"><path d="${star}" fill="${t.accent}" class="tw ${dc(sd)}"/></g>`
+    );
+  }
+
   // role and location
   const roleY = 298;
   parts.push(T(nx + 1, roleY, config.header.role, 20, t.text, { weight: 700, cls: `f ${dc(1000)}` }));
@@ -559,9 +693,9 @@ function buildHeader(t, themeName, photo) {
 
   const defs =
     '<linearGradient id="swG" x1="0" y1="0" x2="1" y2="0">' +
-    '<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>' +
-    '<stop offset="0.5" stop-color="#ffffff" stop-opacity="0.5"/>' +
-    '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>' +
+    `<stop offset="0" stop-color="${t.sheen}" stop-opacity="0"/>` +
+    `<stop offset="0.5" stop-color="${t.sheen}" stop-opacity="0.55"/>` +
+    `<stop offset="1" stop-color="${t.sheen}" stop-opacity="0"/>` +
     '</linearGradient>';
   const extraCss = `@keyframes sweep{0%,19%{transform:translateX(0);opacity:0}24%{opacity:.8}40%{transform:translateX(${N(nameW + 180)}px);opacity:0}100%{transform:translateX(${N(nameW + 180)}px);opacity:0}}.sweep{animation:sweep ${CYCLE}s linear infinite both}`;
   return { w: W, h: H, body: parts.join(''), defs, extraCss };
@@ -599,7 +733,7 @@ function buildAbout(t) {
     tx += tw(hash, 17.5) + 12;
     if (i === 0) {
       const head = '(HEAD -> main)';
-      row += T(tx, y, head, 17.5, t.accent, { weight: 700 });
+      row += T(tx, y, head, 17.5, t.accentText, { weight: 700 });
       tx += tw(head, 17.5) + 12;
     }
     row += T(tx, y, c.text, 17.5, t.text);
@@ -624,6 +758,13 @@ function buildStack(t) {
   const x0 = 34;
   const y0 = 80;
   const H = y0 + rows * tileH + (rows - 1) * rowGap + 28;
+  let defs =
+    `<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">` +
+    `<stop offset="0" class="ga" stop-opacity=".28"/><stop offset=".45" class="ga" stop-opacity=".07"/><stop offset="1" class="ga" stop-opacity="0"/></linearGradient>` +
+    `<radialGradient id="disc" cx=".5" cy=".35" r=".72">` +
+    `<stop offset="0" class="ga" stop-opacity=".38"/><stop offset="1" class="ga" stop-opacity=".07"/></radialGradient>` +
+    `<linearGradient id="glint" x1="0" y1="0" x2="1" y2="0">` +
+    `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
   const parts = [frame(W, H, t), sectionHead(t, 'stack', `ls ~/stack | wc -l \u2192 ${tools.length}`)];
   tools.forEach((tool, i) => {
     const r = Math.floor(i / perRow);
@@ -631,12 +772,25 @@ function buildStack(t) {
     const x = x0 + c * (tileW + gap);
     const y = y0 + r * (tileH + rowGap);
     const cx = x + tileW / 2;
-    let inner = `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="14" fill="${t.tile}" stroke="${t.tileBorder}" stroke-width="1.5"/>`;
-    inner += iconMarkup(tool, cx, y + 50, 40, t);
+    const iy = y + 50;
+    const d = dc(150 + i * 90);
+    defs += `<clipPath id="tc${i}"><rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16"/></clipPath>`;
+    let inner = `<rect x="${N(x + 3)}" y="${N(y + 5)}" width="${N(tileW - 6)}" height="${N(tileH - 2)}" rx="16" fill="var(--ac)" opacity=".09"/>`;
+    inner += `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16" fill="var(--tl)"/>`;
+    inner += `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16" fill="url(#glass)" stroke="var(--tb)" stroke-width="1.5"/>`;
+    inner += `<rect x="${N(x + 0.8)}" y="${N(y + 0.8)}" width="${N(tileW - 1.6)}" height="${N(tileH - 1.6)}" rx="15.2" fill="none" stroke="var(--ac)" stroke-opacity=".30" stroke-width="1.6"/>`;
+    inner += `<rect x="${N(x + 11)}" y="${N(y + 3)}" width="${N(tileW - 22)}" height="2.2" rx="1.1" fill="var(--sh)" opacity=".7"/>`;
+    inner +=
+      `<g class="glow ${d}" style="transform-origin:${N(cx)}px ${N(iy)}px">` +
+      `<circle cx="${N(cx)}" cy="${N(iy)}" r="27" fill="url(#disc)" stroke="var(--ac)" stroke-opacity=".45" stroke-width="1.4"/>` +
+      `<path d="M ${N(cx - 18)} ${N(iy - 3.5)} A 21.5 21.5 0 0 1 ${N(cx - 4.5)} ${N(iy - 19.5)}" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="2.2" stroke-linecap="round"/></g>`;
+    inner += `<g class="ico ${d}" style="transform-origin:${N(cx)}px ${N(iy)}px">${iconMarkup(tool, cx, iy, 40, t)}</g>`;
     inner += T(cx, y + 102, tool.name, 15, t.text, { anchor: 'middle' });
-    parts.push(`<g class="flip ${dc(150 + i * 90)}">${inner}</g>`);
+    inner += `<g clip-path="url(#tc${i})"><g transform="translate(${N(cx)},${N(y + tileH / 2)}) skewX(-20)"><rect class="shine ${d}" x="-13" y="${N(-tileH / 2 - 10)}" width="26" height="${tileH + 20}" fill="url(#glint)"/></g></g>`;
+    parts.push(`<g class="flip ${d}">${inner}</g>`);
   });
-  return { w: W, h: H, body: parts.join('') };
+  const extraCss = `.ga{stop-color:var(--ac)}`;
+  return { w: W, h: H, body: parts.join(''), defs, extraCss };
 }
 
 function buildStats(t) {
@@ -791,6 +945,18 @@ function buildStreak(t) {
     });
   }
 
+  // ping ring around the most recent day
+  const allDays = weeks.flat().filter((d) => d && d.date);
+  if (allDays.length) {
+    const latest = allDays.reduce((a, b) => (a.date > b.date ? a : b));
+    const pos = positions.get(latest.date);
+    if (pos) {
+      parts.push(
+        `<rect x="${N(pos.x - 2.5)}" y="${N(pos.y - 2.5)}" width="${N(cell + 5)}" height="${N(cell + 5)}" rx="4.5" fill="none" stroke="${t.accent}" stroke-width="1.8" class="ping ${dc(1450)}"/>`
+      );
+    }
+  }
+
   // legend
   const ly = 288;
   parts.push(T(gx, ly, 'less', 13, t.muted));
@@ -897,10 +1063,12 @@ function buildFooter(t) {
   const parts = [frame(W, H, t)];
   const cmd = '$ git push origin main';
   const cx0 = (W - tw(cmd, 17)) / 2;
+  const cursorX = cx0 + tw(cmd, 17) + 6;
   parts.push(
     `<g class="f ${dc(60)}">` +
-      T(cx0, 46, '$', 17, t.accent, { weight: 700 }) +
+      T(cx0, 46, '$', 17, t.accentText, { weight: 700 }) +
       T(cx0 + tw('$ ', 17), 46, 'git push origin main', 17, t.text) +
+      `<rect x="${N(cursorX)}" y="31.5" width="9" height="18" rx="1.5" fill="${t.accentText}" class="blink"/>` +
       `</g>`
   );
   const squares = 48;
@@ -959,12 +1127,24 @@ const KEYFRAMES = `
 @keyframes flip{0%{opacity:0;transform:scaleX(.05)}5%{opacity:1;transform:scaleX(1)}86%{opacity:1;transform:scaleX(1)}93%,100%{opacity:0;transform:scaleX(.05)}}
 @keyframes fade{0%{opacity:0}4%{opacity:1}86%{opacity:1}93%,100%{opacity:0}}
 @keyframes draw{0%{stroke-dashoffset:1}3%{stroke-dashoffset:1}25%{stroke-dashoffset:0}87%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:1}}
+@keyframes twinkle{0%,16%{opacity:0;transform:scale(.2) rotate(0deg)}20%{opacity:1;transform:scale(1.15) rotate(18deg)}24%{opacity:.25;transform:scale(.75) rotate(-8deg)}28%{opacity:1;transform:scale(1.1) rotate(12deg)}33%{opacity:.6;transform:scale(.9) rotate(0deg)}38%,100%{opacity:0;transform:scale(.2) rotate(0deg)}}
+@keyframes ping{0%,10%{opacity:0;transform:scale(.9)}14%{opacity:.95;transform:scale(1.08)}22%{opacity:0;transform:scale(2)}26%{opacity:.9;transform:scale(1.08)}36%{opacity:0;transform:scale(2)}40%{opacity:.85;transform:scale(1.08)}50%,100%{opacity:0;transform:scale(2)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes glassin{0%{opacity:0;transform:scale(.3) rotate(-28deg)}3%{opacity:1;transform:scale(1.16) rotate(10deg)}6%{transform:scale(.93) rotate(-5deg)}9%{transform:scale(1.05) rotate(3deg)}12%{transform:scale(1) rotate(0deg)}26%{transform:translateY(-2.2px) scale(1) rotate(-1.4deg)}44%{transform:translateY(0) scale(1) rotate(1.4deg)}62%{transform:translateY(-1.8px) scale(1) rotate(-1deg)}80%{transform:translateY(0) scale(1) rotate(.6deg)}86%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}93%,100%{opacity:0;transform:scale(.3) rotate(22deg)}}
+@keyframes glowpulse{0%,3%{opacity:0;transform:scale(.55)}7%{opacity:1;transform:scale(1.1)}11%{opacity:.8;transform:scale(1)}22%{opacity:1;transform:scale(1.07)}34%{opacity:.72;transform:scale(1)}46%{opacity:1;transform:scale(1.07)}58%{opacity:.72;transform:scale(1)}70%{opacity:1;transform:scale(1.07)}82%{opacity:.78;transform:scale(1)}86%{opacity:.92;transform:scale(1)}93%,100%{opacity:0;transform:scale(.6)}}
+@keyframes glint{0%,16%{opacity:0;transform:translateX(-78px)}20%{opacity:.9}38%{opacity:0;transform:translateX(78px)}100%{opacity:0;transform:translateX(78px)}}
+.ico{animation:glassin ${CYCLE}s ease-in-out infinite both}
+.glow{animation:glowpulse ${CYCLE}s ease-in-out infinite both}
+.shine{animation:glint ${CYCLE}s ease-in-out infinite both}
 .p{animation:pop ${CYCLE}s cubic-bezier(.2,.85,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
 .f{animation:rise ${CYCLE}s cubic-bezier(.2,.85,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
 .drop{animation:drop ${CYCLE}s cubic-bezier(.25,.8,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
 .flip{animation:flip ${CYCLE}s cubic-bezier(.2,.85,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
 .o{animation:fade ${CYCLE}s linear infinite both}
 .g{animation:draw ${CYCLE}s linear infinite both}
+.tw{animation:twinkle ${CYCLE}s linear infinite both;transform-box:fill-box;transform-origin:center}
+.ping{animation:ping ${CYCLE}s linear infinite both;transform-box:fill-box;transform-origin:center}
+.blink{animation:blink 1.1s steps(1,end) infinite both}
 `;
 
 function extractText(svg) {
@@ -997,14 +1177,37 @@ async function finalizeSvg(card, themeName, t) {
   const fontCss = await fontCssFor(text);
   const delays = [...collectDelays(body)].sort((a, b) => a - b);
   const delayCss = delays.map((n) => `.d${n}{animation-delay:${n * 40}ms}`).join('');
-  const css = `${fontCss}
+
+  // palette rotation: royal pink <-> gold, each holding for half the cycle
+  const palA = flattenPalette(PALETTES[START_PALETTE][themeName]);
+  const palB = flattenPalette(PALETTES[OTHER_PALETTE][themeName]);
+  const decl = (flat) =>
+    Object.entries(flat)
+      .map(([k, v]) => `${cssVarName(k)}:${v}`)
+      .join(';');
+  const declA = decl(palA);
+  const declB = decl(palB);
+  const propCss = Object.keys(palA)
+    .map((k) => `@property ${cssVarName(k)}{syntax:'<color>';inherits:true;initial-value:${palA[k]}}`)
+    .join('');
+  const blend = Math.min(10, (1.2 / PALETTE_CYCLE) * 100);
+  const p1 = Number((50 - blend / 2).toFixed(4));
+  const p2 = Number((50 + blend / 2).toFixed(4));
+  const p3 = Number((100 - blend / 2).toFixed(4));
+  const paletteCss =
+    `@keyframes palette{0%,${p1}%{${declA}}${p2}%,${p3}%{${declB}}100%{${declA}}}` +
+    `svg{animation:palette ${PALETTE_CYCLE}s linear infinite both}`;
+
+  const css = `${propCss}
+${fontCss}
 text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+${paletteCss}
 ${KEYFRAMES}
 ${delayCss}
 ${extraCss}
-@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g{animation:none!important}.sweep{display:none!important}}`;
+@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}`;
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="${declA}">
 <defs>${defs}</defs>
 <style><![CDATA[${css}]]></style>
 ${body}
@@ -1080,6 +1283,7 @@ function buildPreview() {
   .bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;justify-content:center;padding:12px;background:#010409cc;backdrop-filter:blur(8px);border-bottom:1px solid #30363d}
   .bar button{cursor:pointer;border:1px solid #30363d;background:#21262d;color:#e6edf3;padding:6px 16px;border-radius:6px;font-size:14px}
   .bar button.on{background:#238636;border-color:#2ea043}
+  .bar .hint{font-size:12.5px;color:#8b949e;align-self:center;margin-left:8px}
   .wrap{width:896px;max-width:calc(100vw - 24px);margin:0 auto;padding:20px 0 64px}
   .sheet{padding:16px 0;border-radius:8px}
   .sheet.light{background:#ffffff}
@@ -1093,6 +1297,7 @@ function buildPreview() {
 <div class="bar">
   <button id="btn-light" class="on" onclick="show('light')">Light</button>
   <button id="btn-dark" onclick="show('dark')">Dark</button>
+  <span class="hint">palette rotates royal pink \u21c4 gold every ${Math.round(PALETTE_CYCLE / 2)}s</span>
 </div>
 <div class="wrap">
   <div id="sheet-light" class="sheet light">${light}</div>
