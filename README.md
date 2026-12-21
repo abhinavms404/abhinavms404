@@ -254,10 +254,7 @@ Completed
 
 🏆 **CERTIFICATIONS & CREDENTIALS**
 
-- CompTIA Cybersecurity Analyst (CySA+) — Certified
 - NASSCOM NCVET – Security Analyst V3
-
-[Verify CompTIA CySA+ Credential](https://www.credly.com/)
 
 ### 📚 CURRENTLY PREPARING
 

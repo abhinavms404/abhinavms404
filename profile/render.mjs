@@ -649,6 +649,36 @@ function buildAbout(t) {
   return { w: W, h: H, body: parts.join('') };
 }
 
+function wrapLabel(name, maxW, maxLines = 2, base = 15, min = 9) {
+  const words = String(name).split(/\s+/).filter(Boolean);
+  for (let size = base; size >= min; size -= 1) {
+    const per = maxW / (size * 0.6);
+    const lines = [];
+    let cur = '';
+    for (const w of words) {
+      const next = cur ? cur + ' ' + w : w;
+      if (next.length <= per || !cur) cur = next;
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length <= maxLines && lines.every((l) => l.length <= per)) return { size, lines };
+  }
+  const size = min;
+  const per = maxW / (size * 0.6);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const next = cur ? cur + ' ' + w : w;
+    if (next.length <= per || !cur) cur = next;
+    else { lines.push(cur); cur = w; }
+  }
+  if (cur) lines.push(cur);
+  const trimmed = lines.slice(0, maxLines);
+  const last = trimmed[trimmed.length - 1];
+  if (last.length > per) trimmed[trimmed.length - 1] = last.slice(0, Math.max(1, Math.floor(per) - 1)) + '\u2026';
+  return { size, lines: trimmed };
+}
+
 function buildStack(t, group = 'stack', items = null) {
   const W = 1280;
   const sc = config.stack;
@@ -690,7 +720,12 @@ function buildStack(t, group = 'stack', items = null) {
       `<circle cx="${N(cx)}" cy="${N(iy)}" r="27" fill="url(#disc)" stroke="var(--ac)" stroke-opacity=".45" stroke-width="1.4"/>` +
       `<path d="M ${N(cx - 18)} ${N(iy - 3.5)} A 21.5 21.5 0 0 1 ${N(cx - 4.5)} ${N(iy - 19.5)}" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="2.2" stroke-linecap="round"/></g>`;
     inner += `<g class="ico ${d}" style="transform-origin:${N(cx)}px ${N(iy)}px">${iconMarkup(tool, cx, iy, 40, t)}</g>`;
-    inner += T(cx, y + 102, tool.name, 15, t.text, { anchor: 'middle' });
+    const label = wrapLabel(tool.name, tileW - 16);
+    const lh = label.size + 2;
+    const startY = y + 102 - ((label.lines.length - 1) * lh) / 2;
+    label.lines.forEach((ln, k) => {
+      inner += T(cx, startY + k * lh, ln, label.size, t.text, { anchor: 'middle' });
+    });
     inner += `<g clip-path="url(#tc${i})"><g transform="translate(${N(cx)},${N(y + tileH / 2)}) skewX(-20)"><rect class="shine ${d}" x="-13" y="${N(-tileH / 2 - 10)}" width="26" height="${tileH + 20}" fill="url(#glint)"/></g></g>`;
     parts.push(`<g class="flip ${d}">${inner}</g>`);
   });
@@ -1256,7 +1291,7 @@ function iconMarkup(spec, cx, cy, size, t) {
   }
   const abbr = spec.abbr || '';
   if (!abbr) return '';
-  return `<text x="${N(cx)}" y="${N(cy + size * 0.16)}" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="${N(size * 0.44)}" font-weight="700" letter-spacing=".5" fill="${spec.color || t.accent}">${abbr}</text>`;
+  return `<text x="${N(cx)}" y="${N(cy + size * 0.16)}" text-anchor="middle" font-size="${N(size * 0.44)}" font-weight="700" fill="${spec.color || t.accent}">${abbr}</text>`;
 }
 
 /* ------------------------------------------------------------------ */
