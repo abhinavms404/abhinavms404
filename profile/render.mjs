@@ -1181,6 +1181,19 @@ function buildProject(t, project, index) {
   const W = 630;
   const H = 192;
   const parts = [frame(W, H, t)];
+  const bg = project.bg && LOGO_CACHE.get(project.bg);
+  if (bg) {
+    const uid = `pb${index}`;
+    parts.push(
+      `<defs><clipPath id="${uid}c"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18"/></clipPath>` +
+        `<linearGradient id="${uid}g" x1="0" y1="0" x2="1" y2="0">` +
+        `<stop offset="0" stop-color="${t.card}" stop-opacity=".96"/><stop offset=".55" stop-color="${t.card}" stop-opacity=".86"/><stop offset="1" stop-color="${t.card}" stop-opacity=".55"/></linearGradient></defs>`
+    );
+    parts.push(
+      `<image x="1" y="1" width="${W - 2}" height="${H - 2}" preserveAspectRatio="xMidYMid slice" href="${bg.uri}" opacity="${t.dark ? 0.42 : 0.38}" clip-path="url(#${uid}c)"/>`
+    );
+    parts.push(`<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" fill="url(#${uid}g)"/>`);
+  }
   parts.push(T(30, 48, project.name, 23, t.text, { weight: 700, cls: `f ${dc(80)}` }));
   parts.push(
     `<path d="M596 44 L614 26 M600 26 H614 V40" fill="none" stroke="${t.muted}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="o ${dc(140)}"/>`
@@ -1681,6 +1694,10 @@ for (const list of Object.values(stackGroups)) {
 }
 
 await preloadLogo('profile/logos/comptia.svg');
+
+for (const p of config.projects || []) {
+  if (p.bg) await preloadLogo(p.bg);
+}
 
 const linkList = (config.links || []).filter((l) => l.url);
 for (const themeName of ['light', 'dark']) {

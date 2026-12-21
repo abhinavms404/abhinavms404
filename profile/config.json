@@ -298,7 +298,8 @@
         "osint",
         "ctf",
         "security"
-      ]
+      ],
+      "bg": "profile/projects/astro-doxx.jpg"
     },
     {
       "name": "comptia-plus-app",
@@ -309,7 +310,8 @@
         "flask",
         "comptia",
         "security"
-      ]
+      ],
+      "bg": "profile/projects/comptia-plus.jpg"
     },
     {
       "name": "nami-notch",
@@ -320,7 +322,8 @@
         "hyprland",
         "wayland",
         "gtk3"
-      ]
+      ],
+      "bg": "profile/projects/nami-notch.jpg"
     },
     {
       "name": "Nuke",
@@ -331,7 +334,8 @@
         "linux",
         "dfir",
         "shell"
-      ]
+      ],
+      "bg": "profile/projects/nuke.jpg"
     }
   ],
   "links": [
