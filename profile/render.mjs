@@ -533,6 +533,12 @@ async function loadPhotoGrid() {
     const ery = p.ellipse.ry ?? 0.495;
     const keep = [];
     const lum = [];
+    const dist = [];
+    const border = [];
+    for (let x = 0; x < 40; x++) border.push(px[x], px[39 * 40 + x]);
+    for (let y = 1; y < 39; y++) border.push(px[y * 40], px[y * 40 + 39]);
+    const bg = [0, 1, 2].map((c) => median(border.map((v) => v[c])));
+    const tol = p.backgroundTolerance ?? 0;
     for (let i = 0; i < 1600; i++) {
       const c = i % 40;
       const r = Math.floor(i / 40);
@@ -540,15 +546,16 @@ async function loadPhotoGrid() {
       const y = (r + 0.5) / 40;
       keep[i] = ((x - ex) / erx) ** 2 + ((y - ey) / ery) ** 2 <= 1;
       lum[i] = 0.2126 * px[i][0] + 0.7152 * px[i][1] + 0.0722 * px[i][2];
+      dist[i] = Math.hypot(px[i][0] - bg[0], px[i][1] - bg[1], px[i][2] - bg[2]);
     }
-    const vals = lum.filter((_, i) => keep[i]).sort((a, b) => a - b);
+    const vals = lum.filter((_, i) => keep[i] && dist[i] >= tol).sort((a, b) => a - b);
     const loP = p.lowPercentile ?? 3;
     const hiP = p.highPercentile ?? 97;
     const gamma = p.gamma ?? 1;
     const lo = vals.length ? vals[Math.floor((vals.length - 1) * (loP / 100))] : 0;
     const hi = vals.length ? vals[Math.floor((vals.length - 1) * (hiP / 100))] : 255;
     return lum.map((v, i) => {
-      if (!keep[i]) return -1;
+      if (!keep[i] || dist[i] < tol) return -1;
       let n = hi > lo ? (v - lo) / (hi - lo) : 0.5;
       n = Math.min(1, Math.max(0, n)) ** gamma;
       return Math.max(0, Math.min(6, Math.round(n * 6)));
@@ -723,7 +730,7 @@ function buildAbout(t) {
   const firstY = 102;
   const step = 46;
   const H = firstY + Math.max(0, n - 1) * step + 46;
-  const parts = [frame(W, H, t), sectionHead(t, 'about', 'git log --graph')];
+  const parts = [frame(W, H, t), sectionHead(t, 'about', 'git log --graph · learning journey')];
   const lineX = 56;
   const y1 = firstY - 6.5;
   const y2 = firstY + Math.max(0, n - 1) * step - 6.5;
@@ -1067,6 +1074,13 @@ function buildProjectsHeading(t) {
   return { w: W, h: H, body: parts.join('') };
 }
 
+function buildConnectHeading(t) {
+  const W = 1280;
+  const H = 92;
+  const parts = [frame(W, H, t), sectionHead(t, "let's connect", 'find me around the web', 40, 52)];
+  return { w: W, h: H, body: parts.join('') };
+}
+
 function buildProject(t, project, index) {
   const W = 630;
   const H = 192;
@@ -1326,6 +1340,7 @@ function buildReadme(forceTheme, base) {
     rows.push(row(...pair));
   }
   if (links.length) {
+    rows.push(row(img('connect-heading', "Let's connect — find me around the web", 100)));
     rows.push(
       row(
         ...links.map(
@@ -1407,6 +1422,7 @@ for (const themeName of ['light', 'dark']) {
   (config.projects || []).forEach((p, i) => {
     built[`project-${i + 1}`] = buildProject(t, p, i);
   });
+  if (linkList.length) built['connect-heading'] = buildConnectHeading(t);
   linkList.forEach((l, i) => {
     built[`link-${i + 1}`] = buildLink(t, l, i);
   });

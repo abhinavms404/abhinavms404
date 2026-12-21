@@ -174,18 +174,19 @@
   ],
   "photo": {
     "file": "profile/avatar.jpg",
-    "zoom": 1.75,
-    "x": 0.52,
-    "y": 0.375,
+    "zoom": 1.08,
+    "x": 0.465,
+    "y": 0.52,
     "ellipse": {
       "x": 0.5,
-      "y": 0.51,
-      "rx": 0.372,
-      "ry": 0.495
+      "y": 0.52,
+      "rx": 0.42,
+      "ry": 0.47
     },
-    "lowPercentile": 3,
-    "highPercentile": 97,
-    "gamma": 0.8
+    "backgroundTolerance": 38,
+    "lowPercentile": 2,
+    "highPercentile": 98,
+    "gamma": 0.85
   },
   "cycleSeconds": 12,
   "paletteCycleSeconds": 240
