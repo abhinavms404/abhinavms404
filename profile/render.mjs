@@ -502,9 +502,9 @@ function iconMarkup(spec, cx, cy, size, t) {
 /* photo                                                               */
 /* ------------------------------------------------------------------ */
 
-async function loadPhotoGrid() {
+async function loadPhotoGridFromFile(filePath) {
   const p = config.photo || {};
-  const file = path.resolve(ROOT, p.file || 'profile/avatar.jpg');
+  const file = path.resolve(ROOT, filePath || p.file || 'profile/avatar.jpg');
   const meta = await sharp(file).metadata();
   const zoom = p.zoom ?? 1;
   const cx = p.x ?? 0.5;
@@ -628,23 +628,31 @@ const GLYPHS = {
   ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
 };
 
-function buildHeader(t, themeName, photo) {
+function buildHeader(t, themeName, photoA, photoB) {
+  const photo = photoA;
   const W = 1280;
   const H = 420;
   const parts = [frame(W, H, t)];
 
-  // photo grid 40 x 40
+  // photo grid 40 x 40 (alternates between two avatars)
   const px0 = 36;
   const py0 = 30;
   const pPitch = 9;
   const pCell = 8;
   for (let r = 0; r < 40; r++) {
     for (let c = 0; c < 40; c++) {
-      const lvl = photo[r * 40 + c];
-      const fill = lvl < 0 ? t.empty : t.face[lvl];
-      parts.push(
-        `<rect x="${px0 + c * pPitch}" y="${py0 + r * pPitch}" width="${pCell}" height="${pCell}" rx="1.6" fill="${fill}" class="p ${dc((c + r) * 5)}"/>`
-      );
+      const i = r * 40 + c;
+      const a = photoA[i];
+      const b = (photoB || photoA)[i];
+      const fa = a < 0 ? t.empty : t.face[a];
+      const fb = b < 0 ? t.empty : t.face[b];
+      const x = px0 + c * pPitch;
+      const y = py0 + r * pPitch;
+      if (a === b) {
+        parts.push(`<rect x="${x}" y="${y}" width="${pCell}" height="${pCell}" rx="1.6" fill="${fa}" class="p ${dc((c + r) * 5)}"/>`);
+      } else {
+        parts.push(`<rect x="${x}" y="${y}" width="${pCell}" height="${pCell}" rx="1.6" fill="${fa}" class="p ${dc((c + r) * 5)}"><animate attributeName="fill" values="${fa};${fa};${fb};${fb};${fa}" keyTimes="0;0.46;0.5;0.96;1" dur="${CYCLE}s" begin="${((c + r) * 5)/1000}s" repeatCount="indefinite"/></rect>`);
+      }
     }
   }
 
@@ -1404,14 +1412,15 @@ function buildPreview() {
 /* run                                                                 */
 /* ------------------------------------------------------------------ */
 
-const photo = await loadPhotoGrid();
+const photo = await loadPhotoGridFromFile((config.photo && config.photo.file) || 'profile/avatar.jpg');
+const photoAlt = await loadPhotoGridFromFile((config.photo && (config.photo.altFile || config.photo.file2)) || (config.photo && config.photo.file) || 'profile/avatar.jpg');
 await rm(path.join(HERE, 'cards'), { recursive: true, force: true });
 
 const linkList = (config.links || []).filter((l) => l.url);
 for (const themeName of ['light', 'dark']) {
   const t = THEMES[themeName];
   const built = {
-    header: buildHeader(t, themeName, photo),
+    header: buildHeader(t, themeName, photo, photoAlt),
     about: buildAbout(t),
     stack: buildStack(t),
     stats: buildStats(t),
