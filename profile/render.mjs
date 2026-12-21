@@ -1489,6 +1489,9 @@ function siIcon(slug) {
 }
 
 function iconMarkup(spec, cx, cy, size, t) {
+  if (spec.emoji) {
+    return `<text x="${N(cx)}" y="${N(cy + size * 0.36)}" text-anchor="middle" font-size="${N(size * 0.92)}" font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji','Twemoji Mozilla',sans-serif">${spec.emoji}</text>`;
+  }
   const slug = String(spec.icon || '').toLowerCase();
   const si = siIcon(slug);
   if (si) {

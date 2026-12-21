@@ -100,25 +100,39 @@ My interests span offensive security, network security, Active Directory, Androi
 
 ## `$ ls ./tech-stack`
 
-### 💻 PROGRAMMING & SCRIPTING
+### 💻 01. PROGRAMMING & SCRIPTING LANGUAGES
 
 - Python
 - Bash
 - JavaScript
-- SQL
 - PowerShell
+- SQL
 
-### 🌐 WEB & APPLICATION DEVELOPMENT
+### 🖥️ 02. OPERATING SYSTEMS & LINUX DISTRIBUTIONS
+
+- Kali Linux
+- Arch Linux
+- HyperFlux Linux
+- Garuda Linux
+- Ubuntu
+- Winux
+- Windows
+- Windows Server
+
+### 🪟 03. LINUX DESKTOP ENVIRONMENTS & SHELLS
+
+- Hyprland
+- Zsh
+- Bash
+
+### 🌐 04. WEB & APPLICATION DEVELOPMENT
 
 - HTML5
 - CSS3
-- JavaScript
 - Django
 - REST APIs
-- Git
-- GitHub
 
-### ⚔️ NETWORK & WEB SECURITY
+### ⚔️ 05. NETWORK & WEB SECURITY TOOLS
 
 - Nmap
 - Wireshark
@@ -131,101 +145,78 @@ My interests span offensive security, network security, Active Directory, Androi
 - Nessus
 - NetExec
 
-### 🏢 ACTIVE DIRECTORY & WINDOWS SECURITY
+### 🏢 06. ACTIVE DIRECTORY & WINDOWS SECURITY
 
 - Active Directory
-- Windows Server
+- BloodHound
 - LDAP
 - SMB
 - RPC
-- BloodHound
 - Group Policy
 - Windows Domain Enumeration
 
-### 📱 ANDROID & REVERSE ENGINEERING
+### 📱 07. ANDROID SECURITY & REVERSE ENGINEERING
 
 - Ghidra
 - JADX
 - Frida
 - MobSF
 - Genymotion
-- APK Analysis
-- Static & Dynamic Analysis
-- Android Application Security
 
-### 🛡️ SOC, SIEM & THREAT INTELLIGENCE
+### 🛡️ 08. SOC, SIEM & SECURITY MONITORING
 
 - Splunk
 - Wazuh
 - ELK Stack
 - Suricata
 - Security Onion
-- SIEM Log Analysis
-- Threat Detection
-- Network Traffic Analysis
-- Incident Investigation
-- Threat Intelligence
 
-### 🖥️ OPERATING SYSTEMS & DEVELOPMENT ENVIRONMENT
+### 🔬 09. VERSION CONTROL & COLLABORATION
 
-- Kali Linux
-- Arch Linux
-- Windows
-- Ubuntu
-- Linux Administration
-- Bash Terminal
-- Zsh
-- Git & GitHub
+- Git
+- GitHub
+
+### 🔄 10. AUTOMATION & CONTAINERIZATION
+
+- n8n
+- Docker
+
+### 🧰 11. VIRTUALIZATION & NETWORK SIMULATION
+
 - VirtualBox
 - VMware
-- Docker
+- QEMU
 - Cisco Packet Tracer
-- systemd
-- GRUB
-- Pacman
-- APT
 
-### 🔧 SYSTEM ADMINISTRATION & TROUBLESHOOTING
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-languages.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-languages.svg"><img width="100%" alt="Languages" src="profile/cards/light/stack-languages.svg"></picture></p>
 
-- Linux & Windows Troubleshooting
-- OS Installation & Configuration
-- Software Installation & Configuration
-- Application Error Resolution
-- Package & Dependency Management
-- Bootloader & Boot Recovery
-- Driver & Hardware Compatibility
-- Network Connectivity Troubleshooting
-- Virtual Machine Troubleshooting
-- System Diagnostics & Maintenance
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-os.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-os.svg"><img width="100%" alt="Operating Systems" src="profile/cards/light/stack-os.svg"></picture></p>
 
-### ⚙️ AUTOMATION & SECURITY ENGINEERING
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-desktop.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-desktop.svg"><img width="100%" alt="Desktop &amp; Shells" src="profile/cards/light/stack-desktop.svg"></picture></p>
 
-- Python Automation
-- n8n Workflow Automation
-- Custom Security Utilities
-- Security Lab Development
-- CTF Challenge Development
-- Technical Research & Experimentation
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-web-dev.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-web-dev.svg"><img width="100%" alt="Web &amp; App Development" src="profile/cards/light/stack-web-dev.svg"></picture></p>
 
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-network-security.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-network-security.svg"><img width="100%" alt="Network &amp; Web Security" src="profile/cards/light/stack-network-security.svg"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-languages.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-languages.svg"><img width="100%" alt="Languages — Python, Bash, JavaScript, SQL, PowerShell" src="profile/cards/light/stack-languages.svg"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-active-directory.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-active-directory.svg"><img width="100%" alt="Active Directory &amp; Windows Security" src="profile/cards/light/stack-active-directory.svg"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-web-dev.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-web-dev.svg"><img width="100%" alt="Web &amp; Application Development — HTML5, CSS3, JavaScript, Django, REST APIs, Git, GitHub" src="profile/cards/light/stack-web-dev.svg"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-android-re.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-android-re.svg"><img width="100%" alt="Android &amp; Reverse Engineering" src="profile/cards/light/stack-android-re.svg"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-network-security.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-network-security.svg"><img width="100%" alt="Network &amp; Web Security — Nmap, Wireshark, Burp Suite, Metasploit, SQLMap, ffuf, Hydra, Aircrack-ng, Nessus, NetExec" src="profile/cards/light/stack-network-security.svg"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-soc-siem.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-soc-siem.svg"><img width="100%" alt="SOC, SIEM &amp; Monitoring" src="profile/cards/light/stack-soc-siem.svg"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-active-directory.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-active-directory.svg"><img width="100%" alt="Active Directory &amp; Windows Security — Active Directory, Windows Server, LDAP, SMB, RPC, BloodHound, Group Policy, Windows Domain Enumeration" src="profile/cards/light/stack-active-directory.svg"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-vcs.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-vcs.svg"><img width="100%" alt="Version Control" src="profile/cards/light/stack-vcs.svg"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-android-re.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-android-re.svg"><img width="100%" alt="Android &amp; Reverse Engineering — Ghidra, JADX, Frida, MobSF, Genymotion, APK Analysis, Static &amp; Dynamic Analysis, Android Application Security" src="profile/cards/light/stack-android-re.svg"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-automation.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-automation.svg"><img width="100%" alt="Automation &amp; Containers" src="profile/cards/light/stack-automation.svg"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-soc-siem.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-soc-siem.svg"><img width="100%" alt="SOC, SIEM &amp; Threat Intelligence — Splunk, Wazuh, ELK Stack, Suricata, Security Onion, SIEM Log Analysis, Threat Detection, Network Traffic Analysis, Incident Investigation, Threat Intelligence" src="profile/cards/light/stack-soc-siem.svg"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-virtualization.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-virtualization.svg"><img width="100%" alt="Virtualization &amp; Simulation" src="profile/cards/light/stack-virtualization.svg"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-os-dev.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-os-dev.svg"><img width="100%" alt="Operating Systems &amp; Development Environment — Kali Linux, Arch Linux, Windows, Ubuntu, Linux Administration, Bash Terminal, Zsh, Git &amp; GitHub, VirtualBox, VMware, Docker, Cisco Packet Tracer, systemd, GRUB, Pacman, APT" src="profile/cards/light/stack-os-dev.svg"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-sysadmin.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-sysadmin.svg"><img width="100%" alt="System Administration &amp; Troubleshooting — Linux &amp; Windows Troubleshooting, OS Installation &amp; Configuration, Software Installation &amp; Configuration, Application Error Resolution, Package &amp; Dependency Management, Bootloader &amp; Boot Recovery, Driver &amp; Hardware Compatibility, Network Connectivity Troubleshooting, Virtual Machine Troubleshooting, System Diagnostics &amp; Maintenance" src="profile/cards/light/stack-sysadmin.svg"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-automation.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-automation.svg"><img width="100%" alt="Automation &amp; Security Engineering — Python Automation, n8n Workflow Automation, Custom Security Utilities, Security Lab Development, CTF Challenge Development, Technical Research &amp; Experimentation" src="profile/cards/light/stack-automation.svg"></picture></p>
+
+
+
+
+
 # 04 / EDUCATION
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/education.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/education.svg"><img width="100%" alt="Education — Kali terminal running cat education.txt" src="profile/cards/light/education.svg"></picture></p>

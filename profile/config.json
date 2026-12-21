@@ -42,339 +42,243 @@
     "languages": [
       {
         "name": "Python",
-        "icon": "python"
+        "emoji": "🐍"
       },
       {
         "name": "Bash",
-        "icon": "gnubash"
+        "emoji": "🐚"
       },
       {
         "name": "JavaScript",
-        "icon": "javascript"
-      },
-      {
-        "name": "SQL",
-        "abbr": "SQL"
+        "emoji": "🟨"
       },
       {
         "name": "PowerShell",
-        "abbr": "PS"
+        "emoji": "⚡"
+      },
+      {
+        "name": "SQL",
+        "emoji": "🗄"
+      }
+    ],
+    "os": [
+      {
+        "name": "Kali Linux",
+        "emoji": "🐉"
+      },
+      {
+        "name": "Arch Linux",
+        "emoji": "🏹"
+      },
+      {
+        "name": "HyperFlux Linux",
+        "emoji": "🌊"
+      },
+      {
+        "name": "Garuda Linux",
+        "emoji": "🦅"
+      },
+      {
+        "name": "Ubuntu",
+        "emoji": "🟠"
+      },
+      {
+        "name": "Winux",
+        "emoji": "🐧"
+      },
+      {
+        "name": "Windows",
+        "emoji": "🪟"
+      },
+      {
+        "name": "Windows Server",
+        "emoji": "🖥"
+      }
+    ],
+    "desktop": [
+      {
+        "name": "Hyprland",
+        "emoji": "🌊"
+      },
+      {
+        "name": "Zsh",
+        "emoji": "🦓"
+      },
+      {
+        "name": "Bash",
+        "emoji": "🐚"
       }
     ],
     "web-dev": [
       {
         "name": "HTML5",
-        "icon": "html5"
+        "emoji": "🧱"
       },
       {
         "name": "CSS3",
-        "abbr": "CSS"
-      },
-      {
-        "name": "JavaScript",
-        "icon": "javascript"
+        "emoji": "🎨"
       },
       {
         "name": "Django",
-        "icon": "django"
+        "emoji": "🎸"
       },
       {
         "name": "REST APIs",
-        "abbr": "API"
-      },
-      {
-        "name": "Git",
-        "icon": "git"
-      },
-      {
-        "name": "GitHub",
-        "icon": "github"
+        "emoji": "🔌"
       }
     ],
     "network-security": [
       {
         "name": "Nmap",
-        "icon": "nmap"
+        "emoji": "🗺"
       },
       {
         "name": "Wireshark",
-        "icon": "wireshark"
+        "emoji": "🦈"
       },
       {
         "name": "Burp Suite",
-        "icon": "burpsuite"
+        "emoji": "💥"
       },
       {
         "name": "Metasploit",
-        "icon": "metasploit"
+        "emoji": "🚀"
       },
       {
         "name": "SQLMap",
-        "icon": "sqlmap"
+        "emoji": "💉"
       },
       {
         "name": "ffuf",
-        "icon": "ffuf"
+        "emoji": "🔍"
       },
       {
         "name": "Hydra",
-        "icon": "hydra"
+        "emoji": "🐲"
       },
       {
         "name": "Aircrack-ng",
-        "abbr": "AC"
+        "emoji": "📡"
       },
       {
         "name": "Nessus",
-        "abbr": "NE"
+        "emoji": "🩺"
       },
       {
         "name": "NetExec",
-        "abbr": "NX"
+        "emoji": "🥷"
       }
     ],
     "active-directory": [
       {
         "name": "Active Directory",
-        "abbr": "AD"
-      },
-      {
-        "name": "Windows Server",
-        "abbr": "WS"
-      },
-      {
-        "name": "LDAP",
-        "abbr": "LD"
-      },
-      {
-        "name": "SMB",
-        "abbr": "SM"
-      },
-      {
-        "name": "RPC",
-        "abbr": "RP"
+        "emoji": "🏢"
       },
       {
         "name": "BloodHound",
-        "abbr": "BH"
+        "emoji": "🐕"
+      },
+      {
+        "name": "LDAP",
+        "emoji": "📇"
+      },
+      {
+        "name": "SMB",
+        "emoji": "📁"
+      },
+      {
+        "name": "RPC",
+        "emoji": "📞"
       },
       {
         "name": "Group Policy",
-        "abbr": "GP"
+        "emoji": "📜"
       },
       {
         "name": "Windows Domain Enumeration",
-        "abbr": "WD"
+        "emoji": "🔎"
       }
     ],
     "android-re": [
       {
         "name": "Ghidra",
-        "icon": "ghidra"
+        "emoji": "🧬"
       },
       {
         "name": "JADX",
-        "icon": "jadx"
+        "emoji": "☕"
       },
       {
         "name": "Frida",
-        "abbr": "FR"
+        "emoji": "🪝"
       },
       {
         "name": "MobSF",
-        "abbr": "MO"
+        "emoji": "📱"
       },
       {
         "name": "Genymotion",
-        "abbr": "GE"
-      },
-      {
-        "name": "APK Analysis",
-        "abbr": "APK"
-      },
-      {
-        "name": "Static & Dynamic Analysis",
-        "abbr": "SD"
-      },
-      {
-        "name": "Android Application Security",
-        "abbr": "AS"
+        "emoji": "📲"
       }
     ],
     "soc-siem": [
       {
         "name": "Splunk",
-        "icon": "splunk"
+        "emoji": "📊"
       },
       {
         "name": "Wazuh",
-        "abbr": "WA"
+        "emoji": "👁"
       },
       {
         "name": "ELK Stack",
-        "icon": "elasticstack"
+        "emoji": "🦌"
       },
       {
         "name": "Suricata",
-        "abbr": "SU"
+        "emoji": "🚨"
       },
       {
         "name": "Security Onion",
-        "abbr": "SO"
-      },
-      {
-        "name": "SIEM Log Analysis",
-        "abbr": "SI"
-      },
-      {
-        "name": "Threat Detection",
-        "abbr": "TD"
-      },
-      {
-        "name": "Network Traffic Analysis",
-        "abbr": "NT"
-      },
-      {
-        "name": "Incident Investigation",
-        "abbr": "II"
-      },
-      {
-        "name": "Threat Intelligence",
-        "abbr": "TI"
+        "emoji": "🧅"
       }
     ],
-    "os-dev": [
+    "vcs": [
       {
-        "name": "Kali Linux",
-        "icon": "kalilinux"
+        "name": "Git",
+        "emoji": "🌿"
       },
       {
-        "name": "Arch Linux",
-        "icon": "archlinux"
-      },
-      {
-        "name": "Windows",
-        "abbr": "WN"
-      },
-      {
-        "name": "Ubuntu",
-        "icon": "ubuntu"
-      },
-      {
-        "name": "Linux Administration",
-        "abbr": "LX"
-      },
-      {
-        "name": "Bash Terminal",
-        "icon": "gnubash"
-      },
-      {
-        "name": "Zsh",
-        "icon": "zsh"
-      },
-      {
-        "name": "Git & GitHub",
-        "abbr": "GH"
-      },
-      {
-        "name": "VirtualBox",
-        "icon": "virtualbox"
-      },
-      {
-        "name": "VMware",
-        "icon": "vmware"
-      },
-      {
-        "name": "Docker",
-        "icon": "docker"
-      },
-      {
-        "name": "Cisco Packet Tracer",
-        "icon": "cisco"
-      },
-      {
-        "name": "systemd",
-        "abbr": "SD"
-      },
-      {
-        "name": "GRUB",
-        "abbr": "GR"
-      },
-      {
-        "name": "Pacman",
-        "abbr": "PC"
-      },
-      {
-        "name": "APT",
-        "abbr": "APT"
-      }
-    ],
-    "sysadmin": [
-      {
-        "name": "Linux & Windows Troubleshooting",
-        "abbr": "LT"
-      },
-      {
-        "name": "OS Installation & Configuration",
-        "abbr": "OS"
-      },
-      {
-        "name": "Software Installation & Configuration",
-        "abbr": "SW"
-      },
-      {
-        "name": "Application Error Resolution",
-        "abbr": "AE"
-      },
-      {
-        "name": "Package & Dependency Management",
-        "abbr": "PK"
-      },
-      {
-        "name": "Bootloader & Boot Recovery",
-        "abbr": "BL"
-      },
-      {
-        "name": "Driver & Hardware Compatibility",
-        "abbr": "DR"
-      },
-      {
-        "name": "Network Connectivity Troubleshooting",
-        "abbr": "NC"
-      },
-      {
-        "name": "Virtual Machine Troubleshooting",
-        "abbr": "VM"
-      },
-      {
-        "name": "System Diagnostics & Maintenance",
-        "abbr": "MG"
+        "name": "GitHub",
+        "emoji": "🐙"
       }
     ],
     "automation": [
       {
-        "name": "Python Automation",
-        "icon": "python"
+        "name": "n8n",
+        "emoji": "🔗"
       },
       {
-        "name": "n8n Workflow Automation",
-        "icon": "n8n"
+        "name": "Docker",
+        "emoji": "🐳"
+      }
+    ],
+    "virtualization": [
+      {
+        "name": "VirtualBox",
+        "emoji": "📦"
       },
       {
-        "name": "Custom Security Utilities",
-        "abbr": "CU"
+        "name": "VMware",
+        "emoji": "💻"
       },
       {
-        "name": "Security Lab Development",
-        "abbr": "SL"
+        "name": "QEMU",
+        "emoji": "⚙"
       },
       {
-        "name": "CTF Challenge Development",
-        "abbr": "CT"
-      },
-      {
-        "name": "Technical Research & Experimentation",
-        "abbr": "TR"
+        "name": "Cisco Packet Tracer",
+        "emoji": "🌐"
       }
     ]
   },
