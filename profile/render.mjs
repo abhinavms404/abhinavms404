@@ -783,7 +783,6 @@ function buildStack(t, group = 'stack', items = null) {
     inner += `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16" fill="var(--tl)"/>`;
     inner += `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16" fill="url(#glass)" stroke="var(--tb)" stroke-width="1.5"/>`;
     inner += `<rect x="${N(x + 0.8)}" y="${N(y + 0.8)}" width="${N(tileW - 1.6)}" height="${N(tileH - 1.6)}" rx="15.2" fill="none" stroke="var(--ac)" stroke-opacity=".30" stroke-width="1.6"/>`;
-    inner += `<rect x="${N(x + 11)}" y="${N(y + 3)}" width="${N(tileW - 22)}" height="2.2" rx="1.1" fill="var(--sh)" opacity=".7"/>`;
     inner +=
       `<g class="glow ${d}" style="transform-origin:${N(cx)}px ${N(iy)}px">` +
       `<circle cx="${N(cx)}" cy="${N(iy)}" r="27" fill="url(#disc)" stroke="var(--ac)" stroke-opacity=".38" stroke-width="1.4"/></g>`;
