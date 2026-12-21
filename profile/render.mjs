@@ -1200,10 +1200,11 @@ function buildProject(t, project, index) {
   lines.forEach((line, i) => {
     parts.push(T(30, 82 + i * 24, line, 16.5, t.muted, { cls: `f ${dc(140 + i * 60)}` }));
   });
-  const langColor = LANG_COLORS[project.language] || t.accent;
+  const metaLabel = project.meta || project.language || 'code';
+  const langColor = project.metaColor || LANG_COLORS[project.language] || t.accent;
   parts.push(
     `<g class="f ${dc(300)}"><rect x="30" y="154" width="12" height="12" rx="3" fill="${langColor}"/>` +
-      T(50, 165.5, project.language || 'code', 15, t.muted) +
+      T(50, 165.5, metaLabel, 15, t.muted) +
       `</g>`
   );
   const tags = project.tags || [];
@@ -1741,6 +1742,9 @@ await preloadLogo('profile/logos/comptia-pentest.png');
 for (const p of config.projects || []) {
   if (p.bg) await preloadLogo(p.bg);
 }
+for (const p of config.research || []) {
+  if (p.bg) await preloadLogo(p.bg);
+}
 
 const linkList = (config.links || []).filter((l) => l.url);
 for (const themeName of ['light', 'dark']) {
@@ -1763,6 +1767,9 @@ for (const themeName of ['light', 'dark']) {
   };
   (config.projects || []).forEach((p, i) => {
     built[`project-${i + 1}`] = buildProject(t, p, i);
+  });
+  (config.research || []).forEach((p, i) => {
+    built[`research-${i + 1}`] = buildProject(t, p, i);
   });
   if (linkList.length) built['connect-heading'] = buildConnectHeading(t);
   linkList.forEach((l, i) => {

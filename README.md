@@ -134,59 +134,13 @@ My interests span offensive security, network security, Active Directory, Androi
 
 I believe cybersecurity knowledge is best demonstrated through practical research, original challenges, technical experimentation, and useful security tools.
 
-### 🧪 CTF CHALLENGE DEVELOPMENT
+<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/research-1.svg?v=4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/research-1.svg?v=4"><img align="top" width="49%" alt="Malware Research &amp; Analysis" src="profile/cards/light/research-1.svg?v=4"></picture>&nbsp;&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/research-2.svg?v=4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/research-2.svg?v=4"><img align="top" width="49%" alt="comptia-plus-app — CompTIA Security+ and Pentest+ exam simulator with 4,742 practice questions." src="profile/cards/light/research-2.svg?v=4"></picture></div>
 
-- Created OSINT-based CTF challenges.
-- Developed Reverse Engineering challenges.
-- Worked on CTF backend integration and testing.
-- Participated in challenge validation and event preparation.
-- Contributed to CTF platform testing and technical activities.
+<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/research-3.svg?v=4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/research-3.svg?v=4"><img align="top" width="49%" alt="Network &amp; Active Directory Security" src="profile/cards/light/research-3.svg?v=4"></picture>&nbsp;&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/research-4.svg?v=4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/research-4.svg?v=4"><img align="top" width="49%" alt="comptia-plus-app — CompTIA Security+ and Pentest+ exam simulator with 4,742 practice questions." src="profile/cards/light/research-4.svg?v=4"></picture></div>
 
-### 🦠 MALWARE RESEARCH & ANALYSIS
+<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/research-5.svg?v=4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/research-5.svg?v=4"><img align="top" width="49%" alt="System Administration &amp; Troubleshooting" src="profile/cards/light/research-5.svg?v=4"></picture>&nbsp;&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/research-6.svg?v=4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/research-6.svg?v=4"><img align="top" width="49%" alt="comptia-plus-app — CompTIA Security+ and Pentest+ exam simulator with 4,742 practice questions." src="profile/cards/light/research-6.svg?v=4"></picture></div>
 
-- Explored malware behavior and analysis techniques.
-- Worked on WannaCry ransomware awareness and demonstration.
-- Studied malware execution and defensive security concepts.
-- Explored malware analysis environments and techniques.
-
-### 📱 ANDROID SECURITY RESEARCH
-
-- Explored Android static and dynamic analysis.
-- Worked with MobSF and Frida.
-- Investigated Android application vulnerabilities.
-- Experimented with mobile security testing environments.
-- Explored APK analysis and application security.
-
-### 🌐 NETWORK & ACTIVE DIRECTORY SECURITY LABS
-
-- Built and explored network security labs.
-- Practiced Active Directory enumeration.
-- Worked with Nmap, LDAP, SMB, and RPC analysis.
-- Explored Windows domain security and attack paths.
-- Practiced network traffic analysis using Wireshark.
-
-### ⚙️ SECURITY AUTOMATION & DEVELOPMENT
-
-- Python-based security utilities.
-- n8n workflow automation.
-- Reconnaissance and security analysis scripts.
-- Experimental cybersecurity tool development.
-- Security workflow automation.
-
-### 🖥️ SYSTEM ADMINISTRATION & TROUBLESHOOTING
-
-- Linux system installation, configuration, and maintenance.
-- Windows and Linux operating system troubleshooting.
-- Software installation, configuration, and error resolution.
-- Package management and dependency troubleshooting.
-- Bootloader and system recovery troubleshooting.
-- Virtualization setup and troubleshooting.
-- Network configuration and connectivity diagnostics.
-
-**Status:** Research, development, and continuous experimentation.
-
-[Explore My GitHub Repositories](https://github.com/abhinavms404)
-
+**Status:** Active in research, development, practical experimentation, and continuous learning.
 
 <div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/projects-heading.svg?v=4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/projects-heading.svg?v=4"><img align="top" width="100%" alt="Projects" src="profile/cards/light/projects-heading.svg?v=4"></picture></div>
 <div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/project-1.svg?v=4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/project-1.svg?v=4"><img align="top" width="49%" alt="Astro-DoxX — A gamified OSINT CTF platform — track down two alien operatives hiding among humans." src="profile/cards/light/project-1.svg?v=4"></picture>&nbsp;&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/project-2.svg?v=4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/project-2.svg?v=4"><img align="top" width="49%" alt="comptia-plus-app — CompTIA Security+ and Pentest+ exam simulator with 4,742 practice questions." src="profile/cards/light/project-2.svg?v=4"></picture></div>

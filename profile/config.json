@@ -377,5 +377,79 @@
     "gamma": 0.85
   },
   "cycleSeconds": 12,
-  "paletteCycleSeconds": 36
+  "paletteCycleSeconds": 36,
+  "research": [
+    {
+      "name": "CTF Challenge Development",
+      "description": "Built OSINT and reverse engineering challenges, backend integration and event testing.",
+      "tags": [
+        "osint",
+        "rev",
+        "ctf"
+      ],
+      "meta": "offensive",
+      "metaColor": "#F85149",
+      "bg": "profile/research/ctf.jpg"
+    },
+    {
+      "name": "Malware Research & Analysis",
+      "description": "Studied malware behavior, WannaCry demos and analysis environments.",
+      "tags": [
+        "malware",
+        "dfir",
+        "ghidra"
+      ],
+      "meta": "defensive",
+      "metaColor": "#3FB950",
+      "bg": "profile/research/malware.jpg"
+    },
+    {
+      "name": "Android Security Research",
+      "description": "Static and dynamic APK analysis with MobSF, Frida and Genymotion.",
+      "tags": [
+        "android",
+        "frida",
+        "mobsf"
+      ],
+      "meta": "mobile",
+      "metaColor": "#A371F7",
+      "bg": "profile/research/android.jpg"
+    },
+    {
+      "name": "Network & Active Directory Security",
+      "description": "Built security labs and enumerated AD with Nmap, LDAP, SMB and RPC.",
+      "tags": [
+        "ad",
+        "network",
+        "nmap"
+      ],
+      "meta": "offensive",
+      "metaColor": "#F85149",
+      "bg": "profile/research/network.jpg"
+    },
+    {
+      "name": "Security Automation & Development",
+      "description": "Python security utilities, reconnaissance scripts and n8n workflows.",
+      "tags": [
+        "python",
+        "n8n",
+        "recon"
+      ],
+      "meta": "engineering",
+      "metaColor": "#58A6FF",
+      "bg": "profile/research/automation.jpg"
+    },
+    {
+      "name": "System Administration & Troubleshooting",
+      "description": "Linux/Windows setup, recovery, virtualization and connectivity diagnostics.",
+      "tags": [
+        "linux",
+        "windows",
+        "recovery"
+      ],
+      "meta": "sysadmin",
+      "metaColor": "#D29922",
+      "bg": "profile/research/sysadmin.jpg"
+    }
+  ]
 }
