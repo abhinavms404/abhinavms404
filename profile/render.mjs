@@ -29,8 +29,6 @@ const data = fetched || sampleData();
 /* ------------------------------------------------------------------ */
 
 const PALETTE_CYCLE = config.paletteCycleSeconds ?? 240;
-const START_PALETTE = process.env.PALETTE === 'gold' ? 'gold' : 'pink';
-const OTHER_PALETTE = START_PALETTE === 'gold' ? 'pink' : 'gold';
 
 const PALETTES = {
   pink: {
@@ -105,7 +103,46 @@ const PALETTES = {
       face: ['#3E3109', '#5F4A0B', '#876B0C', '#B88F0D', '#E6B714', '#FFCC3D', '#FFE39A'],
     },
   },
+  blue: {
+    light: {
+      card: '#F4F9FF',
+      border: '#C9DDF2',
+      text: '#0A1B2B',
+      muted: '#5A7893',
+      accent: '#0B72E7',
+      accentDeep: '#064E9E',
+      accentText: '#0B5FC4',
+      sheen: '#7FC4FF',
+      empty: '#E1EDF9',
+      tile: '#F0F7FE',
+      tileBorder: '#C9DDF2',
+      tag: '#EAF3FC',
+      tagBorder: '#C3D9EF',
+      shades: ['#E1EDF9', '#BBD7F2', '#69A9EA', '#1F7BD8', '#064E9E'],
+      face: ['#083B6E', '#0A4E8F', '#0C62B5', '#0F7BDB', '#3A9BEF', '#8CC4F7', '#D6EAFB'],
+    },
+    dark: {
+      card: '#070D15',
+      border: '#1B2E44',
+      text: '#EAF4FF',
+      muted: '#9DB8D4',
+      accent: '#4DA3FF',
+      accentDeep: '#1E7BE0',
+      accentText: '#4DA3FF',
+      sheen: '#8CC8FF',
+      empty: '#0F1B29',
+      tile: '#0B1522',
+      tileBorder: '#22374F',
+      tag: '#0E1A28',
+      tagBorder: '#22374F',
+      shades: ['#0F1B29', '#123356', '#174E86', '#1E6FBF', '#4DA3FF'],
+      face: ['#0A2238', '#0D3050', '#11406C', '#15538C', '#1E6AB5', '#3F93E6', '#8CC8FF'],
+    },
+  },
 };
+
+const START_PALETTE = PALETTES[process.env.PALETTE] ? process.env.PALETTE : 'pink';
+const PALETTE_ORDER = [START_PALETTE, ...Object.keys(PALETTES).filter((k) => k !== START_PALETTE)];
 
 function flattenPalette(p) {
   const flat = {};
@@ -1161,24 +1198,25 @@ async function finalizeSvg(card, themeName, t) {
   const delays = [...collectDelays(body)].sort((a, b) => a - b);
   const delayCss = delays.map((n) => `.d${n}{animation-delay:${n * 40}ms}`).join('');
 
-  // palette rotation: royal pink <-> gold, each holding for half the cycle
-  const palA = flattenPalette(PALETTES[START_PALETTE][themeName]);
-  const palB = flattenPalette(PALETTES[OTHER_PALETTE][themeName]);
+  // palette rotation: pink -> gold -> blue, each holding a third of the cycle
+  const palList = PALETTE_ORDER.map((name) => flattenPalette(PALETTES[name][themeName]));
   const decl = (flat) =>
     Object.entries(flat)
       .map(([k, v]) => `${cssVarName(k)}:${v}`)
       .join(';');
-  const declA = decl(palA);
-  const declB = decl(palB);
-  const propCss = Object.keys(palA)
-    .map((k) => `@property ${cssVarName(k)}{syntax:'<color>';inherits:true;initial-value:${palA[k]}}`)
+  const decls = palList.map(decl);
+  const propCss = Object.keys(palList[0])
+    .map((k) => `@property ${cssVarName(k)}{syntax:'<color>';inherits:true;initial-value:${palList[0][k]}}`)
     .join('');
   const blend = Math.min(10, (1.2 / PALETTE_CYCLE) * 100);
-  const p1 = Number((50 - blend / 2).toFixed(4));
-  const p2 = Number((50 + blend / 2).toFixed(4));
-  const p3 = Number((100 - blend / 2).toFixed(4));
+  const seg = 100 / palList.length;
+  const stops = palList.map((_, i) => {
+    const start = i === 0 ? 0 : Number((i * seg + blend / 2).toFixed(4));
+    const end = Number(((i + 1) * seg - blend / 2).toFixed(4));
+    return `${start}%,${end}%{${decls[i]}}`;
+  });
   const paletteCss =
-    `@keyframes palette{0%,${p1}%{${declA}}${p2}%,${p3}%{${declB}}100%{${declA}}}` +
+    `@keyframes palette{${stops.join('')}100%{${decls[0]}}}` +
     `svg{animation:palette ${PALETTE_CYCLE}s linear infinite both}`;
 
   const css = `${propCss}
@@ -1190,7 +1228,7 @@ ${delayCss}
 ${extraCss}
 @media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}`;
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="${declA}">
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="${decls[0]}">
 <defs>${defs}</defs>
 <style><![CDATA[${css}]]></style>
 ${body}
@@ -1285,7 +1323,7 @@ function buildPreview() {
 <div class="bar">
   <button id="btn-light" class="on" onclick="show('light')">Light</button>
   <button id="btn-dark" onclick="show('dark')">Dark</button>
-  <span class="hint">palette rotates royal pink \u21c4 gold every ${Math.round(PALETTE_CYCLE / 2)}s</span>
+  <span class="hint">palette rotates pink \u21c4 gold \u21c4 blue every ${Math.round(PALETTE_CYCLE / 3)}s</span>
 </div>
 <div class="wrap">
   <div id="sheet-light" class="sheet light">${light}</div>

@@ -252,10 +252,6 @@ Completed
 
 ## `$ cat certifications.md`
 
-🏆 **CERTIFICATIONS & CREDENTIALS**
-
-- NASSCOM NCVET – Security Analyst V3
-
 ### 📚 CURRENTLY PREPARING
 
 - CompTIA PenTest+ — Certification Preparation
