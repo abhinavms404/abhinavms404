@@ -1255,6 +1255,10 @@ function buildFooter(t) {
   const CY = '#3BE8FF';
   const VI = '#8B5CFF';
   const PK = '#FF4FD8';
+  // orbit uses the Adopix UI "sunset glass" gold palette
+  const OC = '#FFD166';
+  const OV = '#FF7A59';
+  const OP = '#FF4F9A';
 
   // orbit loader (from Adopix UI)
   parts.push(`<circle cx="${cx}" cy="${cy}" r="26" fill="none" stroke="${t.border}" stroke-width="1.4"/>`);
@@ -1263,10 +1267,10 @@ function buildFooter(t) {
       `<circle cx="${cx}" cy="${cy}" r="17" fill="none" stroke="url(#orbg)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="72 35"/></g>`
   );
   parts.push(
-    `<g class="orbdot1" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy - 26}" r="4.5" fill="${CY}"/></g>`
+    `<g class="orbdot1" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy - 26}" r="4.5" fill="${OC}"/></g>`
   );
   parts.push(
-    `<g class="orbdot2" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy - 17}" r="3.5" fill="${PK}"/></g>`
+    `<g class="orbdot2" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy - 17}" r="3.5" fill="${OP}"/></g>`
   );
   parts.push(`<circle cx="${cx}" cy="${cy}" r="4" fill="#fff" class="orbcore"/>`);
 
@@ -1301,7 +1305,7 @@ function buildFooter(t) {
 
   const defs =
     `<linearGradient id="orbg" x1="0" y1="0" x2="1" y2="1">` +
-    `<stop offset="0" stop-color="${CY}"/><stop offset="1" stop-color="${VI}"/></linearGradient>` +
+    `<stop offset="0" stop-color="${OC}"/><stop offset="1" stop-color="${OV}"/></linearGradient>` +
     `<linearGradient id="glowg" x1="0" y1="0" x2="1" y2="0">` +
     `<stop offset="0" stop-color="${CY}"/><stop offset=".5" stop-color="${VI}"/><stop offset="1" stop-color="${PK}"/></linearGradient>` +
     `<linearGradient id="splashg" x1="0" y1="0" x2="1" y2="0">` +
