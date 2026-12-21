@@ -33,6 +33,6 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 
 .d3{animation-delay:120ms}.d4{animation-delay:160ms}
 
-@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}]]></style>
+@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg,.nameA,.nameB{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}]]></style>
 <rect x="1" y="1" width="1278" height="131" rx="18" fill="var(--bg)" stroke="var(--bd)" stroke-width="2"/><rect x="40" y="41" width="12" height="12" rx="2.5" fill="var(--ac)"/><text x="63" y="52" font-size="20" font-weight="700" fill="var(--tx)">let's connect</text><text x="235" y="52" font-size="17" font-weight="400" fill="var(--mu)">find me around the web</text><text x="40" y="92" font-size="16" font-weight="400" fill="var(--mu)" class="f d3">I'm always open to collaborating on meaningful cybersecurity projects, CTF development, research, technical experimentation,</text><text x="40" y="115" font-size="16" font-weight="400" fill="var(--mu)" class="f d4">and security tool development.</text>
 </svg>

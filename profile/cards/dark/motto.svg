@@ -33,6 +33,6 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 
 .d0{animation-delay:0ms}.d2{animation-delay:80ms}.d100{animation-delay:4000ms}.d200{animation-delay:8000ms}
 @keyframes msg{0%,4%{opacity:0}8%,28%{opacity:1}34%,100%{opacity:0}}.msg{animation:msg 12s ease-in-out infinite both}
-@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}]]></style>
+@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg,.nameA,.nameB{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}]]></style>
 <rect x="1" y="1" width="1278" height="110" rx="18" fill="var(--bg)" stroke="var(--bd)" stroke-width="2"/><text x="211" y="68" font-size="26" font-weight="400" fill="var(--mu)" class="f d2">Always learning. Always building. Always investigating.</text><text x="211" y="68" font-size="26" font-weight="700" fill="var(--ac)" class="msg d0">Always learning.</text><text x="476.2" y="68" font-size="26" font-weight="700" fill="var(--ac)" class="msg d100">Always building.</text><text x="741.4" y="68" font-size="26" font-weight="700" fill="var(--ac)" class="msg d200">Always investigating.</text><rect x="1081" y="47" width="13" height="24" rx="2" fill="var(--ac)" class="blink"/>
 </svg>

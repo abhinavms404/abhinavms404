@@ -33,6 +33,6 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 
 
 
-@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}]]></style>
+@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg,.nameA,.nameB{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}]]></style>
 <rect x="1" y="1" width="1278" height="90" rx="18" fill="var(--bg)" stroke="var(--bd)" stroke-width="2"/><rect x="40" y="41" width="12" height="12" rx="2.5" fill="var(--ac)"/><text x="63" y="52" font-size="20" font-weight="700" fill="var(--tx)">projects</text><text x="175" y="52" font-size="17" font-weight="400" fill="var(--mu)">four things i've been building</text>
 </svg>

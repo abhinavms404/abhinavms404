@@ -33,6 +33,6 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 
 .d8{animation-delay:320ms}
 
-@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}]]></style>
+@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg,.nameA,.nameB{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}]]></style>
 <rect x="1" y="1" width="294" height="90" rx="18" fill="var(--bg)" stroke="var(--bd)" stroke-width="2"/><g class="f d8"><g transform="translate(89.6,32) scale(1.17)" style="color:#71A6DC" fill="none" stroke="currentColor" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3.2"/><circle cx="8" cy="8.2" r="1.15" fill="currentColor" stroke="none"/><path d="M8 11.2V17"/><path d="M12.3 17v-5.8"/><path d="M12.3 13.6c.5-1.5 1.6-2.4 3-2.4 1.6 0 2.9 1.1 2.9 3.2V17"/></g><text x="129.6" y="51.5" font-size="16" font-weight="700" fill="var(--tx)">linkedin</text></g>
 </svg>

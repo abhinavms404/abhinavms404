@@ -611,7 +611,7 @@ function buildHeader(t, themeName, photoA, photoB) {
         });
       });
     });
-    parts.push(`<g class="${wi === 0 ? 'nameA' : 'nameB'}">${cells.join('')}</g>`);
+    parts.push(`<g class="${wi === 0 ? 'nameA' : 'nameB'}"${wi === 0 ? '' : ' opacity="0"'}>${cells.join('')}</g>`);
   });
   const blockH = totalRows * nPitch;
 
@@ -648,7 +648,7 @@ function buildHeader(t, themeName, photoA, photoB) {
     `<stop offset="0.5" stop-color="${t.sheen}" stop-opacity="0.55"/>` +
     `<stop offset="1" stop-color="${t.sheen}" stop-opacity="0"/>` +
     '</linearGradient>';
-  const extraCss = `@keyframes nsA{0%{opacity:1}50%,100%{opacity:0}}@keyframes nsB{0%{opacity:0}50%,100%{opacity:1}}.nameA{animation:nsA 4s steps(1,end) infinite both}.nameB{animation:nsB 4s steps(1,end) infinite both}` + `@keyframes sweep{0%,19%{transform:translateX(0);opacity:0}24%{opacity:.8}40%{transform:translateX(${N(nameW + 180)}px);opacity:0}100%{transform:translateX(${N(nameW + 180)}px);opacity:0}}.sweep{animation:sweep ${CYCLE}s linear infinite both}` + `@keyframes photoswap{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}.photoalt{animation:photoswap ${CYCLE}s ease-in-out infinite both}`;
+  const extraCss = `@keyframes nsA{0%{opacity:1}50%,100%{opacity:0}}@keyframes nsB{0%{opacity:0}50%,100%{opacity:1}}.nameA{animation:nsA 8s steps(1,end) infinite both}.nameB{animation:nsB 8s steps(1,end) infinite both}` + `@keyframes sweep{0%,19%{transform:translateX(0);opacity:0}24%{opacity:.8}40%{transform:translateX(${N(nameW + 180)}px);opacity:0}100%{transform:translateX(${N(nameW + 180)}px);opacity:0}}.sweep{animation:sweep ${CYCLE}s linear infinite both}` + `@keyframes photoswap{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}.photoalt{animation:photoswap ${CYCLE}s ease-in-out infinite both}`;
   return { w: W, h: H, body: parts.join(''), defs, extraCss };
 }
 
@@ -1363,7 +1363,7 @@ ${paletteCss}
 ${KEYFRAMES}
 ${delayCss}
 ${extraCss}
-@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}`;
+@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg,.nameA,.nameB{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}`;
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="${decls[0]}">
 <defs>${defs}</defs>
