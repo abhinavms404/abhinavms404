@@ -228,25 +228,7 @@ My interests span offensive security, network security, Active Directory, Androi
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-automation.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-automation.svg"><img width="100%" alt="Automation &amp; Security Engineering — Python Automation, n8n Workflow Automation, Custom Security Utilities, Security Lab Development, CTF Challenge Development, Technical Research &amp; Experimentation" src="profile/cards/light/stack-automation.svg"></picture></p>
 # 04 / EDUCATION
 
-## `$ cat education.txt`
-
-🎓 **Bachelor of Computer Applications (BCA)**
-
-Vidya Vikas First Grade College, Mysore
-
-2021 – 2024
-
-🎓 **Advanced Diploma in Information Security (ADIS)**
-
-Offenso Hackers Academy, Calicut
-
-Completed
-
-📘 **Diploma in Computer Applications (DCA)**
-
-2020 – 2021
-
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/education.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/education.svg"><img width="100%" alt="Education — Kali terminal running cat education.txt" src="profile/cards/light/education.svg"></picture></p>
 
 # 05 / CERTIFICATIONS & CREDENTIALS
 
