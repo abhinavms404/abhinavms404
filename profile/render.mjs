@@ -1086,7 +1086,7 @@ function buildCertifications(t) {
   tile += `<rect x="${N(x + 0.8)}" y="${N(y + 0.8)}" width="${N(tileW - 1.6)}" height="${N(tileH - 1.6)}" rx="15.2" fill="none" stroke="var(--ac)" stroke-opacity=".30" stroke-width="1.6"/>`;
   tile += `<rect x="${N(x + 11)}" y="${N(y + 3)}" width="${N(tileW - 22)}" height="2.2" rx="1.1" fill="var(--sh)" opacity=".7"/>`;
   tile += `<circle cx="${N(cx)}" cy="${N(cy)}" r="26" fill="url(#disc)" stroke="var(--ac)" stroke-opacity=".45" stroke-width="1.4"/>`;
-  tile += `<text x="${N(cx)}" y="${N(cy + 7)}" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ac)">PT+</text>`;
+  tile += iconMarkup({ name: 'CompTIA PenTest+', logo: 'profile/logos/comptia.svg' }, cx, cy, 40, t);
   tile += T(x + 92, cy - 4, 'CompTIA PenTest+', 21, t.text, { weight: 700 });
   tile += T(x + 92, cy + 20, 'currently preparing', 14.5, t.muted);
   parts.push(`<g class="f ${dc(150)}">${tile}</g>`);
@@ -1679,6 +1679,8 @@ for (const list of Object.values(stackGroups)) {
     for (const f of typeof it.logo === 'string' ? [it.logo] : Object.values(it.logo)) await preloadLogo(f);
   }
 }
+
+await preloadLogo('profile/logos/comptia.svg');
 
 const linkList = (config.links || []).filter((l) => l.url);
 for (const themeName of ['light', 'dark']) {
