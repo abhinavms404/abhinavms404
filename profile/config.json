@@ -38,72 +38,212 @@
       "date": "2025"
     }
   ],
-  "stack": [
-    {
-      "name": "Linux",
-      "icon": "linux"
-    },
-    {
-      "name": "Python",
-      "icon": "python"
-    },
-    {
-      "name": "Bash",
-      "icon": "gnubash"
-    },
-    {
-      "name": "C",
-      "icon": "c"
-    },
-    {
-      "name": "JavaScript",
-      "icon": "javascript"
-    },
-    {
-      "name": "Git",
-      "icon": "git"
-    },
-    {
-      "name": "Docker",
-      "icon": "docker"
-    },
-    {
-      "name": "Ghidra",
-      "icon": "ghidra"
-    },
-    {
-      "name": "JADX",
-      "icon": "jadx"
-    },
-    {
-      "name": "Nmap",
-      "icon": "nmap"
-    },
-    {
-      "name": "Burp Suite",
-      "icon": "burpsuite"
-    },
-    {
-      "name": "Wireshark",
-      "icon": "wireshark"
-    },
-    {
-      "name": "Metasploit",
-      "icon": "metasploit"
-    },
-    {
-      "name": "SQLMap",
-      "icon": "sqlmap"
-    },
-    {
-      "name": "FFUF",
-      "icon": "ffuf"
-    },
-    {
-      "name": "Hydra",
-      "icon": "hydra"
-    }
-  ],
+  "stack": {
+    "languages": [
+      {
+        "name": "Python",
+        "icon": "python"
+      },
+      {
+        "name": "Bash",
+        "icon": "gnubash"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "javascript"
+      },
+      {
+        "name": "SQL",
+        "abbr": "SQL"
+      },
+      {
+        "name": "PowerShell",
+        "abbr": "PS"
+      },
+      {
+        "name": "HTML5",
+        "icon": "html5"
+      },
+      {
+        "name": "CSS3",
+        "abbr": "CSS"
+      }
+    ],
+    "tools": [
+      {
+        "name": "Nmap",
+        "icon": "nmap"
+      },
+      {
+        "name": "Wireshark",
+        "icon": "wireshark"
+      },
+      {
+        "name": "Burp Suite",
+        "icon": "burpsuite"
+      },
+      {
+        "name": "Metasploit",
+        "icon": "metasploit"
+      },
+      {
+        "name": "SQLMap",
+        "icon": "sqlmap"
+      },
+      {
+        "name": "ffuf",
+        "icon": "ffuf"
+      },
+      {
+        "name": "Hydra",
+        "icon": "hydra"
+      },
+      {
+        "name": "Aircrack-ng",
+        "abbr": "AC"
+      },
+      {
+        "name": "Nessus",
+        "abbr": "NE"
+      },
+      {
+        "name": "NetExec",
+        "abbr": "NX"
+      },
+      {
+        "name": "Active Directory",
+        "abbr": "AD"
+      },
+      {
+        "name": "Windows Server",
+        "abbr": "WS"
+      },
+      {
+        "name": "LDAP",
+        "abbr": "LD"
+      },
+      {
+        "name": "SMB",
+        "abbr": "SM"
+      },
+      {
+        "name": "RPC",
+        "abbr": "RP"
+      },
+      {
+        "name": "BloodHound",
+        "abbr": "BH"
+      },
+      {
+        "name": "Group Policy",
+        "abbr": "GP"
+      },
+      {
+        "name": "Ghidra",
+        "icon": "ghidra"
+      },
+      {
+        "name": "JADX",
+        "icon": "jadx"
+      },
+      {
+        "name": "Frida",
+        "abbr": "FR"
+      },
+      {
+        "name": "MobSF",
+        "abbr": "MO"
+      },
+      {
+        "name": "Genymotion",
+        "abbr": "GE"
+      },
+      {
+        "name": "Splunk",
+        "icon": "splunk"
+      },
+      {
+        "name": "Wazuh",
+        "abbr": "WA"
+      },
+      {
+        "name": "ELK Stack",
+        "icon": "elasticstack"
+      },
+      {
+        "name": "Suricata",
+        "abbr": "SU"
+      },
+      {
+        "name": "Security Onion",
+        "abbr": "SO"
+      },
+      {
+        "name": "Kali Linux",
+        "icon": "kalilinux"
+      },
+      {
+        "name": "Arch Linux",
+        "icon": "archlinux"
+      },
+      {
+        "name": "Windows",
+        "abbr": "WN"
+      },
+      {
+        "name": "Ubuntu",
+        "icon": "ubuntu"
+      },
+      {
+        "name": "VirtualBox",
+        "icon": "virtualbox"
+      },
+      {
+        "name": "VMware",
+        "icon": "vmware"
+      },
+      {
+        "name": "Docker",
+        "icon": "docker"
+      },
+      {
+        "name": "Cisco Packet Tracer",
+        "icon": "cisco"
+      },
+      {
+        "name": "systemd",
+        "abbr": "SD"
+      },
+      {
+        "name": "GRUB",
+        "abbr": "GR"
+      },
+      {
+        "name": "Pacman",
+        "abbr": "PC"
+      },
+      {
+        "name": "APT",
+        "abbr": "APT"
+      },
+      {
+        "name": "n8n",
+        "icon": "n8n"
+      },
+      {
+        "name": "Django",
+        "icon": "django"
+      },
+      {
+        "name": "Git",
+        "icon": "git"
+      },
+      {
+        "name": "GitHub",
+        "icon": "github"
+      }
+    ]
+  },
   "projects": [
     {
       "name": "Astro-DoxX",

@@ -209,7 +209,9 @@ My interests span offensive security, network security, Active Directory, Androi
 
 ---
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack.svg"><img width="100%" alt="Stack — Linux, Python, Bash, C, JavaScript, Git, Docker, Ghidra, JADX, Nmap, Burp Suite, Wireshark, Metasploit, SQLMap, FFUF, Hydra" src="profile/cards/light/stack.svg"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-languages.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-languages.svg"><img width="100%" alt="Languages — Python, Bash, JavaScript, SQL, PowerShell, HTML5, CSS3" src="profile/cards/light/stack-languages.svg"></picture></p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/stack-tools.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/stack-tools.svg"><img width="100%" alt="Tools — Nmap, Wireshark, Burp Suite, Metasploit, SQLMap, ffuf, Hydra, Aircrack-ng, Nessus, NetExec, Active Directory, Windows Server, LDAP, SMB, RPC, BloodHound, Group Policy, Ghidra, JADX, Frida, MobSF, Genymotion, Splunk, Wazuh, ELK Stack, Suricata, Security Onion, Kali Linux, Arch Linux, Windows, Ubuntu, VirtualBox, VMware, Docker, Cisco Packet Tracer, systemd, GRUB, Pacman, APT, n8n, Django, Git, GitHub" src="profile/cards/light/stack-tools.svg"></picture></p>
 
 # 04 / EDUCATION
 

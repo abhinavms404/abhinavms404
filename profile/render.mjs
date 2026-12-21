@@ -649,9 +649,10 @@ function buildAbout(t) {
   return { w: W, h: H, body: parts.join('') };
 }
 
-function buildStack(t) {
+function buildStack(t, group = 'stack', items = null) {
   const W = 1280;
-  const tools = config.stack || [];
+  const sc = config.stack;
+  const tools = items || (Array.isArray(sc) ? sc : (sc && sc[group]) || []);
   const perRow = 8;
   const rows = Math.max(1, Math.ceil(tools.length / perRow));
   const tileW = 141;
@@ -669,7 +670,7 @@ function buildStack(t) {
     `<stop offset="0" class="ga" stop-opacity=".38"/><stop offset="1" class="ga" stop-opacity=".07"/></radialGradient>` +
     `<linearGradient id="glint" x1="0" y1="0" x2="1" y2="0">` +
     `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
-  const parts = [frame(W, H, t), sectionHead(t, 'stack', `ls ~/stack | wc -l \u2192 ${tools.length}`)];
+  const parts = [frame(W, H, t), sectionHead(t, group, `ls ~/${group} | wc -l \u2192 ${tools.length}`)];
   tools.forEach((tool, i) => {
     const r = Math.floor(i / perRow);
     const c = i % perRow;
@@ -1153,7 +1154,10 @@ function buildReadme(forceTheme, base) {
   const rows = [];
   rows.push(row(img('header', `${h.fullName} \u2014 ${h.role}`, 100)));
   rows.push(row(img('about', `About ${h.fullName} \u2014 recent work as a git log`, 100)));
-  rows.push(row(img('stack', `Stack \u2014 ${(config.stack || []).map((s) => s.name).join(', ')}`, 100)));
+  const stackGroups = Array.isArray(config.stack) ? { stack: config.stack } : (config.stack || {});
+  for (const [group, list] of Object.entries(stackGroups)) {
+    rows.push(row(img(`stack-${group}`, `${group[0].toUpperCase() + group.slice(1)} \u2014 ${(list || []).map((s) => s.name).join(', ')}`, 100)));
+  }
   rows.push(
     row(
       img('stats', `GitHub stats \u2014 commits, pull requests, issues, stars and repos${sampleWord}`, 49) +
@@ -1245,10 +1249,14 @@ function iconMarkup(spec, cx, cy, size, t) {
     return `<path d="${si.path}" fill="${col}" transform="translate(${N(cx - size / 2)},${N(cy - size / 2)}) scale(${N(s)})"/>`;
   }
   const markup = LINE_ICONS[slug];
-  if (!markup) return '';
-  const col = spec.color || t.accent;
-  const s = size / 24;
-  return `<g transform="translate(${N(cx - size / 2)},${N(cy - size / 2)}) scale(${N(s)})" style="color:${col}" fill="none" stroke="currentColor" stroke-width="${N(1.9 / s)}" stroke-linecap="round" stroke-linejoin="round">${markup}</g>`;
+  if (markup) {
+    const col = spec.color || t.accent;
+    const s = size / 24;
+    return `<g transform="translate(${N(cx - size / 2)},${N(cy - size / 2)}) scale(${N(s)})" style="color:${col}" fill="none" stroke="currentColor" stroke-width="${N(1.9 / s)}" stroke-linecap="round" stroke-linejoin="round">${markup}</g>`;
+  }
+  const abbr = spec.abbr || '';
+  if (!abbr) return '';
+  return `<text x="${N(cx)}" y="${N(cy + size * 0.16)}" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="${N(size * 0.44)}" font-weight="700" letter-spacing=".5" fill="${spec.color || t.accent}">${abbr}</text>`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1357,7 +1365,8 @@ for (const themeName of ['light', 'dark']) {
   const built = {
     header: buildHeader(t, themeName, photo, photoAlt),
     about: buildAbout(t),
-    stack: buildStack(t),
+    'stack-languages': buildStack(t, 'languages'),
+    'stack-tools': buildStack(t, 'tools'),
     stats: buildStats(t),
     languages: buildLanguages(t),
     streak: buildStreak(t),
