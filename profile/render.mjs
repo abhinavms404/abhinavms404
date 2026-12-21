@@ -1172,7 +1172,6 @@ function buildMotto(t) {
     parts.push(T(x, y, p, size, t.accent, { weight: 700, cls: `msg ${dc(i * 4000)}` }));
     x += tw(p + ' ', size);
   });
-  parts.push(`<rect x="${N(x0 + tw(line, size) + 12)}" y="${N(y - 21)}" width="13" height="24" rx="2" fill="${t.accent}" class="blink"/>`);
   const extraCss = `@keyframes msg{0%,4%{opacity:0}8%,28%{opacity:1}34%,100%{opacity:0}}.msg{animation:msg ${CYCLE}s ease-in-out infinite both}`;
   return { w: W, h: H, body: parts.join(''), extraCss };
 }
@@ -1253,12 +1252,10 @@ function buildFooter(t) {
   const parts = [frame(W, H, t)];
   const cmd = '$ git push origin main';
   const cx0 = (W - tw(cmd, 17)) / 2;
-  const cursorX = cx0 + tw(cmd, 17) + 6;
   parts.push(
     `<g class="f ${dc(60)}">` +
       T(cx0, 46, '$', 17, t.accentText, { weight: 700 }) +
       T(cx0 + tw('$ ', 17), 46, 'git push origin main', 17, t.text) +
-      `<rect x="${N(cursorX)}" y="31.5" width="9" height="18" rx="1.5" fill="${t.accentText}" class="blink"/>` +
       `</g>`
   );
   const squares = 48;
