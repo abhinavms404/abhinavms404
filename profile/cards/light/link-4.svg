@@ -33,6 +33,6 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 
 .d10{animation-delay:400ms}
 
-@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}]]></style>
+@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}]]></style>
 <rect x="1" y="1" width="294" height="90" rx="18" fill="var(--bg)" stroke="var(--bd)" stroke-width="2"/><g class="f d10"><g transform="translate(104,32) scale(1.17)" style="color:var(--ac)" fill="none" stroke="currentColor" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5.8" width="17.6" height="12.4" rx="2.2"/><path d="M4 7.5l8 5.5 8-5.5"/></g><text x="144" y="51.5" font-size="16" font-weight="700" fill="var(--tx)">email</text></g>
 </svg>
