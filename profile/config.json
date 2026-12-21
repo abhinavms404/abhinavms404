@@ -54,7 +54,7 @@
       },
       {
         "name": "PowerShell",
-        "icon": "powershell"
+        "logo": "profile/logos/powershell.svg"
       },
       {
         "name": "SQL",
@@ -76,7 +76,7 @@
       },
       {
         "name": "Garuda Linux",
-        "icon": "garudalinux"
+        "logo": "profile/logos/garuda.svg"
       },
       {
         "name": "Ubuntu",
@@ -88,17 +88,17 @@
       },
       {
         "name": "Windows",
-        "icon": "windows"
+        "logo": "profile/logos/windows.svg"
       },
       {
         "name": "Windows Server",
-        "icon": "server"
+        "logo": "profile/logos/windows.svg"
       }
     ],
     "desktop": [
       {
         "name": "Hyprland",
-        "icon": "hyprland"
+        "logo": "profile/logos/hyprland.svg"
       },
       {
         "name": "Zsh",
@@ -112,11 +112,11 @@
     "web-dev": [
       {
         "name": "HTML5",
-        "icon": "html5"
+        "logo": "profile/logos/html.svg"
       },
       {
         "name": "CSS3",
-        "icon": "css"
+        "logo": "profile/logos/css.svg"
       },
       {
         "name": "Django",
@@ -130,7 +130,7 @@
     "network-security": [
       {
         "name": "Nmap",
-        "icon": "nmap"
+        "logo": "profile/logos/nmap.png"
       },
       {
         "name": "Wireshark",
@@ -146,15 +146,15 @@
       },
       {
         "name": "SQLMap",
-        "icon": "sqlmap"
+        "logo": "profile/logos/sqlmap.png"
       },
       {
         "name": "ffuf",
-        "icon": "ffuf"
+        "logo": "profile/logos/ffuf.png"
       },
       {
         "name": "Hydra",
-        "icon": "hydra"
+        "logo": "profile/logos/hydra.svg"
       },
       {
         "name": "Aircrack-ng",
@@ -162,11 +162,14 @@
       },
       {
         "name": "Nessus",
-        "icon": "scan"
+        "logo": {
+          "light": "profile/logos/tenable.svg",
+          "dark": "profile/logos/tenable-dark.svg"
+        }
       },
       {
         "name": "NetExec",
-        "icon": "network"
+        "logo": "profile/logos/netexec.png"
       }
     ],
     "active-directory": [
@@ -180,11 +183,11 @@
       },
       {
         "name": "LDAP",
-        "icon": "ldap"
+        "logo": "profile/logos/ldap.svg"
       },
       {
         "name": "SMB",
-        "icon": "share"
+        "logo": "profile/logos/smb.svg"
       },
       {
         "name": "RPC",
@@ -202,11 +205,11 @@
     "android-re": [
       {
         "name": "Ghidra",
-        "icon": "ghidra"
+        "logo": "profile/logos/ghidra.png"
       },
       {
         "name": "JADX",
-        "icon": "jadx"
+        "logo": "profile/logos/jadx.png"
       },
       {
         "name": "Frida",
@@ -214,33 +217,36 @@
       },
       {
         "name": "MobSF",
-        "icon": "phone"
+        "logo": "profile/logos/mobsf.png"
       },
       {
         "name": "Genymotion",
-        "icon": "android"
+        "logo": "profile/logos/genymotion.png"
       }
     ],
     "soc-siem": [
       {
         "name": "Splunk",
-        "icon": "splunk"
+        "logo": "profile/logos/splunk.svg"
       },
       {
         "name": "Wazuh",
-        "icon": "eye"
+        "logo": "profile/logos/wazuh.svg"
       },
       {
         "name": "ELK Stack",
-        "icon": "elasticstack"
+        "logo": "profile/logos/elastic.svg"
       },
       {
         "name": "Suricata",
-        "icon": "alert"
+        "logo": "profile/logos/suricata.png"
       },
       {
         "name": "Security Onion",
-        "icon": "onion"
+        "logo": {
+          "light": "profile/logos/security-onion.svg",
+          "dark": "profile/logos/security-onion-dark.svg"
+        }
       }
     ],
     "vcs": [

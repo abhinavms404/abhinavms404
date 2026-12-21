@@ -1509,7 +1509,48 @@ function siIcon(slug) {
   return SI.get(String(slug).toLowerCase()) || null;
 }
 
+const LOGO_CACHE = new Map();
+
+async function preloadLogo(file) {
+  if (LOGO_CACHE.has(file)) return;
+  const buf = await readFile(path.join(ROOT, file));
+  const ext = path.extname(file).toLowerCase();
+  const mime = ext === '.png' ? 'image/png' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : 'image/svg+xml';
+  let chip = null;
+  try {
+    const { data } = await sharp(buf).resize(8, 8, { fit: 'inside' }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    let sum = 0;
+    let wsum = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const a = data[i + 3] / 255;
+      const lum = (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255;
+      sum += lum * a;
+      wsum += a;
+    }
+    const avg = wsum ? sum / wsum : 0.5;
+    if (avg > 0.6) chip = '#0B0F14';
+    else if (avg < 0.34) chip = '#F2F5F9';
+  } catch (e) {
+    // non-fatal: logo renders without a backing chip
+  }
+  LOGO_CACHE.set(file, { uri: `data:${mime};base64,${buf.toString('base64')}`, chip });
+}
+
 function iconMarkup(spec, cx, cy, size, t) {
+  if (spec.logo) {
+    const file = typeof spec.logo === 'string' ? spec.logo : t.dark ? spec.logo.dark : spec.logo.light;
+    const entry = LOGO_CACHE.get(file);
+    if (entry) {
+      const box = size * 1.05;
+      const chip = entry.chip
+        ? `<circle cx="${N(cx)}" cy="${N(cy)}" r="${N(size * 0.58)}" fill="${entry.chip}" opacity=".92"/>`
+        : '';
+      return (
+        chip +
+        `<image x="${N(cx - box / 2)}" y="${N(cy - box / 2)}" width="${N(box)}" height="${N(box)}" preserveAspectRatio="xMidYMid meet" href="${entry.uri}"/>`
+      );
+    }
+  }
   if (spec.emoji) {
     return `<text x="${N(cx)}" y="${N(cy + size * 0.36)}" text-anchor="middle" font-size="${N(size * 0.92)}" font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji','Twemoji Mozilla',sans-serif">${spec.emoji}</text>`;
   }
@@ -1631,6 +1672,14 @@ async function loadPhotoGridFromFile(filePath) {
 const photo = await loadPhotoGridFromFile((config.photo && config.photo.file) || 'profile/avatar.jpg');
 const photoAlt = await loadPhotoGridFromFile((config.photo && (config.photo.altFile || config.photo.file2)) || (config.photo && config.photo.file) || 'profile/avatar.jpg');
 await rm(path.join(HERE, 'cards'), { recursive: true, force: true });
+
+const stackGroups = Array.isArray(config.stack) ? { stack: config.stack } : (config.stack || {});
+for (const list of Object.values(stackGroups)) {
+  for (const it of list || []) {
+    if (!it.logo) continue;
+    for (const f of typeof it.logo === 'string' ? [it.logo] : Object.values(it.logo)) await preloadLogo(f);
+  }
+}
 
 const linkList = (config.links || []).filter((l) => l.url);
 for (const themeName of ['light', 'dark']) {
