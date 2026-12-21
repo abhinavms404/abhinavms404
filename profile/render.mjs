@@ -1260,19 +1260,30 @@ function buildFooter(t) {
   const OV = VI;
   const OP = PK;
 
-  // orbit loader (from Adopix UI)
-  parts.push(`<circle cx="${cx}" cy="${cy}" r="26" fill="none" stroke="${t.border}" stroke-width="1.4"/>`);
+  // orbit loader (matching Adopix UI .ad-loader-orbit, sunset glass)
+  const R1 = 24;
+  const R2 = 16;
+  const R3 = 33;
+  const R4 = 23;
+  const pt = (deg, r) => [cx + r * Math.cos((deg * Math.PI) / 180), cy + r * Math.sin((deg * Math.PI) / 180)];
+  const arc = (a0, a1, color) => {
+    const p0 = pt(a0, R2);
+    const p1 = pt(a1, R2);
+    return `<path d="M${N(p0[0])} ${N(p0[1])} A ${R2} ${R2} 0 0 1 ${N(p1[0])} ${N(p1[1])}" fill="none" stroke="${color}" stroke-width="2.2"/>`;
+  };
+  parts.push(`<circle cx="${cx}" cy="${cy}" r="${R1}" fill="none" stroke="${t.dark ? 'rgba(255,255,255,.16)' : 'rgba(30,10,16,.16)'}" stroke-width="1.2"/>`);
+  parts.push(`<g class="orbspin" style="transform-origin:${cx}px ${cy}px">${arc(225, 315, OC)}${arc(315, 405, OV)}</g>`);
   parts.push(
-    `<g class="orbspin" style="transform-origin:${cx}px ${cy}px">` +
-      `<circle cx="${cx}" cy="${cy}" r="17" fill="none" stroke="url(#orbg)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="72 35"/></g>`
+    `<g class="orbdot1" style="transform-origin:${cx}px ${cy}px">` +
+      `<circle cx="${cx}" cy="${cy - R3}" r="11" fill="url(#dotglowG)"/>` +
+      `<circle cx="${cx}" cy="${cy - R3}" r="4.4" fill="url(#dot1G)"/></g>`
   );
   parts.push(
-    `<g class="orbdot1" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy - 26}" r="4.5" fill="${OC}"/></g>`
+    `<g class="orbdot2" style="transform-origin:${cx}px ${cy}px">` +
+      `<circle cx="${cx}" cy="${cy - R4}" r="10" fill="url(#dotglowP)"/>` +
+      `<circle cx="${cx}" cy="${cy - R4}" r="4.4" fill="url(#dot2G)"/></g>`
   );
-  parts.push(
-    `<g class="orbdot2" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy - 17}" r="3.5" fill="${OP}"/></g>`
-  );
-  parts.push(`<circle cx="${cx}" cy="${cy}" r="4" fill="#fff" class="orbcore"/>`);
+  parts.push(`<circle cx="${cx}" cy="${cy}" r="3.5" fill="${t.dark ? '#EFE9E4' : '#9D9391'}" class="orbcore"/>`);
 
   // command line
   const cmd = '$ git push origin main';
@@ -1308,6 +1319,10 @@ function buildFooter(t) {
     `<stop offset="0" stop-color="${OC}"/><stop offset="1" stop-color="${OV}"/></linearGradient>` +
     `<linearGradient id="glowg" x1="0" y1="0" x2="1" y2="0">` +
     `<stop offset="0" stop-color="${CY}"/><stop offset=".5" stop-color="${VI}"/><stop offset="1" stop-color="${PK}"/></linearGradient>` +
+    `<radialGradient id="dotglowG"><stop offset="0" stop-color="${OC}" stop-opacity=".55"/><stop offset="1" stop-color="${OC}" stop-opacity="0"/></radialGradient>` +
+    `<radialGradient id="dotglowP"><stop offset="0" stop-color="${OV}" stop-opacity=".55"/><stop offset="1" stop-color="${OV}" stop-opacity="0"/></radialGradient>` +
+    `<radialGradient id="dot1G" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFF7E6"/><stop offset=".5" stop-color="${OC}"/><stop offset="1" stop-color="#E8952A"/></radialGradient>` +
+    `<radialGradient id="dot2G" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFD9C4"/><stop offset=".5" stop-color="${OV}"/><stop offset="1" stop-color="#D94E2A"/></radialGradient>` +
     `<linearGradient id="splashg" x1="0" y1="0" x2="1" y2="0">` +
     `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="${CY}" stop-opacity=".9"/><stop offset=".5" stop-color="#fff"/><stop offset=".65" stop-color="${PK}" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
     `<clipPath id="barclip"><rect x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="3"/></clipPath>`;
@@ -1316,9 +1331,9 @@ function buildFooter(t) {
     `@keyframes orbback{to{transform:rotate(-360deg)}}` +
     `@keyframes orbcore{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}` +
     `@keyframes splashrun{0%{transform:translateX(-260px)}100%{transform:translateX(${barW}px)}}` +
-    `.orbspin{animation:orbspin 2.4s linear infinite both}` +
-    `.orbdot1{animation:orbback 5.2s linear infinite both}` +
-    `.orbdot2{animation:orbspin 3.1s linear infinite both}` +
+    `.orbspin{animation:orbspin 1.15s linear infinite both}` +
+    `.orbdot1{animation:orbspin 2.2s linear infinite both}` +
+    `.orbdot2{animation:orbback 3.2s linear infinite both}` +
     `.orbcore{animation:orbcore 1.6s ease-in-out infinite both;transform-box:fill-box;transform-origin:center}` +
     `.splashrun{animation:splashrun 1.1s linear infinite both}`;
   return { w: W, h: H, body: parts.join(''), defs, extraCss };
