@@ -791,7 +791,7 @@ function buildStack(t, group = 'stack', items = null) {
     inner += `<g class="ico ${d}" style="transform-origin:${N(cx)}px ${N(iy)}px">${iconMarkup(tool, cx, iy, 40, t)}</g>`;
     const label = wrapLabel(tool.name, tileW - 16);
     const lh = label.size + 2;
-    const startY = y + 102 - ((label.lines.length - 1) * lh) / 2;
+    const startY = y + 98 - ((label.lines.length - 1) * lh) / 2;
     label.lines.forEach((ln, k) => {
       inner += T(cx, startY + k * lh, ln, label.size, t.text, { anchor: 'middle' });
     });
