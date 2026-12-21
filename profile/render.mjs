@@ -1281,13 +1281,13 @@ function buildFooter(t) {
   );
 
   // progress glow with a colour splash running through it
-  const barW = 620;
-  const barH = 12;
-  const bx = cx - barW / 2;
-  const by = 126;
-  parts.push(`<rect x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="6" fill="url(#glowg)" opacity=".4"/>`);
+  const barW = W - 68;
+  const barH = 20;
+  const bx = 34;
+  const by = 122;
+  parts.push(`<rect x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="10" fill="url(#glowg)" opacity=".45"/>`);
   parts.push(
-    `<g clip-path="url(#barclip)"><rect class="splashrun" x="${bx}" y="${by}" width="170" height="${barH}" fill="url(#splashg)"/></g>`
+    `<g clip-path="url(#barclip)"><rect class="splashrun" x="${bx}" y="${by}" width="240" height="${barH}" fill="url(#splashg)"/></g>`
   );
 
   const status = 'everything up to date';
@@ -1306,17 +1306,17 @@ function buildFooter(t) {
     `<stop offset="0" stop-color="${CY}"/><stop offset=".5" stop-color="${VI}"/><stop offset="1" stop-color="${PK}"/></linearGradient>` +
     `<linearGradient id="splashg" x1="0" y1="0" x2="1" y2="0">` +
     `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="${CY}" stop-opacity=".9"/><stop offset=".5" stop-color="#fff"/><stop offset=".65" stop-color="${PK}" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
-    `<clipPath id="barclip"><rect x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="6"/></clipPath>`;
+    `<clipPath id="barclip"><rect x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="10"/></clipPath>`;
   const extraCss =
     `@keyframes orbspin{to{transform:rotate(360deg)}}` +
     `@keyframes orbback{to{transform:rotate(-360deg)}}` +
     `@keyframes orbcore{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}` +
-    `@keyframes splashrun{0%{transform:translateX(-180px)}100%{transform:translateX(${barW}px)}}` +
+    `@keyframes splashrun{0%{transform:translateX(-260px)}100%{transform:translateX(${barW}px)}}` +
     `.orbspin{animation:orbspin 2.4s linear infinite both}` +
     `.orbdot1{animation:orbback 5.2s linear infinite both}` +
     `.orbdot2{animation:orbspin 3.1s linear infinite both}` +
     `.orbcore{animation:orbcore 1.6s ease-in-out infinite both;transform-box:fill-box;transform-origin:center}` +
-    `.splashrun{animation:splashrun 2.8s linear infinite both}`;
+    `.splashrun{animation:splashrun 1.1s linear infinite both}`;
   return { w: W, h: H, body: parts.join(''), defs, extraCss };
 }
 
