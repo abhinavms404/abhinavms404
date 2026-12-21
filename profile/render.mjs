@@ -1226,13 +1226,13 @@ function buildProject(t, project, index) {
 }
 
 function buildLink(t, link, index) {
-  const W = 296;
+  const W = 232;
   const H = 92;
   const parts = [frame(W, H, t)];
-  const iconSize = 28;
+  const iconSize = 32;
   const gap = 12;
   const label = link.label || '';
-  const totalW = iconSize + gap + tw(label, 16);
+  const totalW = iconSize + gap + tw(label, 17.5);
   const startX = (W - totalW) / 2;
   const cy = 46;
   const slug = String(link.icon || '').toLowerCase();
@@ -1240,7 +1240,7 @@ function buildLink(t, link, index) {
   if (slug === 'github') iconColor = t.text;
   if (slug === 'linkedin') iconColor = readable('#0A66C2', t);
   let content = iconMarkup({ icon: link.icon, color: iconColor }, startX + iconSize / 2, cy, iconSize, t);
-  content += T(startX + iconSize + gap, 51.5, label, 16, t.text, { weight: 700 });
+  content += T(startX + iconSize + gap, 52, label, 17.5, t.text, { weight: 700 });
   parts.push(`<g class="f ${dc(120 + index * 90)}">${content}</g>`);
   return { w: W, h: H, body: parts.join('') };
 }
