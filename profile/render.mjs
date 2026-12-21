@@ -1188,7 +1188,7 @@ function buildProject(t, project, index) {
         `<stop offset="0" stop-color="${t.card}" stop-opacity=".97"/><stop offset=".5" stop-color="${t.card}" stop-opacity=".8"/><stop offset="1" stop-color="${t.card}" stop-opacity=".25"/></linearGradient></defs>`
     );
     parts.push(
-      `<image x="1" y="1" width="${W - 2}" height="${H - 2}" preserveAspectRatio="xMidYMid slice" href="${bg.uri}" opacity="${t.dark ? 0.55 : 0.5}" clip-path="url(#${uid}c)"/>`
+      `<image x="1" y="1" width="${W - 2}" height="${H - 2}" preserveAspectRatio="xMidYMid slice" href="${bg.uri}" opacity="${t.dark ? 0.72 : 0.66}" clip-path="url(#${uid}c)"/>`
     );
     parts.push(`<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" fill="url(#${uid}g)"/>`);
   }
