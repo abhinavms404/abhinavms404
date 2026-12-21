@@ -9,31 +9,100 @@
     "location": "Kozhikode, Kerala, India"
   },
   "about": [
-    { "text": "building Astro-DoxX, a gamified OSINT CTF platform", "date": "today" },
-    { "text": "published 24 TBC and HAUNT CTF challenges", "date": "today" },
-    { "text": "shipped comptia-plus-app with 4,742 exam questions", "date": "today" },
-    { "text": "learning malware analysis and reverse engineering", "date": "this week" },
-    { "text": "built nami-notch, a Hyprland notch with a canvas pet", "date": "Oct 2026" },
-    { "text": "built Nuke, a Linux anti-forensics lab tool", "date": "Jul 2026" },
-    { "text": "init: started my journey in information security", "date": "2025" }
+    {
+      "text": "building Astro-DoxX, a gamified OSINT CTF platform",
+      "date": "today"
+    },
+    {
+      "text": "published 24 TBC and HAUNT CTF challenges",
+      "date": "today"
+    },
+    {
+      "text": "shipped comptia-plus-app with 4,742 exam questions",
+      "date": "today"
+    },
+    {
+      "text": "learning malware analysis and reverse engineering",
+      "date": "this week"
+    },
+    {
+      "text": "built nami-notch, a Hyprland notch with a canvas pet",
+      "date": "Oct 2026"
+    },
+    {
+      "text": "built Nuke, a Linux anti-forensics lab tool",
+      "date": "Jul 2026"
+    },
+    {
+      "text": "init: started my journey in information security",
+      "date": "2025"
+    }
   ],
   "stack": [
-    { "name": "Linux", "icon": "linux" },
-    { "name": "Python", "icon": "python" },
-    { "name": "Bash", "icon": "gnubash" },
-    { "name": "C", "icon": "c" },
-    { "name": "JavaScript", "icon": "javascript" },
-    { "name": "Git", "icon": "git" },
-    { "name": "Docker", "icon": "docker" },
-    { "name": "Ghidra", "icon": "ghidra" },
-    { "name": "JADX", "icon": "jadx" },
-    { "name": "Nmap", "icon": "nmap" },
-    { "name": "Burp Suite", "icon": "burpsuite" },
-    { "name": "Wireshark", "icon": "wireshark" },
-    { "name": "Metasploit", "icon": "metasploit" },
-    { "name": "SQLMap", "icon": "sqlmap" },
-    { "name": "FFUF", "icon": "ffuf" },
-    { "name": "Hydra", "icon": "hydra" }
+    {
+      "name": "Linux",
+      "icon": "linux"
+    },
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "Bash",
+      "icon": "gnubash"
+    },
+    {
+      "name": "C",
+      "icon": "c"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "Git",
+      "icon": "git"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "Ghidra",
+      "icon": "ghidra"
+    },
+    {
+      "name": "JADX",
+      "icon": "jadx"
+    },
+    {
+      "name": "Nmap",
+      "icon": "nmap"
+    },
+    {
+      "name": "Burp Suite",
+      "icon": "burpsuite"
+    },
+    {
+      "name": "Wireshark",
+      "icon": "wireshark"
+    },
+    {
+      "name": "Metasploit",
+      "icon": "metasploit"
+    },
+    {
+      "name": "SQLMap",
+      "icon": "sqlmap"
+    },
+    {
+      "name": "FFUF",
+      "icon": "ffuf"
+    },
+    {
+      "name": "Hydra",
+      "icon": "hydra"
+    }
   ],
   "projects": [
     {
@@ -41,42 +110,79 @@
       "url": "https://github.com/abhinavms404/Astro-DoxX",
       "description": "A gamified OSINT CTF platform — track down two alien operatives hiding among humans.",
       "language": "HTML",
-      "tags": ["osint", "ctf", "security"]
+      "tags": [
+        "osint",
+        "ctf",
+        "security"
+      ]
     },
     {
       "name": "comptia-plus-app",
       "url": "https://github.com/abhinavms404/comptia-plus-app",
       "description": "CompTIA Security+ and Pentest+ exam simulator with 4,742 practice questions.",
       "language": "Python",
-      "tags": ["flask", "comptia", "security"]
+      "tags": [
+        "flask",
+        "comptia",
+        "security"
+      ]
     },
     {
       "name": "nami-notch",
       "url": "https://github.com/abhinavms404/nami-notch",
       "description": "A tiny Hyprland/Wayland notch with live system stats and an interactive canvas pet.",
       "language": "TypeScript",
-      "tags": ["hyprland", "wayland", "gtk3"]
+      "tags": [
+        "hyprland",
+        "wayland",
+        "gtk3"
+      ]
     },
     {
       "name": "Nuke",
       "url": "https://github.com/abhinavms404/Nuke",
       "description": "POSIX-compliant Linux anti-forensics automation tool for DFIR education and lab research.",
       "language": "Shell",
-      "tags": ["linux", "dfir", "shell"]
+      "tags": [
+        "linux",
+        "dfir",
+        "shell"
+      ]
     }
   ],
   "links": [
-    { "label": "instagram", "url": "", "icon": "instagram" },
-    { "label": "github", "url": "https://github.com/abhinavms404", "icon": "github" },
-    { "label": "linkedin", "url": "", "icon": "linkedin" },
-    { "label": "email", "url": "mailto:abhinavms1386@gmail.com", "icon": "email" }
+    {
+      "label": "instagram",
+      "url": "https://www.instagram.com/abh1_n4v_/",
+      "icon": "instagram"
+    },
+    {
+      "label": "github",
+      "url": "https://github.com/abhinavms404",
+      "icon": "github"
+    },
+    {
+      "label": "linkedin",
+      "url": "https://www.linkedin.com/in/abhinavms404/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "email",
+      "url": "mailto:abhinavms1386@gmail.com",
+      "icon": "email"
+    }
   ],
   "photo": {
     "file": "profile/avatar.jpg",
     "zoom": 1.75,
     "x": 0.52,
     "y": 0.375,
-    "ellipse": { "x": 0.5, "y": 0.51, "rx": 0.372, "ry": 0.495 },
+    "ellipse": {
+      "x": 0.5,
+      "y": 0.51,
+      "rx": 0.372,
+      "ry": 0.495
+    },
     "lowPercentile": 3,
     "highPercentile": 97,
     "gamma": 0.8
