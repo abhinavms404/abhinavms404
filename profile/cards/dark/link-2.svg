@@ -18,11 +18,9 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 @keyframes glassin{0%{opacity:0;transform:scale(.3) rotate(-28deg)}3%{opacity:1;transform:scale(1.16) rotate(10deg)}6%{transform:scale(.93) rotate(-5deg)}9%{transform:scale(1.05) rotate(3deg)}12%{transform:scale(1) rotate(0deg)}26%{transform:translateY(-2.2px) scale(1) rotate(-1.4deg)}44%{transform:translateY(0) scale(1) rotate(1.4deg)}62%{transform:translateY(-1.8px) scale(1) rotate(-1deg)}80%{transform:translateY(0) scale(1) rotate(.6deg)}86%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}93%,100%{opacity:0;transform:scale(.3) rotate(22deg)}}
 @keyframes glowpulse{0%,3%{opacity:0;transform:scale(.55)}7%{opacity:1;transform:scale(1.1)}11%{opacity:.8;transform:scale(1)}22%{opacity:1;transform:scale(1.07)}34%{opacity:.72;transform:scale(1)}46%{opacity:1;transform:scale(1.07)}58%{opacity:.72;transform:scale(1)}70%{opacity:1;transform:scale(1.07)}82%{opacity:.78;transform:scale(1)}86%{opacity:.92;transform:scale(1)}93%,100%{opacity:0;transform:scale(.6)}}
 @keyframes glint{0%,16%{opacity:0;transform:translateX(-78px)}20%{opacity:.9}38%{opacity:0;transform:translateX(78px)}100%{opacity:0;transform:translateX(78px)}}
-@keyframes panelsheen{0%,20%{transform:translateX(-740px);opacity:0}24%{opacity:1}46%,100%{transform:translateX(740px);opacity:0}}
 .ico{animation:glassin 12s ease-in-out infinite both}
 .glow{animation:glowpulse 12s ease-in-out infinite both}
 .shine{animation:glint 12s ease-in-out infinite both}
-.psheen{animation:panelsheen 12s ease-in-out infinite both}
 .p{animation:pop 12s cubic-bezier(.2,.85,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
 .f{animation:rise 12s cubic-bezier(.2,.85,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
 .drop{animation:drop 12s cubic-bezier(.25,.8,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
@@ -35,6 +33,6 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 
 .d5{animation-delay:200ms}
 
-@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow{animation:none!important}.sweep,.shine,.psheen{display:none!important}svg{animation:none!important}}]]></style>
+@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}]]></style>
 <rect x="1" y="1" width="294" height="90" rx="18" fill="var(--bg)" stroke="var(--bd)" stroke-width="2"/><g class="f d5"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="var(--tx)" transform="translate(99.2,32) scale(1.17)"/><text x="139.2" y="51.5" font-size="16" font-weight="700" fill="var(--tx)">github</text></g>
 </svg>

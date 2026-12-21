@@ -462,132 +462,6 @@ const LINE_ICONS = {
     '<rect x="3" y="3" width="18" height="18" rx="3.2"/><circle cx="8" cy="8.2" r="1.15" fill="currentColor" stroke="none"/><path d="M8 11.2V17"/><path d="M12.3 17v-5.8"/><path d="M12.3 13.6c.5-1.5 1.6-2.4 3-2.4 1.6 0 2.9 1.1 2.9 3.2V17"/>',
 };
 
-const GLASS_ICONS = [
-  { label: 'Download', d: '<path d="M24 8v21"/><path d="m15 21 9 9 9-9"/><path d="M10 34v3a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-3"/>' },
-  { label: 'Upload', d: '<path d="M24 31V10"/><path d="m15 19 9-9 9 9"/><path d="M10 34v3a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-3"/>' },
-  { label: 'Check', d: '<circle cx="24" cy="24" r="17"/><path d="m16.5 24.5 5 5 10-11"/>' },
-  { label: 'Play', d: '<circle cx="24" cy="24" r="17"/><path d="M20 16.5 32 24 20 31.5V16.5Z" fill="url(#kit)" stroke="none"/>' },
-  { label: 'Send', d: '<path d="M40 8 8 21l12 4.5L25 40 40 8Z"/><path d="M20 25.5 40 8"/>' },
-  { label: 'Link', d: '<rect x="9" y="19" width="20" height="10" rx="5" transform="rotate(-45 19 24)"/><rect x="19" y="19" width="20" height="10" rx="5" transform="rotate(-45 29 24)"/>' },
-  { label: 'Shield', d: '<path d="M24 7 10 12v10c0 9.2 6 15.2 14 18 8-2.8 14-8.8 14-18V12L24 7Z"/><path d="m17.5 24 4.5 4.5 8.5-9.5"/>' },
-  { label: 'Cloud', d: '<path d="M15 27a7 7 0 0 1 .8-13.9 10 10 0 0 1 19.2 1.2A6.5 6.5 0 0 1 33 27"/><path d="M24 24v14"/><path d="m19 33.5 5 5 5-5"/>' },
-  { label: 'Folder', d: '<path d="M7 15a4 4 0 0 1 4-4h8l4 5h14a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V15Z"/>' },
-  { label: 'Search', d: '<circle cx="21" cy="21" r="11"/><path d="m30 30 9.5 9.5"/>' },
-  { label: 'User', d: '<circle cx="24" cy="17" r="8"/><path d="M9 40c1.8-8 7.6-12 15-12s13.2 4 15 12"/>' },
-  { label: 'Settings', d: '<path d="M9 15h5.5"/><path d="M22.5 15H39"/><circle cx="18" cy="15" r="4"/><path d="M9 24h14.5"/><path d="M31.5 24H39"/><circle cx="27" cy="24" r="4"/><path d="M9 33h9.5"/><path d="M26.5 33H39"/><circle cx="22" cy="33" r="4"/>' },
-];
-
-function siIcon(slug) {
-  if (!slug) return null;
-  return SI.get(String(slug).toLowerCase()) || null;
-}
-
-function iconMarkup(spec, cx, cy, size, t) {
-  const slug = String(spec.icon || '').toLowerCase();
-  const si = siIcon(slug);
-  if (si) {
-    const raw = spec.color || (si.hex ? '#' + si.hex : null) || t.accent;
-    const col = spec.color ? raw : readable(raw, t);
-    const s = size / 24;
-    return `<path d="${si.path}" fill="${col}" transform="translate(${N(cx - size / 2)},${N(cy - size / 2)}) scale(${N(s)})"/>`;
-  }
-  const markup = LINE_ICONS[slug];
-  if (!markup) return '';
-  const col = spec.color || t.accent;
-  const s = size / 24;
-  return `<g transform="translate(${N(cx - size / 2)},${N(cy - size / 2)}) scale(${N(s)})" style="color:${col}" fill="none" stroke="currentColor" stroke-width="${N(1.9 / s)}" stroke-linecap="round" stroke-linejoin="round">${markup}</g>`;
-}
-
-/* ------------------------------------------------------------------ */
-/* photo                                                               */
-/* ------------------------------------------------------------------ */
-
-async function loadPhotoGridFromFile(filePath) {
-  const p = config.photo || {};
-  const file = path.resolve(ROOT, filePath || p.file || 'profile/avatar.jpg');
-  const meta = await sharp(file).metadata();
-  const zoom = p.zoom ?? 1;
-  const cx = p.x ?? 0.5;
-  const cy = p.y ?? 0.5;
-  const minSide = Math.min(meta.width, meta.height);
-  const cropSize = Math.max(8, Math.round(minSide / zoom));
-  let left = Math.round(meta.width * cx - cropSize / 2);
-  let top = Math.round(meta.height * cy - cropSize / 2);
-  left = Math.min(Math.max(0, left), Math.max(0, meta.width - cropSize));
-  top = Math.min(Math.max(0, top), Math.max(0, meta.height - cropSize));
-  const raw = await sharp(file)
-    .rotate()
-    .extract({ left, top, width: cropSize, height: cropSize })
-    .resize(40, 40, { fit: 'fill' })
-    .removeAlpha()
-    .raw()
-    .toBuffer();
-  const px = [];
-  for (let i = 0; i < 1600; i++) px.push([raw[i * 3], raw[i * 3 + 1], raw[i * 3 + 2]]);
-
-  // optional oval mask: quantise luminance inside an ellipse and leave the rest empty
-  if (p.ellipse && typeof p.ellipse === 'object') {
-    const ex = p.ellipse.x ?? 0.5;
-    const ey = p.ellipse.y ?? 0.5;
-    const erx = p.ellipse.rx ?? 0.37;
-    const ery = p.ellipse.ry ?? 0.495;
-    const keep = [];
-    const lum = [];
-    const dist = [];
-    const border = [];
-    for (let x = 0; x < 40; x++) border.push(px[x], px[39 * 40 + x]);
-    for (let y = 1; y < 39; y++) border.push(px[y * 40], px[y * 40 + 39]);
-    const bg = [0, 1, 2].map((c) => median(border.map((v) => v[c])));
-    const tol = p.backgroundTolerance ?? 0;
-    for (let i = 0; i < 1600; i++) {
-      const c = i % 40;
-      const r = Math.floor(i / 40);
-      const x = (c + 0.5) / 40;
-      const y = (r + 0.5) / 40;
-      keep[i] = ((x - ex) / erx) ** 2 + ((y - ey) / ery) ** 2 <= 1;
-      lum[i] = 0.2126 * px[i][0] + 0.7152 * px[i][1] + 0.0722 * px[i][2];
-      dist[i] = Math.hypot(px[i][0] - bg[0], px[i][1] - bg[1], px[i][2] - bg[2]);
-    }
-    const vals = lum.filter((_, i) => keep[i] && dist[i] >= tol).sort((a, b) => a - b);
-    const loP = p.lowPercentile ?? 3;
-    const hiP = p.highPercentile ?? 97;
-    const gamma = p.gamma ?? 1;
-    const lo = vals.length ? vals[Math.floor((vals.length - 1) * (loP / 100))] : 0;
-    const hi = vals.length ? vals[Math.floor((vals.length - 1) * (hiP / 100))] : 255;
-    return lum.map((v, i) => {
-      if (!keep[i] || dist[i] < tol) return -1;
-      let n = hi > lo ? (v - lo) / (hi - lo) : 0.5;
-      n = Math.min(1, Math.max(0, n)) ** gamma;
-      return Math.max(0, Math.min(6, Math.round(n * 6)));
-    });
-  }
-
-  const border = [];
-  for (let x = 0; x < 40; x++) border.push(px[x], px[39 * 40 + x]);
-  for (let y = 1; y < 39; y++) border.push(px[y * 40], px[y * 40 + 39]);
-  const bg = [0, 1, 2].map((c) => median(border.map((v) => v[c])));
-  const tol = p.backgroundTolerance ?? 55;
-  const vals = px.map((v) => ({
-    dist: Math.hypot(v[0] - bg[0], v[1] - bg[1], v[2] - bg[2]),
-    lum: 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2],
-  }));
-  const nonBg = vals
-    .filter((v) => v.dist >= tol)
-    .map((v) => v.lum)
-    .sort((a, b) => a - b);
-  const lo = nonBg.length ? nonBg[Math.floor(nonBg.length * 0.05)] : 0;
-  const hi = nonBg.length ? nonBg[Math.floor(nonBg.length * 0.95)] : 255;
-  return vals.map((v) => {
-    if (v.dist < tol) return -1;
-    const norm = hi > lo ? (v.lum - lo) / (hi - lo) : 0.5;
-    return Math.max(0, Math.min(6, Math.round(norm * 6)));
-  });
-}
-
-/* ------------------------------------------------------------------ */
-/* cards                                                               */
-/* ------------------------------------------------------------------ */
-
 const GLYPHS = {
   A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
   B: ['11110', '10001', '10001', '11110', '10001', '10001', '11110'],
@@ -639,6 +513,7 @@ function buildHeader(t, themeName, photoA, photoB) {
   const py0 = 30;
   const pPitch = 9;
   const pCell = 8;
+  const altCells = [];
   for (let r = 0; r < 40; r++) {
     for (let c = 0; c < 40; c++) {
       const i = r * 40 + c;
@@ -648,13 +523,11 @@ function buildHeader(t, themeName, photoA, photoB) {
       const fb = b < 0 ? t.empty : t.face[b];
       const x = px0 + c * pPitch;
       const y = py0 + r * pPitch;
-      if (a === b) {
-        parts.push(`<rect x="${x}" y="${y}" width="${pCell}" height="${pCell}" rx="1.6" fill="${fa}" class="p ${dc((c + r) * 5)}"/>`);
-      } else {
-        parts.push(`<rect x="${x}" y="${y}" width="${pCell}" height="${pCell}" rx="1.6" fill="${fa}" class="p ${dc((c + r) * 5)}"><animate attributeName="fill" values="${fa};${fa};${fb};${fb};${fa}" keyTimes="0;0.46;0.5;0.96;1" dur="${CYCLE}s" begin="${((c + r) * 5)/1000}s" repeatCount="indefinite"/></rect>`);
-      }
+      parts.push(`<rect x="${x}" y="${y}" width="${pCell}" height="${pCell}" rx="1.6" fill="${fa}" class="p ${dc((c + r) * 5)}"/>`);
+      if (a !== b) altCells.push(`<rect x="${x}" y="${y}" width="${pCell}" height="${pCell}" rx="1.6" fill="${fb}"/>`);
     }
   }
+  if (altCells.length) parts.push(`<g class="photoalt">${altCells.join('')}</g>`);
 
   // name in a 5x7 pixel font, with one padding row above and below
   const name = String(config.header.name || 'ME').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').trim().slice(0, 9);
@@ -727,7 +600,7 @@ function buildHeader(t, themeName, photoA, photoB) {
     `<stop offset="0.5" stop-color="${t.sheen}" stop-opacity="0.55"/>` +
     `<stop offset="1" stop-color="${t.sheen}" stop-opacity="0"/>` +
     '</linearGradient>';
-  const extraCss = `@keyframes sweep{0%,19%{transform:translateX(0);opacity:0}24%{opacity:.8}40%{transform:translateX(${N(nameW + 180)}px);opacity:0}100%{transform:translateX(${N(nameW + 180)}px);opacity:0}}.sweep{animation:sweep ${CYCLE}s linear infinite both}`;
+  const extraCss = `@keyframes sweep{0%,19%{transform:translateX(0);opacity:0}24%{opacity:.8}40%{transform:translateX(${N(nameW + 180)}px);opacity:0}100%{transform:translateX(${N(nameW + 180)}px);opacity:0}}.sweep{animation:sweep ${CYCLE}s linear infinite both}` + `@keyframes photoswap{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}.photoalt{animation:photoswap ${CYCLE}s ease-in-out infinite both}`;
   return { w: W, h: H, body: parts.join(''), defs, extraCss };
 }
 
@@ -787,19 +660,7 @@ function buildStack(t) {
   const rowGap = 14;
   const x0 = 34;
   const y0 = 80;
-  const gTop = y0 + rows * tileH + (rows - 1) * rowGap + 18;
-  const gx0 = 34;
-  const gw = W - 68;
-  const gpad = 18;
-  const gcols = 6;
-  const ggap = 12;
-  const gTileW = (gw - gpad * 2 - (gcols - 1) * ggap) / gcols;
-  const gTileH = 88;
-  const gRowGap = 12;
-  const gTilesTop = gTop + 48;
-  const gRows = Math.ceil(GLASS_ICONS.length / gcols);
-  const gBottom = gTilesTop + gRows * gTileH + (gRows - 1) * gRowGap + 16;
-  const gH = gBottom - gTop;
+  const gBottom = y0 + rows * tileH + Math.max(0, rows - 1) * rowGap;
   const H = gBottom + 22;
   let defs =
     `<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">` +
@@ -807,12 +668,7 @@ function buildStack(t) {
     `<radialGradient id="disc" cx=".5" cy=".35" r=".72">` +
     `<stop offset="0" class="ga" stop-opacity=".38"/><stop offset="1" class="ga" stop-opacity=".07"/></radialGradient>` +
     `<linearGradient id="glint" x1="0" y1="0" x2="1" y2="0">` +
-    `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
-    `<linearGradient id="psh" x1="0" y1="0" x2="1" y2="0">` +
-    `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" class="ps" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
-    `<linearGradient id="kit" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">` +
-    `<stop offset="0" class="k0"/><stop offset=".55" class="k1"/><stop offset="1" class="k2"/></linearGradient>` +
-    `<clipPath id="gpclip"><rect x="${gx0}" y="${gTop}" width="${gw}" height="${gH}" rx="18"/></clipPath>`;
+    `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
   const parts = [frame(W, H, t), sectionHead(t, 'stack', `ls ~/stack | wc -l \u2192 ${tools.length}`)];
   tools.forEach((tool, i) => {
     const r = Math.floor(i / perRow);
@@ -838,40 +694,7 @@ function buildStack(t) {
     parts.push(`<g class="flip ${d}">${inner}</g>`);
   });
 
-  // "Original glass icons" panel — twelve hand-drawn gradient-stroke icons in glass tiles
-  parts.push(`<rect x="${gx0}" y="${gTop}" width="${gw}" height="${gH}" rx="18" fill="url(#glass)" stroke="var(--tb)" stroke-width="1.5"/>`);
-  parts.push(`<rect x="${N(gx0 + 0.75)}" y="${N(gTop + 0.75)}" width="${N(gw - 1.5)}" height="${N(gH - 1.5)}" rx="17.25" fill="none" stroke="var(--ac)" stroke-opacity=".26" stroke-width="1.5"/>`);
-  parts.push(`<rect x="${N(gx0 + 14)}" y="${N(gTop + 3)}" width="${N(gw - 28)}" height="2.2" rx="1.1" fill="var(--sh)" opacity=".6"/>`);
-  parts.push(`<rect x="${N(gx0 + gpad)}" y="${N(gTop + 19)}" width="10" height="10" rx="2.5" fill="${t.accent}"/>`);
-  const gTitle = 'original glass icons';
-  const gSub = 'twelve hand-drawn SVG icons in the kit gradient';
-  parts.push(T(gx0 + gpad + 18, gTop + 31, gTitle, 16, t.text, { weight: 700 }));
-  parts.push(T(gx0 + gpad + 18 + tw(gTitle, 16) + 14, gTop + 31, gSub, 13.5, t.muted));
-  GLASS_ICONS.forEach((gl, gi) => {
-    const gc = gi % gcols;
-    const gr = Math.floor(gi / gcols);
-    const tx = gx0 + gpad + gc * (gTileW + ggap);
-    const ty = gTilesTop + gr * (gTileH + gRowGap);
-    const tcx = tx + gTileW / 2;
-    const tcy = ty + 35;
-    const d = dc(560 + gi * 70);
-    let tc = `<rect x="${N(tx)}" y="${N(ty)}" width="${N(gTileW)}" height="${gTileH}" rx="14" fill="var(--tl)"/>`;
-    tc += `<rect x="${N(tx)}" y="${N(ty)}" width="${N(gTileW)}" height="${gTileH}" rx="14" fill="url(#glass)" stroke="var(--tb)" stroke-width="1.2"/>`;
-    tc += `<rect x="${N(tx + 0.6)}" y="${N(ty + 0.6)}" width="${N(gTileW - 1.2)}" height="${N(gTileH - 1.2)}" rx="13.4" fill="none" stroke="var(--ac)" stroke-opacity=".24" stroke-width="1.2"/>`;
-    tc +=
-      `<g class="glow ${d}" style="transform-origin:${N(tcx)}px ${N(tcy)}px">` +
-      `<circle cx="${N(tcx)}" cy="${N(tcy)}" r="21" fill="url(#disc)" opacity=".85"/></g>`;
-    tc +=
-      `<g class="ico ${d}" style="transform-origin:${N(tcx)}px ${N(tcy)}px">` +
-      `<g transform="translate(${N(tcx - 17)},${N(tcy - 17)}) scale(${N(34 / 48)})" fill="none" stroke="url(#kit)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${gl.d}</g></g>`;
-    tc += `<text x="${N(tcx)}" y="${N(ty + 73)}" font-size="11.5" font-weight="700" letter-spacing="1.3" fill="${t.muted}" text-anchor="middle">${gl.label.toUpperCase()}</text>`;
-    parts.push(`<g class="flip ${d}">${tc}</g>`);
-  });
-  parts.push(
-    `<g clip-path="url(#gpclip)"><g transform="translate(${N(gx0 + gw / 2)},${N(gTop + gH / 2)}) rotate(14)">` +
-    `<rect class="psheen" x="-90" y="${N(-gH / 2 - 60)}" width="180" height="${N(gH + 120)}" fill="url(#psh)"/></g></g>`
-  );
-  const extraCss = `.ga{stop-color:var(--ac)}.ps{stop-color:var(--sh)}.k0{stop-color:var(--sh)}.k1{stop-color:var(--ac)}.k2{stop-color:var(--ad)}`;
+  const extraCss = `.ga{stop-color:var(--ac)}`;
   return { w: W, h: H, body: parts.join(''), defs, extraCss };
 }
 
@@ -1222,11 +1045,9 @@ const KEYFRAMES = `
 @keyframes glassin{0%{opacity:0;transform:scale(.3) rotate(-28deg)}3%{opacity:1;transform:scale(1.16) rotate(10deg)}6%{transform:scale(.93) rotate(-5deg)}9%{transform:scale(1.05) rotate(3deg)}12%{transform:scale(1) rotate(0deg)}26%{transform:translateY(-2.2px) scale(1) rotate(-1.4deg)}44%{transform:translateY(0) scale(1) rotate(1.4deg)}62%{transform:translateY(-1.8px) scale(1) rotate(-1deg)}80%{transform:translateY(0) scale(1) rotate(.6deg)}86%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}93%,100%{opacity:0;transform:scale(.3) rotate(22deg)}}
 @keyframes glowpulse{0%,3%{opacity:0;transform:scale(.55)}7%{opacity:1;transform:scale(1.1)}11%{opacity:.8;transform:scale(1)}22%{opacity:1;transform:scale(1.07)}34%{opacity:.72;transform:scale(1)}46%{opacity:1;transform:scale(1.07)}58%{opacity:.72;transform:scale(1)}70%{opacity:1;transform:scale(1.07)}82%{opacity:.78;transform:scale(1)}86%{opacity:.92;transform:scale(1)}93%,100%{opacity:0;transform:scale(.6)}}
 @keyframes glint{0%,16%{opacity:0;transform:translateX(-78px)}20%{opacity:.9}38%{opacity:0;transform:translateX(78px)}100%{opacity:0;transform:translateX(78px)}}
-@keyframes panelsheen{0%,20%{transform:translateX(-740px);opacity:0}24%{opacity:1}46%,100%{transform:translateX(740px);opacity:0}}
 .ico{animation:glassin ${CYCLE}s ease-in-out infinite both}
 .glow{animation:glowpulse ${CYCLE}s ease-in-out infinite both}
 .shine{animation:glint ${CYCLE}s ease-in-out infinite both}
-.psheen{animation:panelsheen ${CYCLE}s ease-in-out infinite both}
 .p{animation:pop ${CYCLE}s cubic-bezier(.2,.85,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
 .f{animation:rise ${CYCLE}s cubic-bezier(.2,.85,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
 .drop{animation:drop ${CYCLE}s cubic-bezier(.25,.8,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
@@ -1296,7 +1117,7 @@ ${paletteCss}
 ${KEYFRAMES}
 ${delayCss}
 ${extraCss}
-@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow{animation:none!important}.sweep,.shine,.psheen{display:none!important}svg{animation:none!important}}`;
+@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}`;
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="${declA}">
 <defs>${defs}</defs>
@@ -1408,6 +1229,120 @@ function buildPreview() {
 `;
 }
 
+
+function siIcon(slug) {
+  if (!slug) return null;
+  return SI.get(String(slug).toLowerCase()) || null;
+}
+
+function iconMarkup(spec, cx, cy, size, t) {
+  const slug = String(spec.icon || '').toLowerCase();
+  const si = siIcon(slug);
+  if (si) {
+    const raw = spec.color || (si.hex ? '#' + si.hex : null) || t.accent;
+    const col = spec.color ? raw : readable(raw, t);
+    const s = size / 24;
+    return `<path d="${si.path}" fill="${col}" transform="translate(${N(cx - size / 2)},${N(cy - size / 2)}) scale(${N(s)})"/>`;
+  }
+  const markup = LINE_ICONS[slug];
+  if (!markup) return '';
+  const col = spec.color || t.accent;
+  const s = size / 24;
+  return `<g transform="translate(${N(cx - size / 2)},${N(cy - size / 2)}) scale(${N(s)})" style="color:${col}" fill="none" stroke="currentColor" stroke-width="${N(1.9 / s)}" stroke-linecap="round" stroke-linejoin="round">${markup}</g>`;
+}
+
+/* ------------------------------------------------------------------ */
+/* photo                                                               */
+/* ------------------------------------------------------------------ */
+
+async function loadPhotoGridFromFile(filePath) {
+  const p = config.photo || {};
+  const file = path.resolve(ROOT, filePath || p.file || 'profile/avatar.jpg');
+  const meta = await sharp(file).metadata();
+  const zoom = p.zoom ?? 1;
+  const cx = p.x ?? 0.5;
+  const cy = p.y ?? 0.5;
+  const minSide = Math.min(meta.width, meta.height);
+  const cropSize = Math.max(8, Math.round(minSide / zoom));
+  let left = Math.round(meta.width * cx - cropSize / 2);
+  let top = Math.round(meta.height * cy - cropSize / 2);
+  left = Math.min(Math.max(0, left), Math.max(0, meta.width - cropSize));
+  top = Math.min(Math.max(0, top), Math.max(0, meta.height - cropSize));
+  const raw = await sharp(file)
+    .rotate()
+    .extract({ left, top, width: cropSize, height: cropSize })
+    .resize(40, 40, { fit: 'fill' })
+    .removeAlpha()
+    .raw()
+    .toBuffer();
+  const px = [];
+  for (let i = 0; i < 1600; i++) px.push([raw[i * 3], raw[i * 3 + 1], raw[i * 3 + 2]]);
+
+  // optional oval mask: quantise luminance inside an ellipse and leave the rest empty
+  if (p.ellipse && typeof p.ellipse === 'object') {
+    const ex = p.ellipse.x ?? 0.5;
+    const ey = p.ellipse.y ?? 0.5;
+    const erx = p.ellipse.rx ?? 0.37;
+    const ery = p.ellipse.ry ?? 0.495;
+    const keep = [];
+    const lum = [];
+    const dist = [];
+    const border = [];
+    for (let x = 0; x < 40; x++) border.push(px[x], px[39 * 40 + x]);
+    for (let y = 1; y < 39; y++) border.push(px[y * 40], px[y * 40 + 39]);
+    const bg = [0, 1, 2].map((c) => median(border.map((v) => v[c])));
+    const tol = p.backgroundTolerance ?? 0;
+    for (let i = 0; i < 1600; i++) {
+      const c = i % 40;
+      const r = Math.floor(i / 40);
+      const x = (c + 0.5) / 40;
+      const y = (r + 0.5) / 40;
+      keep[i] = ((x - ex) / erx) ** 2 + ((y - ey) / ery) ** 2 <= 1;
+      lum[i] = 0.2126 * px[i][0] + 0.7152 * px[i][1] + 0.0722 * px[i][2];
+      dist[i] = Math.hypot(px[i][0] - bg[0], px[i][1] - bg[1], px[i][2] - bg[2]);
+    }
+    const vals = lum.filter((_, i) => keep[i] && dist[i] >= tol).sort((a, b) => a - b);
+    const loP = p.lowPercentile ?? 3;
+    const hiP = p.highPercentile ?? 97;
+    const gamma = p.gamma ?? 1;
+    const lo = vals.length ? vals[Math.floor((vals.length - 1) * (loP / 100))] : 0;
+    const hi = vals.length ? vals[Math.floor((vals.length - 1) * (hiP / 100))] : 255;
+    return lum.map((v, i) => {
+      if (!keep[i] || dist[i] < tol) return -1;
+      let n = hi > lo ? (v - lo) / (hi - lo) : 0.5;
+      n = Math.min(1, Math.max(0, n)) ** gamma;
+      return Math.max(0, Math.min(6, Math.round(n * 6)));
+    });
+  }
+
+  const border = [];
+  for (let x = 0; x < 40; x++) border.push(px[x], px[39 * 40 + x]);
+  for (let y = 1; y < 39; y++) border.push(px[y * 40], px[y * 40 + 39]);
+  const bg = [0, 1, 2].map((c) => median(border.map((v) => v[c])));
+  const tol = p.backgroundTolerance ?? 55;
+  const vals = px.map((v) => ({
+    dist: Math.hypot(v[0] - bg[0], v[1] - bg[1], v[2] - bg[2]),
+    lum: 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2],
+  }));
+  const nonBg = vals
+    .filter((v) => v.dist >= tol)
+    .map((v) => v.lum)
+    .sort((a, b) => a - b);
+  const lo = nonBg.length ? nonBg[Math.floor(nonBg.length * 0.05)] : 0;
+  const hi = nonBg.length ? nonBg[Math.floor(nonBg.length * 0.95)] : 255;
+  return vals.map((v) => {
+    if (v.dist < tol) return -1;
+    const norm = hi > lo ? (v.lum - lo) / (hi - lo) : 0.5;
+    return Math.max(0, Math.min(6, Math.round(norm * 6)));
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* cards                                                               */
+/* ------------------------------------------------------------------ */
+
+
+
 /* ------------------------------------------------------------------ */
 /* run                                                                 */
 /* ------------------------------------------------------------------ */
@@ -1448,7 +1383,8 @@ for (const themeName of ['light', 'dark']) {
   console.log(`rendered ${Object.keys(built).length} ${themeName} cards (${(total / 1024).toFixed(0)} KB)`);
 }
 
-await writeFile(path.join(ROOT, 'README.md'), buildReadme(null, 'profile/cards'));
+// README.md is maintained manually
+// await writeFile(path.join(ROOT, 'README.md'), buildReadme(null, 'profile/cards'));
 await writeFile(path.join(HERE, 'preview.html'), buildPreview());
 console.log(
   usingSample ? 'Using sample data (run fetch.mjs with a token for real numbers).' : `Using fetched GitHub data for ${data.login}.`

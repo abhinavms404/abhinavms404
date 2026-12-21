@@ -18,11 +18,9 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 @keyframes glassin{0%{opacity:0;transform:scale(.3) rotate(-28deg)}3%{opacity:1;transform:scale(1.16) rotate(10deg)}6%{transform:scale(.93) rotate(-5deg)}9%{transform:scale(1.05) rotate(3deg)}12%{transform:scale(1) rotate(0deg)}26%{transform:translateY(-2.2px) scale(1) rotate(-1.4deg)}44%{transform:translateY(0) scale(1) rotate(1.4deg)}62%{transform:translateY(-1.8px) scale(1) rotate(-1deg)}80%{transform:translateY(0) scale(1) rotate(.6deg)}86%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}93%,100%{opacity:0;transform:scale(.3) rotate(22deg)}}
 @keyframes glowpulse{0%,3%{opacity:0;transform:scale(.55)}7%{opacity:1;transform:scale(1.1)}11%{opacity:.8;transform:scale(1)}22%{opacity:1;transform:scale(1.07)}34%{opacity:.72;transform:scale(1)}46%{opacity:1;transform:scale(1.07)}58%{opacity:.72;transform:scale(1)}70%{opacity:1;transform:scale(1.07)}82%{opacity:.78;transform:scale(1)}86%{opacity:.92;transform:scale(1)}93%,100%{opacity:0;transform:scale(.6)}}
 @keyframes glint{0%,16%{opacity:0;transform:translateX(-78px)}20%{opacity:.9}38%{opacity:0;transform:translateX(78px)}100%{opacity:0;transform:translateX(78px)}}
-@keyframes panelsheen{0%,20%{transform:translateX(-740px);opacity:0}24%{opacity:1}46%,100%{transform:translateX(740px);opacity:0}}
 .ico{animation:glassin 12s ease-in-out infinite both}
 .glow{animation:glowpulse 12s ease-in-out infinite both}
 .shine{animation:glint 12s ease-in-out infinite both}
-.psheen{animation:panelsheen 12s ease-in-out infinite both}
 .p{animation:pop 12s cubic-bezier(.2,.85,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
 .f{animation:rise 12s cubic-bezier(.2,.85,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
 .drop{animation:drop 12s cubic-bezier(.25,.8,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
@@ -35,6 +33,6 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 
 
 
-@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow{animation:none!important}.sweep,.shine,.psheen{display:none!important}svg{animation:none!important}}]]></style>
+@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}]]></style>
 <rect x="1" y="1" width="1278" height="90" rx="18" fill="var(--bg)" stroke="var(--bd)" stroke-width="2"/><rect x="40" y="41" width="12" height="12" rx="2.5" fill="var(--ac)"/><text x="63" y="52" font-size="20" font-weight="700" fill="var(--tx)">let's connect</text><text x="235" y="52" font-size="17" font-weight="400" fill="var(--mu)">find me around the web</text>
 </svg>
