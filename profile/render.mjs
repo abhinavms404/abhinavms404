@@ -786,7 +786,7 @@ function buildStack(t, group = 'stack', items = null) {
     inner += `<rect x="${N(x + 11)}" y="${N(y + 3)}" width="${N(tileW - 22)}" height="2.2" rx="1.1" fill="var(--sh)" opacity=".7"/>`;
     inner +=
       `<g class="glow ${d}" style="transform-origin:${N(cx)}px ${N(iy)}px">` +
-      `<circle cx="${N(cx)}" cy="${N(iy)}" r="27" fill="url(#disc)" stroke="var(--ac)" stroke-opacity=".45" stroke-width="1.4"/></g>`;
+      `<circle cx="${N(cx)}" cy="${N(iy)}" r="27" fill="url(#disc)" stroke="var(--ac)" stroke-opacity=".38" stroke-width="1.4"/></g>`;
     inner += `<g class="ico ${d}" style="transform-origin:${N(cx)}px ${N(iy)}px">${iconMarkup(tool, cx, iy, 40, t)}</g>`;
     const label = wrapLabel(tool.name, tileW - 16);
     const lh = label.size + 2;
@@ -1085,7 +1085,7 @@ function buildCertifications(t) {
   tile += `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16" fill="url(#glass)" stroke="var(--tb)" stroke-width="1.5"/>`;
   tile += `<rect x="${N(x + 0.8)}" y="${N(y + 0.8)}" width="${N(tileW - 1.6)}" height="${N(tileH - 1.6)}" rx="15.2" fill="none" stroke="var(--ac)" stroke-opacity=".30" stroke-width="1.6"/>`;
   tile += `<rect x="${N(x + 11)}" y="${N(y + 3)}" width="${N(tileW - 22)}" height="2.2" rx="1.1" fill="var(--sh)" opacity=".7"/>`;
-  tile += `<circle cx="${N(cx)}" cy="${N(cy)}" r="26" fill="url(#disc)" stroke="var(--ac)" stroke-opacity=".45" stroke-width="1.4"/>`;
+  tile += `<circle cx="${N(cx)}" cy="${N(cy)}" r="26" fill="url(#disc)" stroke="var(--ac)" stroke-opacity=".38" stroke-width="1.4"/>`;
   tile += iconMarkup({ name: 'CompTIA PenTest+', logo: 'profile/logos/comptia-pentest.png' }, cx, cy, 40, t);
   tile += T(x + 92, cy - 4, 'CompTIA PenTest+', 21, t.text, { weight: 700 });
   tile += T(x + 92, cy + 20, 'currently preparing', 14.5, t.muted);
@@ -1290,9 +1290,9 @@ function buildFooter(t) {
   const barH = 1;
   const bx = 12;
   const by = 132;
-  parts.push(`<rect x="${bx}" y="${by}" width="${barW}" height="${barH}" rx=".5" fill="url(#glowg)" opacity=".45"/>`);
+  parts.push(`<rect x="${bx}" y="${by}" width="${barW}" height="${barH}" rx=".5" fill="url(#glowg)" opacity=".38"/>`);
   parts.push(
-    `<g clip-path="url(#barclip)"><rect class="splashrun" x="${bx}" y="${by}" width="240" height="${barH}" fill="url(#splashg)"/></g>`
+    `<g clip-path="url(#barclip)"><rect class="splashrun" x="${bx}" y="${by}" width="300" height="${barH}" fill="url(#splashg)"/></g>`
   );
 
   const status = 'All Information Is Up To Date';
@@ -1303,19 +1303,19 @@ function buildFooter(t) {
     `<linearGradient id="orbg" x1="0" y1="0" x2="1" y2="1">` +
     `<stop offset="0" stop-color="${OC}"/><stop offset="1" stop-color="${OV}"/></linearGradient>` +
     `<linearGradient id="glowg" x1="0" y1="0" x2="1" y2="0">` +
-    `<stop offset="0" stop-color="${CY}"/><stop offset=".5" stop-color="${VI}"/><stop offset="1" stop-color="${PK}"/></linearGradient>` +
+    `<stop offset="0" stop-color="#FF3B3B"/><stop offset=".14" stop-color="#FF9F1A"/><stop offset=".28" stop-color="#FFE066"/><stop offset=".43" stop-color="#4ADE80"/><stop offset=".57" stop-color="#3BE8FF"/><stop offset=".71" stop-color="#4F7CFF"/><stop offset=".85" stop-color="#B44BFF"/><stop offset="1" stop-color="#FF3B3B"/></linearGradient>` +
     `<radialGradient id="dotglowG"><stop offset="0" stop-color="${OC}" stop-opacity=".55"/><stop offset="1" stop-color="${OC}" stop-opacity="0"/></radialGradient>` +
     `<radialGradient id="dotglowP"><stop offset="0" stop-color="${OV}" stop-opacity=".55"/><stop offset="1" stop-color="${OV}" stop-opacity="0"/></radialGradient>` +
     `<radialGradient id="dot1G" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFF7E6"/><stop offset=".5" stop-color="${OC}"/><stop offset="1" stop-color="#E8952A"/></radialGradient>` +
     `<radialGradient id="dot2G" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFD9C4"/><stop offset=".5" stop-color="${OV}"/><stop offset="1" stop-color="#D94E2A"/></radialGradient>` +
     `<linearGradient id="splashg" x1="0" y1="0" x2="1" y2="0">` +
-    `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="${CY}" stop-opacity=".9"/><stop offset=".5" stop-color="#fff"/><stop offset=".65" stop-color="${PK}" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
+    `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#FF3B3B" stop-opacity=".9"/><stop offset=".27" stop-color="#FF9F1A" stop-opacity=".95"/><stop offset=".4" stop-color="#FFE066"/><stop offset=".52" stop-color="#FFFFFF"/><stop offset=".64" stop-color="#4ADE80"/><stop offset=".76" stop-color="#3BE8FF"/><stop offset=".9" stop-color="#B44BFF" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
     `<clipPath id="barclip"><rect x="${bx}" y="${by}" width="${barW}" height="2"/></clipPath>`;
   const extraCss =
     `@keyframes orbspin{to{transform:rotate(360deg)}}` +
     `@keyframes orbback{to{transform:rotate(-360deg)}}` +
     `@keyframes orbcore{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}` +
-    `@keyframes splashrun{0%{transform:translateX(-260px)}100%{transform:translateX(${barW}px)}}` +
+    `@keyframes splashrun{0%{transform:translateX(-320px)}100%{transform:translateX(${barW}px)}}` +
     `.orbspin{animation:orbspin 1.15s linear infinite both}` +
     `.orbdot1{animation:orbspin 2.2s linear infinite both}` +
     `.orbdot2{animation:orbback 3.2s linear infinite both}` +
