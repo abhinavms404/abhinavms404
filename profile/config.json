@@ -54,7 +54,7 @@
       },
       {
         "name": "PowerShell",
-        "logo": "profile/logos/powershell.svg"
+        "logo": "profile/logos/powershell-logo.svg"
       },
       {
         "name": "SQL",
@@ -124,13 +124,13 @@
       },
       {
         "name": "REST APIs",
-        "logo": "profile/logos/swagger.svg"
+        "logo": "profile/logos/postman.svg"
       }
     ],
     "network-security": [
       {
         "name": "Nmap",
-        "logo": "profile/logos/nmap.png"
+        "logo": "profile/logos/nmap-logo.svg"
       },
       {
         "name": "Wireshark",
@@ -150,7 +150,7 @@
       },
       {
         "name": "ffuf",
-        "logo": "profile/logos/ffuf.png"
+        "logo": "profile/logos/ffuf-logo.svg"
       },
       {
         "name": "Hydra",
@@ -169,17 +169,17 @@
       },
       {
         "name": "NetExec",
-        "logo": "profile/logos/netexec.png"
+        "logo": "profile/logos/netexec-logo.svg"
       }
     ],
     "active-directory": [
       {
         "name": "Active Directory",
-        "icon": "directory"
+        "logo": "profile/logos/active-directory.svg"
       },
       {
         "name": "BloodHound",
-        "icon": "paw"
+        "logo": "profile/logos/bloodhound-logo.svg"
       },
       {
         "name": "LDAP",
@@ -205,7 +205,7 @@
     "android-re": [
       {
         "name": "Ghidra",
-        "logo": "profile/logos/ghidra.png"
+        "logo": "profile/logos/ghidra-logo.svg"
       },
       {
         "name": "JADX",
@@ -213,7 +213,7 @@
       },
       {
         "name": "Frida",
-        "icon": "hook"
+        "logo": "profile/logos/frida.png"
       },
       {
         "name": "MobSF",
