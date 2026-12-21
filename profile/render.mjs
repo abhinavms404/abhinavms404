@@ -1086,7 +1086,7 @@ function buildCertifications(t) {
   tile += `<rect x="${N(x + 0.8)}" y="${N(y + 0.8)}" width="${N(tileW - 1.6)}" height="${N(tileH - 1.6)}" rx="15.2" fill="none" stroke="var(--ac)" stroke-opacity=".30" stroke-width="1.6"/>`;
   tile += `<rect x="${N(x + 11)}" y="${N(y + 3)}" width="${N(tileW - 22)}" height="2.2" rx="1.1" fill="var(--sh)" opacity=".7"/>`;
   tile += `<circle cx="${N(cx)}" cy="${N(cy)}" r="26" fill="url(#disc)" stroke="var(--ac)" stroke-opacity=".45" stroke-width="1.4"/>`;
-  tile += iconMarkup({ name: 'CompTIA PenTest+', logo: 'profile/logos/comptia.svg' }, cx, cy, 40, t);
+  tile += iconMarkup({ name: 'CompTIA PenTest+', logo: 'profile/logos/comptia-pentest.png' }, cx, cy, 40, t);
   tile += T(x + 92, cy - 4, 'CompTIA PenTest+', 21, t.text, { weight: 700 });
   tile += T(x + 92, cy + 20, 'currently preparing', 14.5, t.muted);
   parts.push(`<g class="f ${dc(150)}">${tile}</g>`);
@@ -1187,10 +1187,10 @@ function buildProject(t, project, index) {
     parts.push(
       `<defs><clipPath id="${uid}c"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18"/></clipPath>` +
         `<linearGradient id="${uid}g" x1="0" y1="0" x2="1" y2="0">` +
-        `<stop offset="0" stop-color="${t.card}" stop-opacity=".96"/><stop offset=".55" stop-color="${t.card}" stop-opacity=".86"/><stop offset="1" stop-color="${t.card}" stop-opacity=".55"/></linearGradient></defs>`
+        `<stop offset="0" stop-color="${t.card}" stop-opacity=".97"/><stop offset=".5" stop-color="${t.card}" stop-opacity=".8"/><stop offset="1" stop-color="${t.card}" stop-opacity=".25"/></linearGradient></defs>`
     );
     parts.push(
-      `<image x="1" y="1" width="${W - 2}" height="${H - 2}" preserveAspectRatio="xMidYMid slice" href="${bg.uri}" opacity="${t.dark ? 0.42 : 0.38}" clip-path="url(#${uid}c)"/>`
+      `<image x="1" y="1" width="${W - 2}" height="${H - 2}" preserveAspectRatio="xMidYMid slice" href="${bg.uri}" opacity="${t.dark ? 0.55 : 0.5}" clip-path="url(#${uid}c)"/>`
     );
     parts.push(`<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" fill="url(#${uid}g)"/>`);
   }
@@ -1693,7 +1693,7 @@ for (const list of Object.values(stackGroups)) {
   }
 }
 
-await preloadLogo('profile/logos/comptia.svg');
+await preloadLogo('profile/logos/comptia-pentest.png');
 
 for (const p of config.projects || []) {
   if (p.bg) await preloadLogo(p.bg);
