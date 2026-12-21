@@ -154,11 +154,11 @@
       },
       {
         "name": "Hydra",
-        "icon": "hydra"
+        "logo": "profile/logos/hydra-logo.svg"
       },
       {
         "name": "Aircrack-ng",
-        "icon": "wifi"
+        "logo": "profile/logos/aircrack-ng-logo.svg"
       },
       {
         "name": "Nessus",
