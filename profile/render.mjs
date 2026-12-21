@@ -1269,7 +1269,7 @@ function buildSeparator(t) {
 
 function buildFooter(t) {
   const W = 630;
-  const H = 124;
+  const H = 134;
   const parts = [frame(W, H, t)];
   const cx = W / 2;
   const cy = 50;
@@ -1309,7 +1309,7 @@ function buildFooter(t) {
   // progress glow with a colour splash running through it
   const status = 'All Information Is Up To Date';
   const sx = (W - tw(status, 15)) / 2;
-  parts.push(`<g class="f ${dc(400)}">` + T(sx, 112, status, 15, t.muted) + `</g>`);
+  parts.push(`<g class="f ${dc(400)}">` + T(sx, 120, status, 15, t.muted) + `</g>`);
 
   const defs =
     `<linearGradient id="orbg" x1="0" y1="0" x2="1" y2="1">` +
