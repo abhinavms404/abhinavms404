@@ -1297,10 +1297,10 @@ function buildFooter(t) {
 
   // progress glow with a colour splash running through it
   const barW = W - 24;
-  const barH = 2;
+  const barH = 1;
   const bx = 12;
   const by = 132;
-  parts.push(`<rect x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="1" fill="url(#glowg)" opacity=".45"/>`);
+  parts.push(`<rect x="${bx}" y="${by}" width="${barW}" height="${barH}" rx=".5" fill="url(#glowg)" opacity=".45"/>`);
   parts.push(
     `<g clip-path="url(#barclip)"><rect class="splashrun" x="${bx}" y="${by}" width="240" height="${barH}" fill="url(#splashg)"/></g>`
   );
@@ -1325,7 +1325,7 @@ function buildFooter(t) {
     `<radialGradient id="dot2G" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFD9C4"/><stop offset=".5" stop-color="${OV}"/><stop offset="1" stop-color="#D94E2A"/></radialGradient>` +
     `<linearGradient id="splashg" x1="0" y1="0" x2="1" y2="0">` +
     `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="${CY}" stop-opacity=".9"/><stop offset=".5" stop-color="#fff"/><stop offset=".65" stop-color="${PK}" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
-    `<clipPath id="barclip"><rect x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="1"/></clipPath>`;
+    `<clipPath id="barclip"><rect x="${bx}" y="${by}" width="${barW}" height="2"/></clipPath>`;
   const extraCss =
     `@keyframes orbspin{to{transform:rotate(360deg)}}` +
     `@keyframes orbback{to{transform:rotate(-360deg)}}` +
