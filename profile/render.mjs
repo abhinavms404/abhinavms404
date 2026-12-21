@@ -1246,6 +1246,28 @@ function buildLink(t, link, index) {
   return { w: W, h: H, body: parts.join('') };
 }
 
+function buildSeparator(t) {
+  const W = 1280;
+  const H = 36;
+  const barW = W - 24;
+  const bx = 12;
+  const by = 17;
+  const parts = [];
+  parts.push(`<rect x="${bx}" y="${by}" width="${barW}" height="1.6" fill="url(#glowg)" opacity=".85"/>`);
+  parts.push(
+    `<g clip-path="url(#barclip)"><rect class="splashrun" x="${bx}" y="${by - 1.5}" width="300" height="4.6" fill="url(#splashg)"/></g>`
+  );
+  const defs =
+    `<linearGradient id="glowg" x1="0" y1="0" x2="1" y2="0">` +
+    `<stop offset="0" stop-color="#FF2D55"/><stop offset=".14" stop-color="#FF7A00"/><stop offset=".28" stop-color="#FFE600"/><stop offset=".43" stop-color="#22FF88"/><stop offset=".57" stop-color="#00E5FF"/><stop offset=".71" stop-color="#4F7CFF"/><stop offset=".85" stop-color="#C64BFF"/><stop offset="1" stop-color="#FF2D55"/></linearGradient>` +
+    `<linearGradient id="splashg" x1="0" y1="0" x2="1" y2="0">` +
+    `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#FF2D55" stop-opacity=".9"/><stop offset=".27" stop-color="#FF7A00" stop-opacity=".95"/><stop offset=".4" stop-color="#FFE600"/><stop offset=".52" stop-color="#FFFFFF"/><stop offset=".64" stop-color="#22FF88"/><stop offset=".76" stop-color="#00E5FF"/><stop offset=".9" stop-color="#C64BFF" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
+    `<clipPath id="barclip"><rect x="${bx}" y="${by - 3.5}" width="${barW}" height="8.6" rx="4.3"/></clipPath>`;
+  const extraCss =
+    `.splashrun{animation:splashrun 1.1s linear infinite both}`;
+  return { w: W, h: H, body: parts.join(''), defs, extraCss };
+}
+
 function buildFooter(t) {
   const W = 1280;
   const H = 196;
@@ -1286,15 +1308,6 @@ function buildFooter(t) {
   parts.push(`<circle cx="${cx}" cy="${cy}" r="3.5" fill="${t.dark ? '#EFE9E4' : '#9D9391'}" class="orbcore"/>`);
 
   // progress glow with a colour splash running through it
-  const barW = W - 24;
-  const barH = 1;
-  const bx = 12;
-  const by = 132;
-  parts.push(`<rect x="${bx}" y="${by}" width="${barW}" height="${barH}" rx=".5" fill="url(#glowg)" opacity=".38"/>`);
-  parts.push(
-    `<g clip-path="url(#barclip)"><rect class="splashrun" x="${bx}" y="${by}" width="300" height="${barH}" fill="url(#splashg)"/></g>`
-  );
-
   const status = 'All Information Is Up To Date';
   const sx = (W - tw(status, 15)) / 2;
   parts.push(`<g class="f ${dc(400)}">` + T(sx, 170, status, 15, t.muted) + `</g>`);
@@ -1302,25 +1315,19 @@ function buildFooter(t) {
   const defs =
     `<linearGradient id="orbg" x1="0" y1="0" x2="1" y2="1">` +
     `<stop offset="0" stop-color="${OC}"/><stop offset="1" stop-color="${OV}"/></linearGradient>` +
-    `<linearGradient id="glowg" x1="0" y1="0" x2="1" y2="0">` +
-    `<stop offset="0" stop-color="#FF3B3B"/><stop offset=".14" stop-color="#FF9F1A"/><stop offset=".28" stop-color="#FFE066"/><stop offset=".43" stop-color="#4ADE80"/><stop offset=".57" stop-color="#3BE8FF"/><stop offset=".71" stop-color="#4F7CFF"/><stop offset=".85" stop-color="#B44BFF"/><stop offset="1" stop-color="#FF3B3B"/></linearGradient>` +
     `<radialGradient id="dotglowG"><stop offset="0" stop-color="${OC}" stop-opacity=".55"/><stop offset="1" stop-color="${OC}" stop-opacity="0"/></radialGradient>` +
     `<radialGradient id="dotglowP"><stop offset="0" stop-color="${OV}" stop-opacity=".55"/><stop offset="1" stop-color="${OV}" stop-opacity="0"/></radialGradient>` +
     `<radialGradient id="dot1G" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFF7E6"/><stop offset=".5" stop-color="${OC}"/><stop offset="1" stop-color="#E8952A"/></radialGradient>` +
     `<radialGradient id="dot2G" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFD9C4"/><stop offset=".5" stop-color="${OV}"/><stop offset="1" stop-color="#D94E2A"/></radialGradient>` +
-    `<linearGradient id="splashg" x1="0" y1="0" x2="1" y2="0">` +
-    `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#FF3B3B" stop-opacity=".9"/><stop offset=".27" stop-color="#FF9F1A" stop-opacity=".95"/><stop offset=".4" stop-color="#FFE066"/><stop offset=".52" stop-color="#FFFFFF"/><stop offset=".64" stop-color="#4ADE80"/><stop offset=".76" stop-color="#3BE8FF"/><stop offset=".9" stop-color="#B44BFF" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
-    `<clipPath id="barclip"><rect x="${bx}" y="${by}" width="${barW}" height="2"/></clipPath>`;
+    ` `;
   const extraCss =
     `@keyframes orbspin{to{transform:rotate(360deg)}}` +
     `@keyframes orbback{to{transform:rotate(-360deg)}}` +
     `@keyframes orbcore{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}` +
-    `@keyframes splashrun{0%{transform:translateX(-320px)}100%{transform:translateX(${barW}px)}}` +
     `.orbspin{animation:orbspin 1.15s linear infinite both}` +
     `.orbdot1{animation:orbspin 2.2s linear infinite both}` +
     `.orbdot2{animation:orbback 3.2s linear infinite both}` +
-    `.orbcore{animation:orbcore 1.6s ease-in-out infinite both;transform-box:fill-box;transform-origin:center}` +
-    `.splashrun{animation:splashrun 1.1s linear infinite both}`;
+    `.orbcore{animation:orbcore 1.6s ease-in-out infinite both;transform-box:fill-box;transform-origin:center}`;
   return { w: W, h: H, body: parts.join(''), defs, extraCss };
 }
 
@@ -1751,6 +1758,7 @@ for (const themeName of ['light', 'dark']) {
     certifications: buildCertifications(t),
     education: buildEducationTerminal(t),
     experience: buildExperienceTerminal(t),
+    separator: buildSeparator(t),
     motto: buildMotto(t),
   };
   (config.projects || []).forEach((p, i) => {
