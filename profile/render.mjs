@@ -497,6 +497,27 @@ const LINE_ICONS = {
     '<rect x="3.2" y="5.8" width="17.6" height="12.4" rx="2.2"/><path d="M4 7.5l8 5.5 8-5.5"/>',
   linkedin:
     '<rect x="3" y="3" width="18" height="18" rx="3.2"/><circle cx="8" cy="8.2" r="1.15" fill="currentColor" stroke="none"/><path d="M8 11.2V17"/><path d="M12.3 17v-5.8"/><path d="M12.3 13.6c.5-1.5 1.6-2.4 3-2.4 1.6 0 2.9 1.1 2.9 3.2V17"/>',
+  powershell: '<path d="M4.5 6.5 11 12l-6.5 5.5"/><path d="M12.5 17.5h7"/>',
+  windows: '<rect x="4" y="4" width="7.2" height="7.2" rx=".6"/><rect x="12.8" y="4" width="7.2" height="7.2" rx=".6"/><rect x="4" y="12.8" width="7.2" height="7.2" rx=".6"/><rect x="12.8" y="12.8" width="7.2" height="7.2" rx=".6"/>',
+  server: '<rect x="3.5" y="4" width="17" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"/><path d="M7 7.2h.01M7 16.7h.01"/>',
+  api: '<path d="M8.5 4H5.5v16h3M15.5 4h3v16h-3"/><circle cx="12" cy="12" r="2.4"/>',
+  wifi: '<path d="M3.5 10a12.5 12.5 0 0 1 17 0"/><path d="M6.5 13.4a8 8 0 0 1 11 0"/><path d="M9.5 16.7a3.8 3.8 0 0 1 5 0"/><circle cx="12" cy="19.6" r="1" fill="currentColor" stroke="none"/>',
+  scan: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/><path d="M7.5 10.5h1.6l1-2.2 1.6 4.4 1.1-2.2h1.7"/>',
+  network: '<circle cx="12" cy="4.8" r="2.1"/><circle cx="4.8" cy="18.2" r="2.1"/><circle cx="19.2" cy="18.2" r="2.1"/><path d="M12 6.9v4.4M10.4 12.3 6.3 16.2M13.6 12.3l4.1 3.9"/>',
+  directory: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8.5 9.5v10"/>',
+  paw: '<ellipse cx="8.2" cy="9.2" rx="1.6" ry="2"/><ellipse cx="12" cy="7.2" rx="1.6" ry="2"/><ellipse cx="15.8" cy="9.2" rx="1.6" ry="2"/><path d="M12 11.5c-2.8 0-4.8 2-4.8 4 0 1.7 1.5 2.8 3.2 2.8.7 0 1.1-.2 1.6-.2s.9.2 1.6.2c1.7 0 3.2-1.1 3.2-2.8 0-2-2-4-4.8-4Z"/>',
+  ldap: '<rect x="9" y="3" width="6" height="4.2" rx="1"/><rect x="3" y="16.8" width="6" height="4.2" rx="1"/><rect x="15" y="16.8" width="6" height="4.2" rx="1"/><path d="M12 7.2v4.6M6 16.8v-2.5h12v2.5"/>',
+  share: '<path d="M4 7.5a2 2 0 0 1 2-2h3.8l2 2H18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-10Z"/><path d="M12 11v5.5M9.4 13.6 12 11l2.6 2.6"/>',
+  rpc: '<path d="M3.5 8.5h14"/><path d="m14.5 5.5 3 3-3 3"/><path d="M20.5 15.5h-14"/><path d="m9.5 12.5-3 3 3 3"/>',
+  policy: '<path d="M6 3.5h8.5L18.5 7.5v13H6v-17Z"/><path d="M14 3.5v4.5h4.5"/><path d="M12.2 11.6 9.7 12.6v2.8c0 1.9 1.2 3.1 2.5 3.6 1.3-.5 2.5-1.7 2.5-3.6v-2.8l-2.5-1Z"/>',
+  enumerate: '<path d="M4 6.5h10M4 12h7.5M4 17.5h9"/><circle cx="16.8" cy="14.8" r="3.6"/><path d="m19.4 17.4 2.8 2.8"/>',
+  hook: '<path d="M12 3.5v9.7a4 4 0 1 0 4 4"/><path d="M9 3.5h6"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.6 18.6h2.8"/>',
+  android: '<path d="M7 10.5a5 5 0 0 1 10 0V17H7v-6.5Z"/><path d="M7 12H4.5M17 12h2.5M8.8 5.4 7.6 3.8M15.2 5.4l1.2-1.6"/><circle cx="9.8" cy="9" r=".9" fill="currentColor" stroke="none"/><circle cx="14.2" cy="9" r=".9" fill="currentColor" stroke="none"/>',
+  eye: '<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+  alert: '<path d="M12 3.5 2.8 19.5h18.4L12 3.5Z"/><path d="M12 9.5v4.6"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/>',
+  onion: '<path d="M12 21c-4.6-2.6-7-6.2-7-10.2a7 7 0 0 1 14 0c0 4-2.4 7.6-7 10.2Z"/><path d="M12 17.6c-2.7-1.7-4-3.9-4-6.8a4 4 0 0 1 8 0c0 2.9-1.3 5.1-4 6.8Z"/><path d="M12 4V1.8"/>',
+
 };
 
 const GLYPHS = {

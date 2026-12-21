@@ -42,243 +42,243 @@
     "languages": [
       {
         "name": "Python",
-        "emoji": "🐍"
+        "icon": "python"
       },
       {
         "name": "Bash",
-        "emoji": "🐚"
+        "icon": "gnubash"
       },
       {
         "name": "JavaScript",
-        "emoji": "🟨"
+        "icon": "javascript"
       },
       {
         "name": "PowerShell",
-        "emoji": "⚡"
+        "icon": "powershell"
       },
       {
         "name": "SQL",
-        "emoji": "🗄"
+        "icon": "sqlite"
       }
     ],
     "os": [
       {
         "name": "Kali Linux",
-        "emoji": "🐉"
+        "icon": "kalilinux"
       },
       {
         "name": "Arch Linux",
-        "emoji": "🏹"
+        "icon": "archlinux"
       },
       {
         "name": "HyperFlux Linux",
-        "emoji": "🌊"
+        "icon": "linux"
       },
       {
         "name": "Garuda Linux",
-        "emoji": "🦅"
+        "icon": "garudalinux"
       },
       {
         "name": "Ubuntu",
-        "emoji": "🟠"
+        "icon": "ubuntu"
       },
       {
         "name": "Winux",
-        "emoji": "🐧"
+        "icon": "linux"
       },
       {
         "name": "Windows",
-        "emoji": "🪟"
+        "icon": "windows"
       },
       {
         "name": "Windows Server",
-        "emoji": "🖥"
+        "icon": "server"
       }
     ],
     "desktop": [
       {
         "name": "Hyprland",
-        "emoji": "🌊"
+        "icon": "hyprland"
       },
       {
         "name": "Zsh",
-        "emoji": "🦓"
+        "icon": "zsh"
       },
       {
         "name": "Bash",
-        "emoji": "🐚"
+        "icon": "gnubash"
       }
     ],
     "web-dev": [
       {
         "name": "HTML5",
-        "emoji": "🧱"
+        "icon": "html5"
       },
       {
         "name": "CSS3",
-        "emoji": "🎨"
+        "icon": "css"
       },
       {
         "name": "Django",
-        "emoji": "🎸"
+        "icon": "django"
       },
       {
         "name": "REST APIs",
-        "emoji": "🔌"
+        "icon": "api"
       }
     ],
     "network-security": [
       {
         "name": "Nmap",
-        "emoji": "🗺"
+        "icon": "nmap"
       },
       {
         "name": "Wireshark",
-        "emoji": "🦈"
+        "icon": "wireshark"
       },
       {
         "name": "Burp Suite",
-        "emoji": "💥"
+        "icon": "burpsuite"
       },
       {
         "name": "Metasploit",
-        "emoji": "🚀"
+        "icon": "metasploit"
       },
       {
         "name": "SQLMap",
-        "emoji": "💉"
+        "icon": "sqlmap"
       },
       {
         "name": "ffuf",
-        "emoji": "🔍"
+        "icon": "ffuf"
       },
       {
         "name": "Hydra",
-        "emoji": "🐲"
+        "icon": "hydra"
       },
       {
         "name": "Aircrack-ng",
-        "emoji": "📡"
+        "icon": "wifi"
       },
       {
         "name": "Nessus",
-        "emoji": "🩺"
+        "icon": "scan"
       },
       {
         "name": "NetExec",
-        "emoji": "🥷"
+        "icon": "network"
       }
     ],
     "active-directory": [
       {
         "name": "Active Directory",
-        "emoji": "🏢"
+        "icon": "directory"
       },
       {
         "name": "BloodHound",
-        "emoji": "🐕"
+        "icon": "paw"
       },
       {
         "name": "LDAP",
-        "emoji": "📇"
+        "icon": "ldap"
       },
       {
         "name": "SMB",
-        "emoji": "📁"
+        "icon": "share"
       },
       {
         "name": "RPC",
-        "emoji": "📞"
+        "icon": "rpc"
       },
       {
         "name": "Group Policy",
-        "emoji": "📜"
+        "icon": "policy"
       },
       {
         "name": "Windows Domain Enumeration",
-        "emoji": "🔎"
+        "icon": "enumerate"
       }
     ],
     "android-re": [
       {
         "name": "Ghidra",
-        "emoji": "🧬"
+        "icon": "ghidra"
       },
       {
         "name": "JADX",
-        "emoji": "☕"
+        "icon": "jadx"
       },
       {
         "name": "Frida",
-        "emoji": "🪝"
+        "icon": "hook"
       },
       {
         "name": "MobSF",
-        "emoji": "📱"
+        "icon": "phone"
       },
       {
         "name": "Genymotion",
-        "emoji": "📲"
+        "icon": "android"
       }
     ],
     "soc-siem": [
       {
         "name": "Splunk",
-        "emoji": "📊"
+        "icon": "splunk"
       },
       {
         "name": "Wazuh",
-        "emoji": "👁"
+        "icon": "eye"
       },
       {
         "name": "ELK Stack",
-        "emoji": "🦌"
+        "icon": "elasticstack"
       },
       {
         "name": "Suricata",
-        "emoji": "🚨"
+        "icon": "alert"
       },
       {
         "name": "Security Onion",
-        "emoji": "🧅"
+        "icon": "onion"
       }
     ],
     "vcs": [
       {
         "name": "Git",
-        "emoji": "🌿"
+        "icon": "git"
       },
       {
         "name": "GitHub",
-        "emoji": "🐙"
+        "icon": "github"
       }
     ],
     "automation": [
       {
         "name": "n8n",
-        "emoji": "🔗"
+        "icon": "n8n"
       },
       {
         "name": "Docker",
-        "emoji": "🐳"
+        "icon": "docker"
       }
     ],
     "virtualization": [
       {
         "name": "VirtualBox",
-        "emoji": "📦"
+        "icon": "virtualbox"
       },
       {
         "name": "VMware",
-        "emoji": "💻"
+        "icon": "vmware"
       },
       {
         "name": "QEMU",
-        "emoji": "⚙"
+        "icon": "qemu"
       },
       {
         "name": "Cisco Packet Tracer",
-        "emoji": "🌐"
+        "icon": "cisco"
       }
     ]
   },
