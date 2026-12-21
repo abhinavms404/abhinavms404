@@ -542,7 +542,7 @@ const GLYPHS = {
 function buildHeader(t, themeName, photoA, photoB) {
   const photo = photoA;
   const W = 1280;
-  const H = 420;
+  const H = 460;
   const parts = [frame(W, H, t)];
 
   // photo grid 40 x 40 (alternates between two avatars)
@@ -566,58 +566,69 @@ function buildHeader(t, themeName, photoA, photoB) {
   }
   if (altCells.length) parts.push(`<g class="photoalt">${altCells.join('')}</g>`);
 
-  // name in a 5x7 pixel font, with one padding row above and below
-  const name = String(config.header.name || 'ME').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').trim().slice(0, 9);
-  const chars = [...name];
-  const cols = chars.length * 6 - 1;
+  // name in a 5x7 pixel font, one line per word, with one padding row above and below
+  const nameLines = String(config.header.name || 'ME')
+    .toUpperCase()
+    .replace(/[^A-Z0-9 ]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((l) => l.slice(0, 9));
+  const name = nameLines.join(' ');
   const rows = 7;
   const padRows = 1;
   const totalRows = rows + padRows * 2;
-  const nPitch = 20;
-  const nCell = 17;
-  const nameW = cols * nPitch - (nPitch - nCell);
+  const nPitch = 18;
+  const nCell = 15;
+  const lineH = totalRows * nPitch;
   const nx = 432;
-  const ny = 74;
+  const ny = 62;
+  const nameW = Math.max(...nameLines.map((l) => l.length * 6 - 1)) * nPitch - (nPitch - nCell);
   const seed = [...name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   const rnd = mulberry32(seed);
 
-  // uniform contribution-graph backdrop
-  for (let r = 0; r < totalRows; r++) {
-    for (let c = 0; c < cols; c++) {
-      parts.push(
-        `<rect x="${N(nx + c * nPitch)}" y="${N(ny + r * nPitch)}" width="${nCell}" height="${nCell}" rx="3" fill="${t.empty}" class="p ${dc(60 + c * 9 + r * 4)}"/>`
-      );
-    }
-  }
-  // name squares light up left to right
-  chars.forEach((ch, li) => {
-    const glyph = GLYPHS[ch];
-    if (!glyph) return;
-    glyph.forEach((rowStr, r) => {
-      [...rowStr].forEach((bit, gx) => {
-        if (bit !== '1') return;
-        const col = li * 6 + gx;
+  nameLines.forEach((line, li) => {
+    const chars = [...line];
+    const cols = chars.length * 6 - 1;
+    // uniform contribution-graph backdrop
+    for (let r = 0; r < totalRows; r++) {
+      for (let c = 0; c < cols; c++) {
         parts.push(
-          `<rect x="${N(nx + col * nPitch)}" y="${N(ny + (padRows + r) * nPitch)}" width="${nCell}" height="${nCell}" rx="3" fill="${t.accent}" class="p ${dc(650 + col * 22 + r * 5)}"/>`
+          `<rect x="${N(nx + c * nPitch)}" y="${N(ny + li * lineH + r * nPitch)}" width="${nCell}" height="${nCell}" rx="3" fill="${t.empty}" class="p ${dc(60 + c * 9 + r * 4 + li * 24)}"/>`
         );
+      }
+    }
+    // name squares light up left to right
+    chars.forEach((ch, ci) => {
+      const glyph = GLYPHS[ch];
+      if (!glyph) return;
+      glyph.forEach((rowStr, r) => {
+        [...rowStr].forEach((bit, gx) => {
+          if (bit !== '1') return;
+          const col = ci * 6 + gx;
+          parts.push(
+            `<rect x="${N(nx + col * nPitch)}" y="${N(ny + li * lineH + (padRows + r) * nPitch)}" width="${nCell}" height="${nCell}" rx="3" fill="${t.accent}" class="p ${dc(650 + col * 22 + r * 5 + li * 300)}"/>`
+          );
+        });
       });
     });
   });
+  const blockH = nameLines.length * lineH;
 
   // soft light sweep across the name
   parts.push(
-    `<rect x="${N(nx - 160)}" y="${N(ny - 6)}" width="160" height="${N(totalRows * nPitch + 12)}" fill="url(#swG)" class="sweep"/>`
+    `<rect x="${N(nx - 160)}" y="${N(ny - 6)}" width="160" height="${N(blockH + 12)}" fill="url(#swG)" class="sweep"/>`
   );
 
   // twinkling sparkles floating around the name
   const star = 'M0 -7C.65 -2.3 2.3 -.65 7 0C2.3 .65 .65 2.3 0 7C-.65 2.3 -2.3 .65 -7 0C-2.3 -.65 -.65 -2.3 0 -7Z';
   const sparks = [
-    [413, 52, 4.6, 0],
-    [1262, 88, 5.2, 320],
-    [409, 172, 5.6, 680],
-    [1265, 178, 4.2, 1020],
-    [414, 262, 4.2, 1360],
-    [1258, 246, 5.4, 1700],
+    [413, 48, 4.6, 0],
+    [1262, 84, 5.2, 320],
+    [409, 190, 5.6, 680],
+    [1265, 214, 4.2, 1020],
+    [414, 320, 4.2, 1360],
+    [1258, 300, 5.4, 1700],
   ];
   for (const [sx, sy, ss, sd] of sparks) {
     parts.push(
@@ -626,7 +637,7 @@ function buildHeader(t, themeName, photoA, photoB) {
   }
 
   // role and location
-  const roleY = 298;
+  const roleY = 414;
   parts.push(T(nx + 1, roleY, config.header.role, 20, t.text, { weight: 700, cls: `f ${dc(1000)}` }));
   parts.push(`<rect x="${nx}" y="${roleY + 13}" width="12" height="12" rx="2.5" fill="${t.accent}" class="p ${dc(1080)}"/>`);
   parts.push(T(nx + 23, roleY + 25.5, config.header.location, 16.5, t.muted, { cls: `f ${dc(1100)}` }));
