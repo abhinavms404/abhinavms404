@@ -1252,13 +1252,13 @@ function buildFooter(t) {
   const parts = [frame(W, H, t)];
   const cx = W / 2;
   const cy = 58;
-  const CY = '#3BE8FF';
-  const VI = '#8B5CFF';
-  const PK = '#FF4FD8';
-  // orbit uses the Adopix UI "sunset glass" gold palette
-  const OC = '#FFD166';
-  const OV = '#FF7A59';
-  const OP = '#FF4F9A';
+  // Adopix UI "sunset glass" palette
+  const CY = '#FFD166';
+  const VI = '#FF7A59';
+  const PK = '#FF4F9A';
+  const OC = CY;
+  const OV = VI;
+  const OP = PK;
 
   // orbit loader (from Adopix UI)
   parts.push(`<circle cx="${cx}" cy="${cy}" r="26" fill="none" stroke="${t.border}" stroke-width="1.4"/>`);
