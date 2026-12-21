@@ -1285,16 +1285,6 @@ function buildFooter(t) {
   );
   parts.push(`<circle cx="${cx}" cy="${cy}" r="3.5" fill="${t.dark ? '#EFE9E4' : '#9D9391'}" class="orbcore"/>`);
 
-  // command line
-  const cmd = '$ git push origin main';
-  const cx0 = (W - tw(cmd, 17)) / 2;
-  parts.push(
-    `<g class="f ${dc(60)}">` +
-      T(cx0, 108, '$', 17, t.accentText, { weight: 700 }) +
-      T(cx0 + tw('$ ', 17), 108, 'git push origin main', 17, t.text) +
-      `</g>`
-  );
-
   // progress glow with a colour splash running through it
   const barW = W - 24;
   const barH = 1;
