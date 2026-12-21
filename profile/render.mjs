@@ -1161,16 +1161,16 @@ function buildMotto(t) {
   const W = 1280;
   const H = 112;
   const parts = [frame(W, H, t)];
-  const line = 'Always learning. Always building. Always investigating.';
+  const phrases = ['Always learning', 'Always building', 'Always investigating'];
+  const line = phrases.join(' | ');
   const size = 26;
   const x0 = (W - tw(line, size)) / 2;
   const y = 68;
   parts.push(T(x0, y, line, size, t.muted, { cls: `f ${dc(80)}` }));
-  const phrases = ['Always learning.', 'Always building.', 'Always investigating.'];
   let x = x0;
   phrases.forEach((p, i) => {
     parts.push(T(x, y, p, size, t.accent, { weight: 700, cls: `msg ${dc(i * 4000)}` }));
-    x += tw(p + ' ', size);
+    x += tw(p + (i < phrases.length - 1 ? ' | ' : ''), size);
   });
   const extraCss = `@keyframes msg{0%,4%{opacity:0}8%,28%{opacity:1}34%,100%{opacity:0}}.msg{animation:msg ${CYCLE}s ease-in-out infinite both}`;
   return { w: W, h: H, body: parts.join(''), extraCss };
@@ -1248,41 +1248,76 @@ function buildLink(t, link, index) {
 
 function buildFooter(t) {
   const W = 1280;
-  const H = 160;
+  const H = 196;
   const parts = [frame(W, H, t)];
+  const cx = W / 2;
+  const cy = 58;
+  const CY = '#3BE8FF';
+  const VI = '#8B5CFF';
+  const PK = '#FF4FD8';
+
+  // orbit loader (from Adopix UI)
+  parts.push(`<circle cx="${cx}" cy="${cy}" r="26" fill="none" stroke="${t.border}" stroke-width="1.4"/>`);
+  parts.push(
+    `<g class="orbspin" style="transform-origin:${cx}px ${cy}px">` +
+      `<circle cx="${cx}" cy="${cy}" r="17" fill="none" stroke="url(#orbg)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="72 35"/></g>`
+  );
+  parts.push(
+    `<g class="orbdot1" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy - 26}" r="4.5" fill="${CY}"/></g>`
+  );
+  parts.push(
+    `<g class="orbdot2" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy - 17}" r="3.5" fill="${PK}"/></g>`
+  );
+  parts.push(`<circle cx="${cx}" cy="${cy}" r="4" fill="#fff" class="orbcore"/>`);
+
+  // command line
   const cmd = '$ git push origin main';
   const cx0 = (W - tw(cmd, 17)) / 2;
   parts.push(
     `<g class="f ${dc(60)}">` +
-      T(cx0, 46, '$', 17, t.accentText, { weight: 700 }) +
-      T(cx0 + tw('$ ', 17), 46, 'git push origin main', 17, t.text) +
+      T(cx0, 108, '$', 17, t.accentText, { weight: 700 }) +
+      T(cx0 + tw('$ ', 17), 108, 'git push origin main', 17, t.text) +
       `</g>`
   );
-  const squares = 48;
-  const pitch = 15;
-  const cell = 12;
-  const barW = squares * pitch - (pitch - cell);
-  const bx = (W - barW) / 2;
-  const by = 68;
-  for (let i = 0; i < squares; i++) {
-    parts.push(
-      `<rect x="${N(bx + i * pitch)}" y="${by}" width="${cell}" height="${cell}" rx="3" fill="${t.empty}"/>`
-    );
-  }
-  for (let i = 0; i < squares; i++) {
-    parts.push(
-      `<rect x="${N(bx + i * pitch)}" y="${by}" width="${cell}" height="${cell}" rx="3" fill="${t.accent}" class="p ${dc(220 + i * 36)}"/>`
-    );
-  }
-  const status = 'everything up-to-date';
+
+  // progress glow with a colour splash running through it
+  const barW = 620;
+  const barH = 12;
+  const bx = cx - barW / 2;
+  const by = 126;
+  parts.push(`<rect x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="6" fill="url(#glowg)" opacity=".4"/>`);
+  parts.push(
+    `<g clip-path="url(#barclip)"><rect class="splashrun" x="${bx}" y="${by}" width="170" height="${barH}" fill="url(#splashg)"/></g>`
+  );
+
+  const status = 'everything up to date';
   const sx = (W - tw(status, 15)) / 2;
   parts.push(
-    `<g class="f ${dc(220 + squares * 36 + 260)}">` +
-      `<path d="M${N(sx - 24)} 129 l4.5 4.5 l9.5 -10.5" fill="none" stroke="${t.accent}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` +
-      T(sx, 134, status, 15, t.muted) +
+    `<g class="f ${dc(400)}">` +
+      `<path d="M${N(sx - 24)} 165 l4.5 4.5 l9.5 -10.5" fill="none" stroke="${t.accent}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` +
+      T(sx, 170, status, 15, t.muted) +
       `</g>`
   );
-  return { w: W, h: H, body: parts.join('') };
+
+  const defs =
+    `<linearGradient id="orbg" x1="0" y1="0" x2="1" y2="1">` +
+    `<stop offset="0" stop-color="${CY}"/><stop offset="1" stop-color="${VI}"/></linearGradient>` +
+    `<linearGradient id="glowg" x1="0" y1="0" x2="1" y2="0">` +
+    `<stop offset="0" stop-color="${CY}"/><stop offset=".5" stop-color="${VI}"/><stop offset="1" stop-color="${PK}"/></linearGradient>` +
+    `<linearGradient id="splashg" x1="0" y1="0" x2="1" y2="0">` +
+    `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="${CY}" stop-opacity=".9"/><stop offset=".5" stop-color="#fff"/><stop offset=".65" stop-color="${PK}" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
+    `<clipPath id="barclip"><rect x="${bx}" y="${by}" width="${barW}" height="${barH}" rx="6"/></clipPath>`;
+  const extraCss =
+    `@keyframes orbspin{to{transform:rotate(360deg)}}` +
+    `@keyframes orbback{to{transform:rotate(-360deg)}}` +
+    `@keyframes orbcore{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}` +
+    `@keyframes splashrun{0%{transform:translateX(-180px)}100%{transform:translateX(${barW}px)}}` +
+    `.orbspin{animation:orbspin 2.4s linear infinite both}` +
+    `.orbdot1{animation:orbback 5.2s linear infinite both}` +
+    `.orbdot2{animation:orbspin 3.1s linear infinite both}` +
+    `.orbcore{animation:orbcore 1.6s ease-in-out infinite both;transform-box:fill-box;transform-origin:center}` +
+    `.splashrun{animation:splashrun 2.8s linear infinite both}`;
+  return { w: W, h: H, body: parts.join(''), defs, extraCss };
 }
 
 /* ------------------------------------------------------------------ */
