@@ -1226,7 +1226,7 @@ function buildProject(t, project, index) {
 }
 
 function buildLink(t, link, index) {
-  const W = 630;
+  const W = 296;
   const H = 92;
   const parts = [frame(W, H, t)];
   const iconSize = 28;
