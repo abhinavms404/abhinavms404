@@ -786,8 +786,7 @@ function buildStack(t, group = 'stack', items = null) {
     inner += `<rect x="${N(x + 11)}" y="${N(y + 3)}" width="${N(tileW - 22)}" height="2.2" rx="1.1" fill="var(--sh)" opacity=".7"/>`;
     inner +=
       `<g class="glow ${d}" style="transform-origin:${N(cx)}px ${N(iy)}px">` +
-      `<circle cx="${N(cx)}" cy="${N(iy)}" r="27" fill="url(#disc)" stroke="var(--ac)" stroke-opacity=".45" stroke-width="1.4"/>` +
-      `<path d="M ${N(cx - 18)} ${N(iy - 3.5)} A 21.5 21.5 0 0 1 ${N(cx - 4.5)} ${N(iy - 19.5)}" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="2.2" stroke-linecap="round"/></g>`;
+      `<circle cx="${N(cx)}" cy="${N(iy)}" r="27" fill="url(#disc)" stroke="var(--ac)" stroke-opacity=".45" stroke-width="1.4"/></g>`;
     inner += `<g class="ico ${d}" style="transform-origin:${N(cx)}px ${N(iy)}px">${iconMarkup(tool, cx, iy, 40, t)}</g>`;
     const label = wrapLabel(tool.name, tileW - 16);
     const lh = label.size + 2;
