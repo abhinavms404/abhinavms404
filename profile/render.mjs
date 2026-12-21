@@ -1439,7 +1439,7 @@ ${KEYFRAMES}
 ${delayCss}
 ${extraCss}
 @media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg,.nameA,.nameB{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}`;
-  const PAD = 3;
+  const PAD = 8;
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h + PAD * 2}" viewBox="0 0 ${w} ${h + PAD * 2}" style="${decls[0]}">
 <defs>${defs}</defs>
