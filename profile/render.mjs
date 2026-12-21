@@ -943,8 +943,23 @@ function buildProjectsHeading(t) {
 
 function buildConnectHeading(t) {
   const W = 1280;
-  const H = 92;
+  const paras = [
+    "I'm interested in cybersecurity research, penetration testing, reverse engineering, security engineering, system administration, technical troubleshooting, and developing practical security solutions.",
+    "I'm always open to collaborating on meaningful cybersecurity projects, CTF development, research, technical experimentation, and security tool development.",
+  ];
+  const lines = [];
+  paras.forEach((p, i) => {
+    if (i) lines.push('');
+    for (const l of wrapText(p, W - 80, 16, 99)) lines.push(l);
+  });
+  const lineH = 23;
+  const top = 92;
+  const H = top + (lines.length - 1) * lineH + 18;
   const parts = [frame(W, H, t), sectionHead(t, "let's connect", 'find me around the web', 40, 52)];
+  lines.forEach((l, i) => {
+    if (!l) return;
+    parts.push(T(40, top + i * lineH, l, 16, t.muted, { cls: `f ${dc(100 + i * 60)}` }));
+  });
   return { w: W, h: H, body: parts.join('') };
 }
 

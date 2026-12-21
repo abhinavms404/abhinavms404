@@ -368,21 +368,6 @@ I believe cybersecurity knowledge is best demonstrated through practical researc
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/streak.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/streak.svg"><img width="100%" alt="Contribution calendar and streaks" src="profile/cards/light/streak.svg"></picture></p>
 
-# 09 / CONNECT WITH ME
-
-## `$ connect --with abhinav`
-
-I'm interested in cybersecurity research, penetration testing, reverse engineering, security engineering, system administration, technical troubleshooting, and developing practical security solutions.
-
-I'm always open to collaborating on meaningful cybersecurity projects, CTF development, research, technical experimentation, and security tool development.
-
-- **LinkedIn:** [Connect with me](https://www.linkedin.com/in/abhinavms404/)
-- **GitHub:** [Explore my repositories](https://github.com/abhinavms404)
-- **Instagram:** [Instagram](https://www.instagram.com/abh1_n4v_/)
-- **Email:** abhinavms1386@gmail.com
-
----
-
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/connect-heading.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/connect-heading.svg"><img width="100%" alt="Let's connect — find me around the web" src="profile/cards/light/connect-heading.svg"></picture></p>
 
 <p align="center"><a href="https://www.instagram.com/abh1_n4v_/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/link-1.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/link-1.svg"><img width="23%" alt="Link to instagram" src="profile/cards/light/link-1.svg"></picture></a><a href="https://github.com/abhinavms404"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/link-2.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/link-2.svg"><img width="23%" alt="Link to github" src="profile/cards/light/link-2.svg"></picture></a><a href="https://www.linkedin.com/in/abhinavms404/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/link-3.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/link-3.svg"><img width="23%" alt="Link to linkedin" src="profile/cards/light/link-3.svg"></picture></a><a href="mailto:abhinavms1386@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/link-4.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/link-4.svg"><img width="23%" alt="Link to email" src="profile/cards/light/link-4.svg"></picture></a></p>
