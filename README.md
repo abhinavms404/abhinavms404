@@ -130,7 +130,6 @@ My interests span offensive security, network security, Active Directory, Androi
 
 # 07 / FEATURED PROJECTS & RESEARCH
 
-## `$ cat ./featured-projects.md`
 
 I believe cybersecurity knowledge is best demonstrated through practical research, original challenges, technical experimentation, and useful security tools.
 
