@@ -1159,13 +1159,13 @@ function buildExperienceTerminal(t) {
 
 function buildMotto(t) {
   const W = 1280;
-  const H = 112;
+  const H = 92;
   const parts = [frame(W, H, t)];
   const phrases = ['Always learning', 'Always building', 'Always investigating'];
   const line = phrases.join(' | ');
   const size = 26;
   const x0 = (W - tw(line, size)) / 2;
-  const y = 68;
+  const y = 56;
   parts.push(T(x0, y, line, size, t.muted, { cls: `f ${dc(80)}` }));
   let x = x0;
   phrases.forEach((p, i) => {
