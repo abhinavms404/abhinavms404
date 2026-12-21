@@ -1,0 +1,3 @@
+# profile card generator: dependencies and fetched data are local-only
+profile/node_modules/
+profile/data/

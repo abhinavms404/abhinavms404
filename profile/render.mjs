@@ -1,0 +1,1156 @@
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+import * as simpleIcons from 'simple-icons';
+import subsetFont from 'subset-font';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..');
+const config = JSON.parse(await readFile(path.join(HERE, 'config.json'), 'utf8'));
+const CYCLE = config.cycleSeconds ?? 12;
+
+/* ------------------------------------------------------------------ */
+/* data                                                                */
+/* ------------------------------------------------------------------ */
+
+let fetched = null;
+try {
+  fetched = JSON.parse(await readFile(path.join(HERE, 'data', 'github.json'), 'utf8'));
+} catch {
+  fetched = null;
+}
+const usingSample = !fetched;
+const data = fetched || sampleData();
+
+/* ------------------------------------------------------------------ */
+/* themes                                                              */
+/* ------------------------------------------------------------------ */
+
+const THEMES = {
+  light: {
+    dark: false,
+    card: '#FBF3EC',
+    border: '#EAD3CC',
+    text: '#1E0B0C',
+    muted: '#7A5E5A',
+    accent: '#E1141A',
+    accentDeep: '#9A0B10',
+    empty: '#F1E2DD',
+    shades: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
+    face: ['#9A0B10', '#B80F15', '#E1141A', '#E85A52', '#F08A80', '#F7C6BF', '#FBDCD5'],
+    tile: '#F7EAE4',
+    tileBorder: '#EAD3CC',
+    tag: '#F5E6DF',
+    tagBorder: '#EAD3CC',
+  },
+  dark: {
+    dark: true,
+    card: '#140A0B',
+    border: '#2E1A1C',
+    text: '#FBF3EC',
+    muted: '#A98F8B',
+    accent: '#FF5A5E',
+    accentDeep: '#C4161C',
+    empty: '#24100F',
+    shades: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
+    face: ['#3A0F12', '#5A0D12', '#7A1015', '#9A1218', '#C4161C', '#E1141A', '#FF5A5E'],
+    tile: '#1A0D0E',
+    tileBorder: '#3A2224',
+    tag: '#201012',
+    tagBorder: '#3A2224',
+  },
+};
+
+const LANG_COLORS = {
+  Python: '#3776AB',
+  HTML: '#E34C26',
+  CSS: '#663399',
+  JavaScript: '#F7DF1E',
+  TypeScript: '#3178C6',
+  Shell: '#4EAA25',
+  C: '#A8B9CC',
+  'C++': '#00599C',
+  'C#': '#512BD4',
+  Java: '#ED8B00',
+  Go: '#00ADD8',
+  Rust: '#DEA584',
+  PHP: '#777BB4',
+  Ruby: '#CC342D',
+  'Jupyter Notebook': '#F37626',
+  Dockerfile: '#2496ED',
+  Vue: '#41B883',
+  Svelte: '#FF3E00',
+  Kotlin: '#7F52FF',
+  Swift: '#F05138',
+  SCSS: '#C6538C',
+  Makefile: '#427819',
+  PowerShell: '#5391FE',
+  Batchfile: '#C1F12E',
+  Assembly: '#6E4C13',
+};
+
+/* ------------------------------------------------------------------ */
+/* helpers                                                             */
+/* ------------------------------------------------------------------ */
+
+const esc = (s) =>
+  String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+const N = (v) => {
+  const n = Math.round(Number(v) * 100) / 100;
+  return Object.is(n, -0) ? '0' : String(n);
+};
+const tw = (s, size) => String(s).length * size * 0.6;
+const dc = (ms) => `d${Math.max(0, Math.round(ms / 40))}`;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/* colour helpers */
+function hexToRgb(hex) {
+  let h = String(hex || '').replace('#', '').trim();
+  if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+  const n = parseInt(h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function rgbToHex(rgb) {
+  return (
+    '#' +
+    rgb
+      .map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0'))
+      .join('')
+      .toUpperCase()
+  );
+}
+function luminance(hex) {
+  const rgb = hexToRgb(hex);
+  if (!rgb) return 0.5;
+  const [r, g, b] = rgb.map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function mix(hexA, hexB, amount) {
+  const a = hexToRgb(hexA);
+  const b = hexToRgb(hexB);
+  if (!a || !b) return hexA;
+  return rgbToHex(a.map((v, i) => v * (1 - amount) + b[i] * amount));
+}
+function readable(hex, t) {
+  const rgb = hexToRgb(hex);
+  if (!rgb) return t.accent;
+  const value = '#' + rgb.map((v) => v.toString(16).padStart(2, '0')).join('');
+  const L = luminance(value);
+  if (t.dark && L < 0.3) return mix(value, '#FFFFFF', 0.42);
+  if (!t.dark && L > 0.55) return mix(value, '#140A0B', 0.42);
+  return value;
+}
+
+function T(x, y, str, size, fill, opts = {}) {
+  const weight = opts.weight ?? 400;
+  const anchor = opts.anchor ? ` text-anchor="${opts.anchor}"` : '';
+  const cls = opts.cls ? ` class="${opts.cls}"` : '';
+  const opacity = opts.opacity != null ? ` opacity="${opts.opacity}"` : '';
+  return `<text x="${N(x)}" y="${N(y)}" font-size="${N(size)}" font-weight="${weight}" fill="${fill}"${anchor}${cls}${opacity}>${esc(str)}</text>`;
+}
+
+function frame(w, h, t) {
+  return `<rect x="1" y="1" width="${N(w - 2)}" height="${N(h - 2)}" rx="18" fill="${t.card}" stroke="${t.border}" stroke-width="2"/>`;
+}
+
+function sectionHead(t, title, sub, x = 40, y = 42) {
+  let out = `<rect x="${N(x)}" y="${N(y - 11)}" width="12" height="12" rx="2.5" fill="${t.accent}"/>`;
+  out += T(x + 23, y, title, 20, t.text, { weight: 700 });
+  if (sub) out += T(x + 23 + tw(title, 20) + 16, y, sub, 17, t.muted);
+  return out;
+}
+
+function sampleBadge(t, w, margin = 34) {
+  const label = 'sample data';
+  const bw = Math.round(tw(label, 13.5) + 24);
+  const x = w - margin - bw;
+  const y = 24;
+  return (
+    `<rect x="${x}" y="${y}" width="${bw}" height="26" rx="13" fill="none" stroke="${t.border}" stroke-width="1.6"/>` +
+    T(x + bw / 2, y + 18, label, 13.5, t.muted, { anchor: 'middle' })
+  );
+}
+
+function fmtNum(v) {
+  return Number(v || 0).toLocaleString('en-US');
+}
+
+function fmtDate(iso) {
+  if (!iso) return '';
+  const [, m, d] = iso.split('-').map(Number);
+  return `${MONTHS[m - 1]} ${d}`;
+}
+
+function fmtRange(start, end) {
+  if (!start || !end) return 'no activity yet';
+  if (start === end) return fmtDate(start);
+  return `${fmtDate(start)} \u2013 ${fmtDate(end)}`;
+}
+
+function wrapText(str, maxWidth, size, maxLines = 2) {
+  const maxChars = Math.max(4, Math.floor(maxWidth / (size * 0.6)));
+  const words = String(str).split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    if (!line.length) {
+      line = word;
+    } else if ((line + ' ' + word).length <= maxChars) {
+      line += ' ' + word;
+    } else {
+      lines.push(line);
+      line = word;
+    }
+  }
+  if (line) lines.push(line);
+  if (lines.length > maxLines) {
+    const kept = lines.slice(0, maxLines);
+    let last = kept[maxLines - 1];
+    if (last.length + 3 > maxChars) last = last.slice(0, maxChars - 3);
+    kept[maxLines - 1] = last.replace(/[\s,.;:-]+$/, '') + '...';
+    return kept;
+  }
+  return lines;
+}
+
+function median(values) {
+  const arr = values.slice().sort((a, b) => a - b);
+  if (!arr.length) return 0;
+  const mid = Math.floor(arr.length / 2);
+  return arr.length % 2 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* sample data                                                         */
+/* ------------------------------------------------------------------ */
+
+function sampleData() {
+  const rnd = mulberry32(0x5eed1234);
+  const now = new Date();
+  const todayUTC = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const dow = new Date(todayUTC).getUTCDay();
+  const lastSunday = todayUTC - dow * 86400000;
+  const firstSunday = lastSunday - 52 * 7 * 86400000;
+  const totalDays = 53 * 7;
+  const counts = new Array(totalDays).fill(0);
+  const longEnd = totalDays - 50;
+  const longLen = 23;
+  const longStart = longEnd - longLen + 1;
+  const curLen = 7;
+  const curStart = totalDays - curLen;
+  for (let i = 0; i < totalDays; i++) {
+    if (i >= longStart && i <= longEnd) {
+      counts[i] = 2 + Math.floor(rnd() * 5);
+    } else if (i >= curStart) {
+      counts[i] = 1 + Math.floor(rnd() * 4);
+    } else {
+      const r = rnd();
+      counts[i] =
+        r < 0.45 ? 0 : r < 0.75 ? 1 + Math.floor(rnd() * 3) : r < 0.92 ? 4 + Math.floor(rnd() * 4) : 8 + Math.floor(rnd() * 5);
+    }
+  }
+  counts[longEnd + 1] = 0;
+  counts[curStart - 1] = 0;
+  const weeks = [];
+  for (let w = 0; w < 53; w++) {
+    const week = [];
+    for (let d = 0; d < 7; d++) {
+      const i = w * 7 + d;
+      const date = new Date(firstSunday + i * 86400000).toISOString().slice(0, 10);
+      week.push({ date, count: counts[i], week: w });
+    }
+    weeks.push(week);
+  }
+  return {
+    fetchedAt: null,
+    login: config.github.username,
+    stats: { commits: 106, prs: 0, issues: 0, stars: 7, repos: 37, followers: 13 },
+    calendar: { total: counts.reduce((a, b) => a + b, 0), weeks },
+    languages: [
+      { name: 'Python', color: '#3776AB', size: 42 },
+      { name: 'HTML', color: '#E34C26', size: 24 },
+      { name: 'TypeScript', color: '#3178C6', size: 15 },
+      { name: 'JavaScript', color: '#F7DF1E', size: 12 },
+      { name: 'Shell', color: '#4EAA25', size: 7 },
+    ],
+  };
+}
+
+function computeLanguageShares(list) {
+  const clean = (list || []).filter((l) => l && l.size > 0);
+  if (!clean.length) return [{ name: 'code', color: null, size: 1, count: 100, percent: 100 }];
+  const total = clean.reduce((a, b) => a + b.size, 0);
+  const sorted = clean.slice().sort((a, b) => b.size - a.size);
+  const top = sorted.slice(0, 5);
+  const rest = sorted.slice(5);
+  const groups = top.map((l) => ({ name: l.name, color: l.color || LANG_COLORS[l.name] || null, size: l.size }));
+  const restSize = rest.reduce((a, b) => a + b.size, 0);
+  if (restSize > 0) groups.push({ name: 'other', color: null, size: restSize });
+  const exact = groups.map((g) => (g.size / total) * 100);
+  const counts = exact.map(Math.floor);
+  const remaining = 100 - counts.reduce((a, b) => a + b, 0);
+  const order = exact.map((e, i) => ({ i, frac: e - Math.floor(e) })).sort((a, b) => b.frac - a.frac);
+  for (let k = 0; k < remaining; k++) counts[order[k % order.length].i]++;
+  return groups.map((g, i) => ({ ...g, count: counts[i], percent: counts[i] }));
+}
+
+function computeStreaks(weeks) {
+  const days = weeks.flat().slice().sort((a, b) => a.date.localeCompare(b.date));
+  let longest = { len: 0, start: null, end: null };
+  let run = null;
+  for (const d of days) {
+    if (d.count > 0) {
+      if (!run) run = { len: 0, start: d.date, end: d.date };
+      run.len++;
+      run.end = d.date;
+      if (run.len > longest.len) longest = { ...run };
+    } else {
+      run = null;
+    }
+  }
+  let i = days.length - 1;
+  if (i >= 0 && days[i].count === 0) i--;
+  const current = { len: 0, start: null, end: null };
+  let endSet = false;
+  for (; i >= 0 && days[i].count > 0; i--) {
+    if (!endSet) {
+      current.end = days[i].date;
+      endSet = true;
+    }
+    current.start = days[i].date;
+    current.len++;
+  }
+  return { longest, current };
+}
+
+/* ------------------------------------------------------------------ */
+/* icons                                                               */
+/* ------------------------------------------------------------------ */
+
+const SI = new Map();
+for (const key of Object.keys(simpleIcons)) {
+  if (!key.startsWith('si')) continue;
+  const icon = simpleIcons[key];
+  if (!icon) continue;
+  if (icon.slug) SI.set(String(icon.slug).toLowerCase(), icon);
+  SI.set(key.slice(2).toLowerCase(), icon);
+  if (icon.title) SI.set(String(icon.title).toLowerCase().replace(/\s+/g, ''), icon);
+}
+
+const LINE_ICONS = {
+  ghidra:
+    '<path d="M4.5 15.5c.8-4.6 4.4-8.5 9.7-9.9l2.5-.7-1.6 3.9 4.9 1.1-2.9 3.2 1.9 5-4.7-1.9-3.1 3-1.6-3.2-2.2.4z"/><circle cx="12.6" cy="10.6" r=".9" fill="currentColor" stroke="none"/>',
+  jadx:
+    '<path d="M5 9h11v5.5A4.5 4.5 0 0 1 11.5 19h-2A4.5 4.5 0 0 1 5 14.5V9z"/><path d="M16 10h1.8a2.7 2.7 0 0 1 0 5.4H16"/><path d="M8 3.5c0 1.6 1.5 1.6 1.5 3.2M12 3.5c0 1.6 1.5 1.6 1.5 3.2"/><path d="M4 21h14"/>',
+  nmap:
+    '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l5.5-5.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>',
+  sqlmap:
+    '<ellipse cx="9.5" cy="5.5" rx="6" ry="2.5"/><path d="M3.5 5.5v11c0 1.4 2.7 2.5 6 2.5 1 0 1.9-.08 2.7-.23"/><path d="M3.5 11c0 1.4 2.7 2.5 6 2.5 1 0 1.9-.08 2.7-.23"/><path d="M15.5 16h5.5M18.5 13.5L21 16l-2.5 2.5"/>',
+  ffuf: '<path d="M3.5 5h17l-6.5 7.5V19l-4-2v-4.5L3.5 5z"/>',
+  hydra:
+    '<path d="M12 4v17"/><path d="M12 21l-3-3M12 21l3-3"/><path d="M4 4v5a4 4 0 0 0 4 4h1M20 4v5a4 4 0 0 1-4 4h-1M12 4v8"/>',
+  email:
+    '<rect x="3.2" y="5.8" width="17.6" height="12.4" rx="2.2"/><path d="M4 7.5l8 5.5 8-5.5"/>',
+  linkedin:
+    '<rect x="3" y="3" width="18" height="18" rx="3.2"/><circle cx="8" cy="8.2" r="1.15" fill="currentColor" stroke="none"/><path d="M8 11.2V17"/><path d="M12.3 17v-5.8"/><path d="M12.3 13.6c.5-1.5 1.6-2.4 3-2.4 1.6 0 2.9 1.1 2.9 3.2V17"/>',
+};
+
+function siIcon(slug) {
+  if (!slug) return null;
+  return SI.get(String(slug).toLowerCase()) || null;
+}
+
+function iconMarkup(spec, cx, cy, size, t) {
+  const slug = String(spec.icon || '').toLowerCase();
+  const si = siIcon(slug);
+  if (si) {
+    const raw = spec.color || (si.hex ? '#' + si.hex : null) || t.accent;
+    const col = spec.color ? raw : readable(raw, t);
+    const s = size / 24;
+    return `<path d="${si.path}" fill="${col}" transform="translate(${N(cx - size / 2)},${N(cy - size / 2)}) scale(${N(s)})"/>`;
+  }
+  const markup = LINE_ICONS[slug];
+  if (!markup) return '';
+  const col = spec.color || t.accent;
+  const s = size / 24;
+  return `<g transform="translate(${N(cx - size / 2)},${N(cy - size / 2)}) scale(${N(s)})" style="color:${col}" fill="none" stroke="currentColor" stroke-width="${N(1.9 / s)}" stroke-linecap="round" stroke-linejoin="round">${markup}</g>`;
+}
+
+/* ------------------------------------------------------------------ */
+/* photo                                                               */
+/* ------------------------------------------------------------------ */
+
+async function loadPhotoGrid() {
+  const p = config.photo || {};
+  const file = path.resolve(ROOT, p.file || 'profile/avatar.jpg');
+  const meta = await sharp(file).metadata();
+  const zoom = p.zoom ?? 1;
+  const cx = p.x ?? 0.5;
+  const cy = p.y ?? 0.5;
+  const minSide = Math.min(meta.width, meta.height);
+  const cropSize = Math.max(8, Math.round(minSide / zoom));
+  let left = Math.round(meta.width * cx - cropSize / 2);
+  let top = Math.round(meta.height * cy - cropSize / 2);
+  left = Math.min(Math.max(0, left), Math.max(0, meta.width - cropSize));
+  top = Math.min(Math.max(0, top), Math.max(0, meta.height - cropSize));
+  const raw = await sharp(file)
+    .rotate()
+    .extract({ left, top, width: cropSize, height: cropSize })
+    .resize(40, 40, { fit: 'fill' })
+    .removeAlpha()
+    .raw()
+    .toBuffer();
+  const px = [];
+  for (let i = 0; i < 1600; i++) px.push([raw[i * 3], raw[i * 3 + 1], raw[i * 3 + 2]]);
+  const border = [];
+  for (let x = 0; x < 40; x++) border.push(px[x], px[39 * 40 + x]);
+  for (let y = 1; y < 39; y++) border.push(px[y * 40], px[y * 40 + 39]);
+  const bg = [0, 1, 2].map((c) => median(border.map((v) => v[c])));
+  const tol = p.backgroundTolerance ?? 55;
+  const vals = px.map((v) => ({
+    dist: Math.hypot(v[0] - bg[0], v[1] - bg[1], v[2] - bg[2]),
+    lum: 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2],
+  }));
+  const nonBg = vals
+    .filter((v) => v.dist >= tol)
+    .map((v) => v.lum)
+    .sort((a, b) => a - b);
+  const lo = nonBg.length ? nonBg[Math.floor(nonBg.length * 0.05)] : 0;
+  const hi = nonBg.length ? nonBg[Math.floor(nonBg.length * 0.95)] : 255;
+  return vals.map((v) => {
+    if (v.dist < tol) return -1;
+    const norm = hi > lo ? (v.lum - lo) / (hi - lo) : 0.5;
+    return Math.max(0, Math.min(6, Math.round(norm * 6)));
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* cards                                                               */
+/* ------------------------------------------------------------------ */
+
+const GLYPHS = {
+  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
+  B: ['11110', '10001', '10001', '11110', '10001', '10001', '11110'],
+  C: ['01111', '10000', '10000', '10000', '10000', '10000', '01111'],
+  D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
+  E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
+  F: ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
+  G: ['01111', '10000', '10000', '10011', '10001', '10001', '01111'],
+  H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
+  I: ['01110', '00100', '00100', '00100', '00100', '00100', '01110'],
+  J: ['00111', '00010', '00010', '00010', '00010', '10010', '01100'],
+  K: ['10001', '10010', '10100', '11000', '10100', '10010', '10001'],
+  L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
+  M: ['10001', '11011', '10101', '10101', '10001', '10001', '10001'],
+  N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
+  O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
+  P: ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
+  Q: ['01110', '10001', '10001', '10001', '10101', '10010', '01101'],
+  R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
+  S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
+  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
+  U: ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
+  V: ['10001', '10001', '10001', '10001', '10001', '01010', '00100'],
+  W: ['10001', '10001', '10001', '10101', '10101', '10101', '01010'],
+  X: ['10001', '10001', '01010', '00100', '01010', '10001', '10001'],
+  Y: ['10001', '10001', '01010', '00100', '00100', '00100', '00100'],
+  Z: ['11111', '00001', '00010', '00100', '01000', '10000', '11111'],
+  0: ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
+  1: ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+  2: ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
+  3: ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
+  4: ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
+  5: ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
+  6: ['00110', '01000', '10000', '11110', '10001', '10001', '01110'],
+  7: ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+  8: ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+  9: ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
+  ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
+};
+
+function buildHeader(t, themeName, photo) {
+  const W = 1280;
+  const H = 420;
+  const parts = [frame(W, H, t)];
+
+  // photo grid 40 x 40
+  const px0 = 36;
+  const py0 = 30;
+  const pPitch = 9;
+  const pCell = 8;
+  for (let r = 0; r < 40; r++) {
+    for (let c = 0; c < 40; c++) {
+      const lvl = photo[r * 40 + c];
+      const fill = lvl < 0 ? t.empty : t.face[lvl];
+      parts.push(
+        `<rect x="${px0 + c * pPitch}" y="${py0 + r * pPitch}" width="${pCell}" height="${pCell}" rx="1.6" fill="${fill}" class="p ${dc((c + r) * 5)}"/>`
+      );
+    }
+  }
+
+  // name in a 5x7 pixel font, with one padding row above and below
+  const name = String(config.header.name || 'ME').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').trim().slice(0, 9);
+  const chars = [...name];
+  const cols = chars.length * 6 - 1;
+  const rows = 7;
+  const padRows = 1;
+  const totalRows = rows + padRows * 2;
+  const nPitch = 20;
+  const nCell = 17;
+  const nameW = cols * nPitch - (nPitch - nCell);
+  const nx = 432;
+  const ny = 74;
+  const seed = [...name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const rnd = mulberry32(seed);
+
+  // uniform contribution-graph backdrop
+  for (let r = 0; r < totalRows; r++) {
+    for (let c = 0; c < cols; c++) {
+      parts.push(
+        `<rect x="${N(nx + c * nPitch)}" y="${N(ny + r * nPitch)}" width="${nCell}" height="${nCell}" rx="3" fill="${t.empty}" class="p ${dc(60 + c * 9 + r * 4)}"/>`
+      );
+    }
+  }
+  // name squares light up left to right
+  chars.forEach((ch, li) => {
+    const glyph = GLYPHS[ch];
+    if (!glyph) return;
+    glyph.forEach((rowStr, r) => {
+      [...rowStr].forEach((bit, gx) => {
+        if (bit !== '1') return;
+        const col = li * 6 + gx;
+        parts.push(
+          `<rect x="${N(nx + col * nPitch)}" y="${N(ny + (padRows + r) * nPitch)}" width="${nCell}" height="${nCell}" rx="3" fill="${t.accent}" class="p ${dc(650 + col * 22 + r * 5)}"/>`
+        );
+      });
+    });
+  });
+
+  // soft light sweep across the name
+  parts.push(
+    `<rect x="${N(nx - 160)}" y="${N(ny - 6)}" width="160" height="${N(totalRows * nPitch + 12)}" fill="url(#swG)" class="sweep"/>`
+  );
+
+  // role and location
+  const roleY = 298;
+  parts.push(T(nx + 1, roleY, config.header.role, 20, t.text, { weight: 700, cls: `f ${dc(1000)}` }));
+  parts.push(`<rect x="${nx}" y="${roleY + 13}" width="12" height="12" rx="2.5" fill="${t.accent}" class="p ${dc(1080)}"/>`);
+  parts.push(T(nx + 23, roleY + 25.5, config.header.location, 16.5, t.muted, { cls: `f ${dc(1100)}` }));
+
+  const defs =
+    '<linearGradient id="swG" x1="0" y1="0" x2="1" y2="0">' +
+    '<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>' +
+    '<stop offset="0.5" stop-color="#ffffff" stop-opacity="0.5"/>' +
+    '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>' +
+    '</linearGradient>';
+  const extraCss = `@keyframes sweep{0%,19%{transform:translateX(0);opacity:0}24%{opacity:.8}40%{transform:translateX(${N(nameW + 180)}px);opacity:0}100%{transform:translateX(${N(nameW + 180)}px);opacity:0}}.sweep{animation:sweep ${CYCLE}s linear infinite both}`;
+  return { w: W, h: H, body: parts.join(''), defs, extraCss };
+}
+
+function buildAbout(t) {
+  const W = 1280;
+  const commits = config.about || [];
+  const n = commits.length;
+  const firstY = 102;
+  const step = 46;
+  const H = firstY + Math.max(0, n - 1) * step + 46;
+  const parts = [frame(W, H, t), sectionHead(t, 'about', 'git log --graph')];
+  const lineX = 56;
+  const y1 = firstY - 6.5;
+  const y2 = firstY + Math.max(0, n - 1) * step - 6.5;
+  parts.push(
+    `<line x1="${lineX}" y1="${N(y1)}" x2="${lineX}" y2="${N(y2)}" stroke="${t.accentDeep}" stroke-width="2.5" stroke-linecap="butt" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" class="g"/>`
+  );
+  commits.forEach((c, i) => {
+    const y = firstY + i * step;
+    const delay = 380 + i * 380;
+    if (i === 0) {
+      parts.push(
+        `<rect x="${N(lineX - 7.5)}" y="${N(y - 14)}" width="15" height="15" rx="3.5" fill="${t.card}" stroke="${t.accent}" stroke-width="2.5" class="p ${dc(delay)}"/>`
+      );
+    } else {
+      parts.push(
+        `<rect x="${N(lineX - 7.5)}" y="${N(y - 14)}" width="15" height="15" rx="3.5" fill="${t.accent}" class="p ${dc(delay)}"/>`
+      );
+    }
+    const hash = crypto.createHash('sha1').update(String(c.text)).digest('hex').slice(0, 7);
+    let tx = 84;
+    let row = T(tx, y, hash, 17.5, t.muted);
+    tx += tw(hash, 17.5) + 12;
+    if (i === 0) {
+      const head = '(HEAD -> main)';
+      row += T(tx, y, head, 17.5, t.accent, { weight: 700 });
+      tx += tw(head, 17.5) + 12;
+    }
+    row += T(tx, y, c.text, 17.5, t.text);
+    const endX = tx + tw(String(c.text), 17.5);
+    const dateStart = 1252 - tw(String(c.date), 15.5) - 18;
+    if (endX > dateStart) console.warn(`about line ${i} is too wide and may collide with its date`);
+    parts.push(`<g class="f ${dc(delay + 70)}">${row}</g>`);
+    parts.push(T(1252, y, c.date, 15.5, t.muted, { anchor: 'end', cls: `o ${dc(delay + 170)}` }));
+  });
+  return { w: W, h: H, body: parts.join('') };
+}
+
+function buildStack(t) {
+  const W = 1280;
+  const tools = config.stack || [];
+  const perRow = 8;
+  const rows = Math.max(1, Math.ceil(tools.length / perRow));
+  const tileW = 141;
+  const tileH = 126;
+  const gap = 12;
+  const rowGap = 14;
+  const x0 = 34;
+  const y0 = 80;
+  const H = y0 + rows * tileH + (rows - 1) * rowGap + 28;
+  const parts = [frame(W, H, t), sectionHead(t, 'stack', `ls ~/stack | wc -l \u2192 ${tools.length}`)];
+  tools.forEach((tool, i) => {
+    const r = Math.floor(i / perRow);
+    const c = i % perRow;
+    const x = x0 + c * (tileW + gap);
+    const y = y0 + r * (tileH + rowGap);
+    const cx = x + tileW / 2;
+    let inner = `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="14" fill="${t.tile}" stroke="${t.tileBorder}" stroke-width="1.5"/>`;
+    inner += iconMarkup(tool, cx, y + 50, 40, t);
+    inner += T(cx, y + 102, tool.name, 15, t.text, { anchor: 'middle' });
+    parts.push(`<g class="flip ${dc(150 + i * 90)}">${inner}</g>`);
+  });
+  return { w: W, h: H, body: parts.join('') };
+}
+
+function buildStats(t) {
+  const W = 630;
+  const H = 360;
+  const parts = [frame(W, H, t), sectionHead(t, 'stats', 'github in numbers', 30, 42)];
+  if (usingSample) parts.push(sampleBadge(t, W));
+  const s = data.stats || {};
+  const items = [
+    { label: 'commits', value: s.commits ?? 0 },
+    { label: 'prs', value: s.prs ?? 0 },
+    { label: 'issues', value: s.issues ?? 0 },
+    { label: 'stars', value: s.stars ?? 0 },
+    { label: 'repos', value: s.repos ?? 0 },
+  ];
+  const baseline = 296;
+  const maxV = Math.max(1, ...items.map((it) => it.value));
+  const maxBlocks = 12;
+  const pitch = 14;
+  const blockH = 12;
+  const blockW = 50;
+  const colW = (W - 60) / 5;
+  items.forEach((it, i) => {
+    const cx = 30 + colW * (i + 0.5);
+    const count = it.value > 0 ? Math.max(1, Math.round((Math.log1p(it.value) / Math.log1p(maxV)) * maxBlocks)) : 0;
+    const baseDelay = 220 + i * 150;
+    for (let j = 0; j < count; j++) {
+      const y = baseline - (j + 1) * pitch + 2;
+      const fill = j >= count - Math.ceil(count / 2) ? t.accent : t.accentDeep;
+      parts.push(
+        `<rect x="${N(cx - blockW / 2)}" y="${N(y)}" width="${blockW}" height="${blockH}" rx="3.5" fill="${fill}" class="drop ${dc(baseDelay + j * 45)}"/>`
+      );
+    }
+    const topY = count > 0 ? baseline - count * pitch + 2 : baseline - 10;
+    parts.push(
+      T(cx, topY - 10, fmtNum(it.value), 26, t.text, {
+        weight: 700,
+        anchor: 'middle',
+        cls: `p ${dc(baseDelay + count * 45 + 140)}`,
+      })
+    );
+    parts.push(T(cx, 334, it.label, 15, t.muted, { anchor: 'middle' }));
+  });
+  return { w: W, h: H, body: parts.join('') };
+}
+
+function buildLanguages(t) {
+  const W = 630;
+  const H = 360;
+  const parts = [frame(W, H, t), sectionHead(t, 'languages', 'code by bytes', 30, 42)];
+  if (usingSample) parts.push(sampleBadge(t, W));
+  const langs = computeLanguageShares(data.languages);
+  const gx = 30;
+  const gy = 86;
+  const pitch = 25;
+  const cell = 21;
+  for (let i = 0; i < 100; i++) {
+    const x = gx + (i % 10) * pitch;
+    const y = gy + Math.floor(i / 10) * pitch;
+    parts.push(`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="5" fill="${t.empty}"/>`);
+  }
+  let idx = 0;
+  for (const lang of langs) {
+    const col = lang.color || LANG_COLORS[lang.name] || (lang.name === 'other' ? '#8B949E' : t.muted);
+    for (let k = 0; k < lang.count; k++) {
+      const x = gx + (idx % 10) * pitch;
+      const y = gy + Math.floor(idx / 10) * pitch;
+      parts.push(
+        `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="5" fill="${col}" class="p ${dc(100 + idx * 14)}"/>`
+      );
+      idx++;
+    }
+  }
+  const lx = 306;
+  langs.forEach((lang, i) => {
+    const y = 112 + i * 40;
+    const col = lang.color || LANG_COLORS[lang.name] || (lang.name === 'other' ? '#8B949E' : t.muted);
+    const display = lang.name === 'other' ? 'other' : lang.name;
+    const nameSize = 17;
+    const nameMax = 602 - (lx + 26) - 54;
+    let name = display;
+    while (tw(name, nameSize) > nameMax && name.length > 4) name = name.slice(0, -2);
+    if (name !== display) name = name.trimEnd() + '..';
+    parts.push(
+      `<g class="f ${dc(340 + i * 100)}">` +
+        `<rect x="${lx}" y="${N(y - 15)}" width="16" height="16" rx="3.5" fill="${col}"/>` +
+        T(lx + 26, y, name, nameSize, t.text, { weight: 700 }) +
+        T(602, y, `${lang.percent}%`, 15.5, t.muted, { anchor: 'end' }) +
+        `</g>`
+    );
+  });
+  return { w: W, h: H, body: parts.join('') };
+}
+
+function buildStreak(t) {
+  const W = 1280;
+  const H = 360;
+  const parts = [frame(W, H, t), sectionHead(t, 'streak', 'contribution calendar')];
+  if (usingSample) parts.push(sampleBadge(t, W));
+  const weeks = data.calendar?.weeks || [];
+  const gx = 80;
+  const gy = 124;
+  const pitch = 15.5;
+  const cell = 12.5;
+  const positions = new Map();
+  const levelFor = (count) => (count <= 0 ? 0 : count <= 2 ? 1 : count <= 4 ? 2 : count <= 8 ? 3 : 4);
+  weeks.forEach((week, wi) => {
+    for (const day of week) {
+      const dow =
+        day.week != null && week.length === 7
+          ? week.findIndex((d) => d.date === day.date)
+          : new Date(day.date + 'T00:00:00Z').getUTCDay();
+      const x = gx + wi * pitch;
+      const y = gy + dow * pitch;
+      positions.set(day.date, { x, y });
+      parts.push(
+        `<rect x="${N(x)}" y="${N(y)}" width="${cell}" height="${cell}" rx="3" fill="${t.shades[levelFor(day.count)]}" class="p ${dc(100 + wi * 20 + dow * 5)}"/>`
+      );
+    }
+  });
+  let lastMonth = -1;
+  let lastLabelX = -100;
+  weeks.forEach((week, wi) => {
+    if (!week.length) return;
+    const first = week.slice().sort((a, b) => a.date.localeCompare(b.date))[0];
+    const [, m] = first.date.split('-').map(Number);
+    if (m !== lastMonth) {
+      const x = gx + wi * pitch;
+      if (x - lastLabelX >= 34) {
+        parts.push(T(x, gy - 12, MONTHS[m - 1], 13, t.muted));
+        lastLabelX = x;
+      }
+      lastMonth = m;
+    }
+  });
+  parts.push(T(gx - 12, N(gy + 1 * pitch + 11.5), 'Mon', 12.5, t.muted, { anchor: 'end' }));
+  parts.push(T(gx - 12, N(gy + 3 * pitch + 11.5), 'Wed', 12.5, t.muted, { anchor: 'end' }));
+  parts.push(T(gx - 12, N(gy + 5 * pitch + 11.5), 'Fri', 12.5, t.muted, { anchor: 'end' }));
+
+  const { longest, current } = computeStreaks(weeks);
+  if (longest.len > 0 && longest.start && longest.end) {
+    const inRange = weeks
+      .flat()
+      .filter((d) => d.count > 0 && d.date >= longest.start && d.date <= longest.end)
+      .sort((a, b) => a.date.localeCompare(b.date));
+    inRange.forEach((day, k) => {
+      const pos = positions.get(day.date);
+      if (!pos) return;
+      parts.push(
+        `<rect x="${N(pos.x)}" y="${N(pos.y)}" width="${cell}" height="${cell}" rx="3" fill="${t.accent}" stroke="${t.text}" stroke-opacity="0.35" stroke-width="1" class="p ${dc(1750 + k * 70)}"/>`
+      );
+    });
+  }
+
+  // legend
+  const ly = 288;
+  parts.push(T(gx, ly, 'less', 13, t.muted));
+  const lx0 = gx + tw('less', 13) + 16;
+  for (let i = 0; i < 5; i++) {
+    parts.push(
+      `<rect x="${N(lx0 + i * 19)}" y="${ly - 12}" width="14" height="14" rx="3" fill="${t.shades[i]}"/>`
+    );
+  }
+  const moreX = lx0 + 5 * 19 + 4;
+  parts.push(T(moreX, ly, 'more', 13, t.muted));
+  const streakX = moreX + tw('more', 13) + 34;
+  parts.push(`<rect x="${N(streakX)}" y="${ly - 12}" width="14" height="14" rx="3" fill="${t.accent}"/>`);
+  parts.push(T(streakX + 22, ly, 'longest streak', 13, t.muted));
+
+  // right-side numbers
+  const total = data.calendar?.total ?? weeks.flat().reduce((a, b) => a + (b.count || 0), 0);
+  const blocks = [
+    { label: 'total contributions', value: fmtNum(total), sub: 'last 12 months' },
+    { label: 'current streak', value: `${current.len} day${current.len === 1 ? '' : 's'}`, sub: fmtRange(current.start, current.end) },
+    { label: 'longest streak', value: `${longest.len} day${longest.len === 1 ? '' : 's'}`, sub: fmtRange(longest.start, longest.end) },
+  ];
+  const rx = 936;
+  [98, 184, 270].forEach((y, i) => {
+    const b = blocks[i];
+    parts.push(
+      `<g class="f ${dc(700 + i * 180)}">` +
+        T(rx, y, b.label, 15, t.muted) +
+        T(rx, y + 40, b.value, 33, t.text, { weight: 700 }) +
+        T(rx, y + 62, b.sub, 14.5, t.muted) +
+        `</g>`
+    );
+  });
+  return { w: W, h: H, body: parts.join('') };
+}
+
+function buildProjectsHeading(t) {
+  const W = 1280;
+  const H = 92;
+  const parts = [frame(W, H, t), sectionHead(t, 'projects', "four things i've been building", 40, 52)];
+  return { w: W, h: H, body: parts.join('') };
+}
+
+function buildProject(t, project, index) {
+  const W = 630;
+  const H = 192;
+  const parts = [frame(W, H, t)];
+  parts.push(T(30, 48, project.name, 23, t.text, { weight: 700, cls: `f ${dc(80)}` }));
+  parts.push(
+    `<path d="M596 44 L614 26 M600 26 H614 V40" fill="none" stroke="${t.muted}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="o ${dc(140)}"/>`
+  );
+  const lines = wrapText(project.description || '', 570, 16.5, 2);
+  lines.forEach((line, i) => {
+    parts.push(T(30, 82 + i * 24, line, 16.5, t.muted, { cls: `f ${dc(140 + i * 60)}` }));
+  });
+  const langColor = LANG_COLORS[project.language] || t.accent;
+  parts.push(
+    `<g class="f ${dc(300)}"><rect x="30" y="154" width="12" height="12" rx="3" fill="${langColor}"/>` +
+      T(50, 165.5, project.language || 'code', 15, t.muted) +
+      `</g>`
+  );
+  const tags = project.tags || [];
+  const chipH = 27;
+  const gap = 8;
+  const widths = tags.map((tag) => Math.round(tw(tag, 13.5) + 22));
+  const totalW = widths.reduce((a, b) => a + b, 0) + gap * Math.max(0, widths.length - 1);
+  let cx = 602 - totalW;
+  if (tags.length && cx < 180) console.warn(`project ${project.name}: tags may collide with the language label`);
+  tags.forEach((tag, i) => {
+    const w = widths[i];
+    parts.push(
+      `<g class="p ${dc(300 + i * 70)}"><rect x="${cx}" y="140" width="${w}" height="${chipH}" rx="8" fill="${t.tag}" stroke="${t.tagBorder}" stroke-width="1.2"/>` +
+        T(cx + w / 2, 158, tag, 13.5, t.muted, { anchor: 'middle' }) +
+        `</g>`
+    );
+    cx += w + gap;
+  });
+  return { w: W, h: H, body: parts.join('') };
+}
+
+function buildLink(t, link, index) {
+  const W = 296;
+  const H = 92;
+  const parts = [frame(W, H, t)];
+  const iconSize = 28;
+  const gap = 12;
+  const label = link.label || '';
+  const totalW = iconSize + gap + tw(label, 16);
+  const startX = (W - totalW) / 2;
+  const cy = 46;
+  const slug = String(link.icon || '').toLowerCase();
+  let iconColor = link.color || null;
+  if (slug === 'github') iconColor = t.text;
+  if (slug === 'linkedin') iconColor = readable('#0A66C2', t);
+  let content = iconMarkup({ icon: link.icon, color: iconColor }, startX + iconSize / 2, cy, iconSize, t);
+  content += T(startX + iconSize + gap, 51.5, label, 16, t.text, { weight: 700 });
+  parts.push(`<g class="f ${dc(120 + index * 90)}">${content}</g>`);
+  return { w: W, h: H, body: parts.join('') };
+}
+
+function buildFooter(t) {
+  const W = 1280;
+  const H = 160;
+  const parts = [frame(W, H, t)];
+  const cmd = '$ git push origin main';
+  const cx0 = (W - tw(cmd, 17)) / 2;
+  parts.push(
+    `<g class="f ${dc(60)}">` +
+      T(cx0, 46, '$', 17, t.accent, { weight: 700 }) +
+      T(cx0 + tw('$ ', 17), 46, 'git push origin main', 17, t.text) +
+      `</g>`
+  );
+  const squares = 48;
+  const pitch = 15;
+  const cell = 12;
+  const barW = squares * pitch - (pitch - cell);
+  const bx = (W - barW) / 2;
+  const by = 68;
+  for (let i = 0; i < squares; i++) {
+    parts.push(
+      `<rect x="${N(bx + i * pitch)}" y="${by}" width="${cell}" height="${cell}" rx="3" fill="${t.empty}"/>`
+    );
+  }
+  for (let i = 0; i < squares; i++) {
+    parts.push(
+      `<rect x="${N(bx + i * pitch)}" y="${by}" width="${cell}" height="${cell}" rx="3" fill="${t.accent}" class="p ${dc(220 + i * 36)}"/>`
+    );
+  }
+  const status = 'everything up-to-date';
+  const sx = (W - tw(status, 15)) / 2;
+  parts.push(
+    `<g class="f ${dc(220 + squares * 36 + 260)}">` +
+      `<path d="M${N(sx - 24)} 129 l4.5 4.5 l9.5 -10.5" fill="none" stroke="${t.accent}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` +
+      T(sx, 134, status, 15, t.muted) +
+      `</g>`
+  );
+  return { w: W, h: H, body: parts.join('') };
+}
+
+/* ------------------------------------------------------------------ */
+/* svg assembly                                                        */
+/* ------------------------------------------------------------------ */
+
+const FONT_REG = await readFile(path.join(HERE, 'fonts', 'JetBrainsMono-Regular.ttf'));
+const FONT_BOLD = await readFile(path.join(HERE, 'fonts', 'JetBrainsMono-Bold.ttf'));
+const fontCache = new Map();
+
+async function fontCssFor(text) {
+  const chars = [...new Set([...text])].sort().join('');
+  if (fontCache.has(chars)) return fontCache.get(chars);
+  const [reg, bold] = await Promise.all([
+    subsetFont(FONT_REG, chars, { targetFormat: 'woff2', noHinting: true }),
+    subsetFont(FONT_BOLD, chars, { targetFormat: 'woff2', noHinting: true }),
+  ]);
+  const css =
+    `@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,${reg.toString('base64')}) format('woff2')}` +
+    `@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,${bold.toString('base64')}) format('woff2')}`;
+  fontCache.set(chars, css);
+  return css;
+}
+
+const KEYFRAMES = `
+@keyframes pop{0%{opacity:0;transform:scale(.35)}5%{opacity:1;transform:scale(1)}86%{opacity:1;transform:scale(1)}93%,100%{opacity:0;transform:scale(.35)}}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}4%{opacity:1;transform:translateY(0)}86%{opacity:1;transform:translateY(0)}93%,100%{opacity:0;transform:translateY(8px)}}
+@keyframes drop{0%{opacity:0;transform:translateY(-64px)}5%{opacity:1;transform:translateY(0)}86%{opacity:1;transform:translateY(0)}93%,100%{opacity:0;transform:translateY(-64px)}}
+@keyframes flip{0%{opacity:0;transform:scaleX(.05)}5%{opacity:1;transform:scaleX(1)}86%{opacity:1;transform:scaleX(1)}93%,100%{opacity:0;transform:scaleX(.05)}}
+@keyframes fade{0%{opacity:0}4%{opacity:1}86%{opacity:1}93%,100%{opacity:0}}
+@keyframes draw{0%{stroke-dashoffset:1}3%{stroke-dashoffset:1}25%{stroke-dashoffset:0}87%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:1}}
+.p{animation:pop ${CYCLE}s cubic-bezier(.2,.85,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
+.f{animation:rise ${CYCLE}s cubic-bezier(.2,.85,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
+.drop{animation:drop ${CYCLE}s cubic-bezier(.25,.8,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
+.flip{animation:flip ${CYCLE}s cubic-bezier(.2,.85,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
+.o{animation:fade ${CYCLE}s linear infinite both}
+.g{animation:draw ${CYCLE}s linear infinite both}
+`;
+
+function extractText(svg) {
+  let out = '';
+  const re = /<text[^>]*>([\s\S]*?)<\/text>/g;
+  let m;
+  while ((m = re.exec(svg))) out += m[1];
+  return out
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&');
+}
+
+function collectDelays(body) {
+  const set = new Set();
+  const re = /class="([^"]+)"/g;
+  let m;
+  while ((m = re.exec(body))) {
+    for (const tok of m[1].split(/\s+/)) {
+      if (/^d\d+$/.test(tok)) set.add(Number(tok.slice(1)));
+    }
+  }
+  return set;
+}
+
+async function finalizeSvg(card, themeName, t) {
+  const { w, h, body, defs = '', extraCss = '' } = card;
+  const text = extractText(body);
+  const fontCss = await fontCssFor(text);
+  const delays = [...collectDelays(body)].sort((a, b) => a - b);
+  const delayCss = delays.map((n) => `.d${n}{animation-delay:${n * 40}ms}`).join('');
+  const css = `${fontCss}
+text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+${KEYFRAMES}
+${delayCss}
+${extraCss}
+@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g{animation:none!important}.sweep{display:none!important}}`;
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+<defs>${defs}</defs>
+<style><![CDATA[${css}]]></style>
+${body}
+</svg>
+`;
+  if (/undefined|NaN/.test(svg)) console.warn(`warning: suspicious token in ${themeName} card`);
+  return svg;
+}
+
+/* ------------------------------------------------------------------ */
+/* readme + preview                                                    */
+/* ------------------------------------------------------------------ */
+
+function buildReadme(forceTheme, base) {
+  const img = (name, alt, width) => {
+    if (forceTheme) {
+      return `<img width="${width}%" alt="${esc(alt)}" src="${base}/${forceTheme}/${name}.svg">`;
+    }
+    return (
+      `<picture>` +
+      `<source media="(prefers-color-scheme: dark)" srcset="${base}/dark/${name}.svg">` +
+      `<source media="(prefers-color-scheme: light)" srcset="${base}/light/${name}.svg">` +
+      `<img width="${width}%" alt="${esc(alt)}" src="${base}/light/${name}.svg">` +
+      `</picture>`
+    );
+  };
+  const row = (...items) => `<p align="center">${items.join('')}</p>`;
+  const h = config.header;
+  const sampleWord = usingSample ? ' (sample data)' : '';
+  const links = (config.links || []).filter((l) => l.url);
+  const rows = [];
+  rows.push(row(img('header', `${h.fullName} \u2014 ${h.role}`, 100)));
+  rows.push(row(img('about', `About ${h.fullName} \u2014 recent work as a git log`, 100)));
+  rows.push(row(img('stack', `Stack \u2014 ${(config.stack || []).map((s) => s.name).join(', ')}`, 100)));
+  rows.push(
+    row(
+      img('stats', `GitHub stats \u2014 commits, pull requests, issues, stars and repos${sampleWord}`, 49) +
+        img('languages', `Top languages${sampleWord}`, 49)
+    )
+  );
+  rows.push(row(img('streak', `Contribution calendar and streaks${sampleWord}`, 100)));
+  rows.push(row(img('projects-heading', 'Projects', 100)));
+  for (let i = 0; i < config.projects.length; i += 2) {
+    const pair = config.projects
+      .slice(i, i + 2)
+      .map((p, j) => img(`project-${i + j + 1}`, `${p.name} \u2014 ${p.description}`, 49));
+    rows.push(row(...pair));
+  }
+  if (links.length) {
+    rows.push(
+      row(
+        ...links.map(
+          (l, i) => `<a href="${esc(l.url)}">${img(`link-${i + 1}`, `Link to ${l.label}`, 23)}</a>`
+        )
+      )
+    );
+  }
+  rows.push(row(img('footer', 'git push origin main \u2014 everything up-to-date', 100)));
+  return `<!-- Generated by profile/render.mjs \u2014 edit profile/config.json and let the workflow rebuild. -->\n${rows.join('\n\n')}\n`;
+}
+
+function buildPreview() {
+  const light = buildReadme('light', 'cards');
+  const dark = buildReadme('dark', 'cards');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile README preview</title>
+<style>
+  html,body{margin:0;background:#0d1117;color:#e6edf3;font-family:ui-sans-serif,system-ui,sans-serif}
+  .bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;justify-content:center;padding:12px;background:#010409cc;backdrop-filter:blur(8px);border-bottom:1px solid #30363d}
+  .bar button{cursor:pointer;border:1px solid #30363d;background:#21262d;color:#e6edf3;padding:6px 16px;border-radius:6px;font-size:14px}
+  .bar button.on{background:#238636;border-color:#2ea043}
+  .wrap{width:896px;max-width:calc(100vw - 24px);margin:0 auto;padding:20px 0 64px}
+  .sheet{padding:16px 0;border-radius:8px}
+  .sheet.light{background:#ffffff}
+  .sheet.dark{background:#0d1117}
+  .sheet p{margin:0 0 14px;line-height:0}
+  .sheet img{max-width:100%;height:auto;vertical-align:middle}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="btn-light" class="on" onclick="show('light')">Light</button>
+  <button id="btn-dark" onclick="show('dark')">Dark</button>
+</div>
+<div class="wrap">
+  <div id="sheet-light" class="sheet light">${light}</div>
+  <div id="sheet-dark" class="sheet dark" hidden>${dark}</div>
+</div>
+<script>
+  function show(name) {
+    document.getElementById('sheet-light').hidden = name !== 'light';
+    document.getElementById('sheet-dark').hidden = name !== 'dark';
+    document.getElementById('btn-light').className = name === 'light' ? 'on' : '';
+    document.getElementById('btn-dark').className = name === 'dark' ? 'on' : '';
+  }
+</script>
+</body>
+</html>
+`;
+}
+
+/* ------------------------------------------------------------------ */
+/* run                                                                 */
+/* ------------------------------------------------------------------ */
+
+const photo = await loadPhotoGrid();
+await rm(path.join(HERE, 'cards'), { recursive: true, force: true });
+
+const linkList = (config.links || []).filter((l) => l.url);
+for (const themeName of ['light', 'dark']) {
+  const t = THEMES[themeName];
+  const built = {
+    header: buildHeader(t, themeName, photo),
+    about: buildAbout(t),
+    stack: buildStack(t),
+    stats: buildStats(t),
+    languages: buildLanguages(t),
+    streak: buildStreak(t),
+    'projects-heading': buildProjectsHeading(t),
+  };
+  (config.projects || []).forEach((p, i) => {
+    built[`project-${i + 1}`] = buildProject(t, p, i);
+  });
+  linkList.forEach((l, i) => {
+    built[`link-${i + 1}`] = buildLink(t, l, i);
+  });
+  built.footer = buildFooter(t);
+
+  const dir = path.join(HERE, 'cards', themeName);
+  await mkdir(dir, { recursive: true });
+  let total = 0;
+  for (const [name, card] of Object.entries(built)) {
+    const svg = await finalizeSvg(card, themeName, t);
+    total += Buffer.byteLength(svg);
+    await writeFile(path.join(dir, `${name}.svg`), svg);
+  }
+  console.log(`rendered ${Object.keys(built).length} ${themeName} cards (${(total / 1024).toFixed(0)} KB)`);
+}
+
+await writeFile(path.join(ROOT, 'README.md'), buildReadme(null, 'profile/cards'));
+await writeFile(path.join(HERE, 'preview.html'), buildPreview());
+console.log(
+  usingSample ? 'Using sample data (run fetch.mjs with a token for real numbers).' : `Using fetched GitHub data for ${data.login}.`
+);
