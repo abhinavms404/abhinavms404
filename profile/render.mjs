@@ -1247,10 +1247,10 @@ function buildLink(t, link, index) {
 
 function buildSeparator(t) {
   const W = 1280;
-  const H = 36;
+  const H = 12;
   const barW = W - 24;
   const bx = 12;
-  const by = 17;
+  const by = 6;
   const parts = [];
   parts.push(`<rect x="${bx}" y="${by}" width="${barW}" height="1.6" fill="url(#glowg)" opacity=".85"/>`);
   parts.push(
