@@ -542,7 +542,7 @@ const GLYPHS = {
 function buildHeader(t, themeName, photoA, photoB) {
   const photo = photoA;
   const W = 1280;
-  const H = 460;
+  const H = 420;
   const parts = [frame(W, H, t)];
 
   // photo grid 40 x 40 (alternates between two avatars)
@@ -566,54 +566,54 @@ function buildHeader(t, themeName, photoA, photoB) {
   }
   if (altCells.length) parts.push(`<g class="photoalt">${altCells.join('')}</g>`);
 
-  // name in a 5x7 pixel font, one line per word, with one padding row above and below
-  const nameLines = String(config.header.name || 'ME')
+  // name in a 5x7 pixel font: first word 2s, then the second word, on a 4s loop
+  const nameWords = String(config.header.name || 'ME')
     .toUpperCase()
     .replace(/[^A-Z0-9 ]/g, ' ')
     .trim()
     .split(/\s+/)
     .slice(0, 2)
     .map((l) => l.slice(0, 9));
-  const name = nameLines.join(' ');
+  const name = nameWords.join(' ');
   const rows = 7;
   const padRows = 1;
   const totalRows = rows + padRows * 2;
-  const nPitch = 18;
-  const nCell = 15;
-  const lineH = totalRows * nPitch;
+  const nPitch = 20;
+  const nCell = 17;
   const nx = 432;
-  const ny = 62;
-  const nameW = Math.max(...nameLines.map((l) => l.length * 6 - 1)) * nPitch - (nPitch - nCell);
+  const ny = 74;
+  const cols = Math.max(...nameWords.map((w) => w.length)) * 6 - 1;
+  const nameW = cols * nPitch - (nPitch - nCell);
   const seed = [...name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   const rnd = mulberry32(seed);
 
-  nameLines.forEach((line, li) => {
-    const chars = [...line];
-    const cols = chars.length * 6 - 1;
-    // uniform contribution-graph backdrop
-    for (let r = 0; r < totalRows; r++) {
-      for (let c = 0; c < cols; c++) {
-        parts.push(
-          `<rect x="${N(nx + c * nPitch)}" y="${N(ny + li * lineH + r * nPitch)}" width="${nCell}" height="${nCell}" rx="3" fill="${t.empty}" class="p ${dc(60 + c * 9 + r * 4 + li * 24)}"/>`
-        );
-      }
+  // uniform contribution-graph backdrop
+  for (let r = 0; r < totalRows; r++) {
+    for (let c = 0; c < cols; c++) {
+      parts.push(
+        `<rect x="${N(nx + c * nPitch)}" y="${N(ny + r * nPitch)}" width="${nCell}" height="${nCell}" rx="3" fill="${t.empty}" class="p ${dc(60 + c * 9 + r * 4)}"/>`
+      );
     }
-    // name squares light up left to right
-    chars.forEach((ch, ci) => {
+  }
+  // name squares light up left to right, alternating between the words
+  nameWords.forEach((word, wi) => {
+    const cells = [];
+    [...word].forEach((ch, ci) => {
       const glyph = GLYPHS[ch];
       if (!glyph) return;
       glyph.forEach((rowStr, r) => {
         [...rowStr].forEach((bit, gx) => {
           if (bit !== '1') return;
           const col = ci * 6 + gx;
-          parts.push(
-            `<rect x="${N(nx + col * nPitch)}" y="${N(ny + li * lineH + (padRows + r) * nPitch)}" width="${nCell}" height="${nCell}" rx="3" fill="${t.accent}" class="p ${dc(650 + col * 22 + r * 5 + li * 300)}"/>`
+          cells.push(
+            `<rect x="${N(nx + col * nPitch)}" y="${N(ny + (padRows + r) * nPitch)}" width="${nCell}" height="${nCell}" rx="3" fill="${t.accent}" class="p ${dc(650 + col * 22 + r * 5)}"/>`
           );
         });
       });
     });
+    parts.push(`<g class="${wi === 0 ? 'nameA' : 'nameB'}">${cells.join('')}</g>`);
   });
-  const blockH = nameLines.length * lineH;
+  const blockH = totalRows * nPitch;
 
   // soft light sweep across the name
   parts.push(
@@ -623,12 +623,12 @@ function buildHeader(t, themeName, photoA, photoB) {
   // twinkling sparkles floating around the name
   const star = 'M0 -7C.65 -2.3 2.3 -.65 7 0C2.3 .65 .65 2.3 0 7C-.65 2.3 -2.3 .65 -7 0C-2.3 -.65 -.65 -2.3 0 -7Z';
   const sparks = [
-    [413, 48, 4.6, 0],
-    [1262, 84, 5.2, 320],
-    [409, 190, 5.6, 680],
-    [1265, 214, 4.2, 1020],
-    [414, 320, 4.2, 1360],
-    [1258, 300, 5.4, 1700],
+    [413, 52, 4.6, 0],
+    [1262, 88, 5.2, 320],
+    [409, 172, 5.6, 680],
+    [1265, 178, 4.2, 1020],
+    [414, 262, 4.2, 1360],
+    [1258, 246, 5.4, 1700],
   ];
   for (const [sx, sy, ss, sd] of sparks) {
     parts.push(
@@ -637,7 +637,7 @@ function buildHeader(t, themeName, photoA, photoB) {
   }
 
   // role and location
-  const roleY = 414;
+  const roleY = 298;
   parts.push(T(nx + 1, roleY, config.header.role, 20, t.text, { weight: 700, cls: `f ${dc(1000)}` }));
   parts.push(`<rect x="${nx}" y="${roleY + 13}" width="12" height="12" rx="2.5" fill="${t.accent}" class="p ${dc(1080)}"/>`);
   parts.push(T(nx + 23, roleY + 25.5, config.header.location, 16.5, t.muted, { cls: `f ${dc(1100)}` }));
@@ -648,7 +648,7 @@ function buildHeader(t, themeName, photoA, photoB) {
     `<stop offset="0.5" stop-color="${t.sheen}" stop-opacity="0.55"/>` +
     `<stop offset="1" stop-color="${t.sheen}" stop-opacity="0"/>` +
     '</linearGradient>';
-  const extraCss = `@keyframes sweep{0%,19%{transform:translateX(0);opacity:0}24%{opacity:.8}40%{transform:translateX(${N(nameW + 180)}px);opacity:0}100%{transform:translateX(${N(nameW + 180)}px);opacity:0}}.sweep{animation:sweep ${CYCLE}s linear infinite both}` + `@keyframes photoswap{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}.photoalt{animation:photoswap ${CYCLE}s ease-in-out infinite both}`;
+  const extraCss = `@keyframes nsA{0%{opacity:1}50%,100%{opacity:0}}@keyframes nsB{0%{opacity:0}50%,100%{opacity:1}}.nameA{animation:nsA 4s steps(1,end) infinite both}.nameB{animation:nsB 4s steps(1,end) infinite both}` + `@keyframes sweep{0%,19%{transform:translateX(0);opacity:0}24%{opacity:.8}40%{transform:translateX(${N(nameW + 180)}px);opacity:0}100%{transform:translateX(${N(nameW + 180)}px);opacity:0}}.sweep{animation:sweep ${CYCLE}s linear infinite both}` + `@keyframes photoswap{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}.photoalt{animation:photoswap ${CYCLE}s ease-in-out infinite both}`;
   return { w: W, h: H, body: parts.join(''), defs, extraCss };
 }
 
@@ -1045,6 +1045,35 @@ function terminalCard(t, lines) {
   return { w: W, h: H, body: parts.join('') };
 }
 
+function buildCertifications(t) {
+  const W = 1280;
+  const H = 186;
+  const parts = [frame(W, H, t), sectionHead(t, 'certifications', '$ cat certifications.md', 40, 52)];
+  const defs =
+    `<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">` +
+    `<stop offset="0" class="ga" stop-opacity=".28"/><stop offset=".45" class="ga" stop-opacity=".07"/><stop offset="1" class="ga" stop-opacity="0"/></linearGradient>` +
+    `<radialGradient id="disc" cx=".5" cy=".35" r=".72">` +
+    `<stop offset="0" class="ga" stop-opacity=".38"/><stop offset="1" class="ga" stop-opacity=".07"/></radialGradient>`;
+  const tileW = 380;
+  const tileH = 92;
+  const x = (W - tileW) / 2;
+  const y = 80;
+  const cx = x + 48;
+  const cy = y + tileH / 2;
+  let tile = `<rect x="${N(x + 3)}" y="${N(y + 5)}" width="${N(tileW - 6)}" height="${N(tileH - 2)}" rx="16" fill="var(--ac)" opacity=".09"/>`;
+  tile += `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16" fill="var(--tl)"/>`;
+  tile += `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16" fill="url(#glass)" stroke="var(--tb)" stroke-width="1.5"/>`;
+  tile += `<rect x="${N(x + 0.8)}" y="${N(y + 0.8)}" width="${N(tileW - 1.6)}" height="${N(tileH - 1.6)}" rx="15.2" fill="none" stroke="var(--ac)" stroke-opacity=".30" stroke-width="1.6"/>`;
+  tile += `<rect x="${N(x + 11)}" y="${N(y + 3)}" width="${N(tileW - 22)}" height="2.2" rx="1.1" fill="var(--sh)" opacity=".7"/>`;
+  tile += `<circle cx="${N(cx)}" cy="${N(cy)}" r="26" fill="url(#disc)" stroke="var(--ac)" stroke-opacity=".45" stroke-width="1.4"/>`;
+  tile += `<text x="${N(cx)}" y="${N(cy + 7)}" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ac)">PT+</text>`;
+  tile += T(x + 92, cy - 4, 'CompTIA PenTest+', 21, t.text, { weight: 700 });
+  tile += T(x + 92, cy + 20, 'currently preparing', 14.5, t.muted);
+  parts.push(`<g class="f ${dc(150)}">${tile}</g>`);
+  const extraCss = `.ga{stop-color:var(--ac)}`;
+  return { w: W, h: H, body: parts.join(''), defs, extraCss };
+}
+
 function buildEducationTerminal(t) {
   const G = '#3FB950';
   const B = '#58A6FF';
@@ -1398,6 +1427,7 @@ function buildReadme(forceTheme, base) {
       )
     );
   }
+  rows.push(row(img('certifications', 'Certifications \u2014 currently preparing CompTIA PenTest+', 100)));
   rows.push(row(img('education', 'Education \u2014 Kali terminal output of cat education.txt', 100)));
   rows.push(row(img('experience', 'Experience \u2014 Kali terminal output of cat experience.txt', 100)));
   rows.push(row(img('motto', 'Always learning. Always building. Always investigating.', 100)));
@@ -1591,6 +1621,7 @@ for (const themeName of ['light', 'dark']) {
     languages: buildLanguages(t),
     streak: buildStreak(t),
     'projects-heading': buildProjectsHeading(t),
+    certifications: buildCertifications(t),
     education: buildEducationTerminal(t),
     experience: buildExperienceTerminal(t),
     motto: buildMotto(t),

@@ -232,13 +232,7 @@ My interests span offensive security, network security, Active Directory, Androi
 
 # 05 / CERTIFICATIONS & CREDENTIALS
 
-## `$ cat certifications.md`
-
-### 📚 CURRENTLY PREPARING
-
-- CompTIA PenTest+ — Certification Preparation
-
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/certifications.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/certifications.svg"><img width="100%" alt="Certifications — currently preparing CompTIA PenTest+" src="profile/cards/light/certifications.svg"></picture></p>
 
 # 06 / PROFESSIONAL EXPERIENCE
 
