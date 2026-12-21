@@ -1295,14 +1295,9 @@ function buildFooter(t) {
     `<g clip-path="url(#barclip)"><rect class="splashrun" x="${bx}" y="${by}" width="240" height="${barH}" fill="url(#splashg)"/></g>`
   );
 
-  const status = 'everything up to date';
+  const status = 'All Information Is Up To Date';
   const sx = (W - tw(status, 15)) / 2;
-  parts.push(
-    `<g class="f ${dc(400)}">` +
-      `<path d="M${N(sx - 24)} 165 l4.5 4.5 l9.5 -10.5" fill="none" stroke="${t.accent}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` +
-      T(sx, 170, status, 15, t.muted) +
-      `</g>`
-  );
+  parts.push(`<g class="f ${dc(400)}">` + T(sx, 170, status, 15, t.muted) + `</g>`);
 
   const defs =
     `<linearGradient id="orbg" x1="0" y1="0" x2="1" y2="1">` +
