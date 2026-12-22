@@ -1108,14 +1108,14 @@ function buildExpertise(t) {
       parts.push(`<rect x="${N(lineX - 7.5)}" y="${N(y - 14)}" width="15" height="15" rx="3.5" fill="${c}" class="p ${dc(delay)}"/>`);
     }
     parts.push(T(84, y, `${g.id}`, 15, c, { mono: true, weight: 700, cls: `f ${dc(delay + 80)}` }));
-    const label = `session: ${esc(g.label.toLowerCase())}`;
+    const label = `session: ${g.label.toLowerCase()}`;
     parts.push(T(130, y, label, 17.5, t.text, { weight: 700, cls: `f ${dc(delay + 120)}` }));
     const status = 'active';
     const statusX = 130 + tw(label, 17.5) + 18;
     parts.push(T(statusX, y, `[${status}]`, 13.5, c, { mono: true, cls: `f ${dc(delay + 160)}`, opacity: '.85' }));
     const lines = wrapped[i];
     lines.forEach((ln, li) => {
-      parts.push(T(130, y + 24 + li * lineH, esc(ln), 13.5, t.muted, { cls: `f ${dc(delay + 200 + li * 40)}` }));
+      parts.push(T(130, y + 24 + li * lineH, ln, 13.5, t.muted, { cls: `f ${dc(delay + 200 + li * 40)}` }));
     });
   });
   return { w: W, h: H, body: parts.join('') };
