@@ -573,8 +573,11 @@ function buildHeader(t, themeName, photoA, photoB) {
   const pFile = (config.photo && config.photo.file) || 'profile/avatar.jpg';
   const pImg = LOGO_CACHE.get(pFile);
   if (pImg) {
-    parts.push(`<defs><clipPath id="avatarClip"><rect x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" rx="18"/></clipPath></defs>`);
+    parts.push(`<defs><clipPath id="avatarClip"><rect x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" rx="18"/></clipPath><linearGradient id="glassG" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/><stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.05"/><stop offset="100%" stop-color="var(--ac)" stop-opacity="0.05"/></linearGradient><linearGradient id="glassEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.50"/><stop offset="100%" stop-color="var(--ac)" stop-opacity="0.22"/></linearGradient></defs>`);
     parts.push(`<image x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" preserveAspectRatio="xMidYMid slice" href="${pImg.uri}" clip-path="url(#avatarClip)"/>`);
+    parts.push(`<rect x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" rx="18" fill="url(#glassG)" clip-path="url(#avatarClip)"/>`);
+    parts.push(`<rect x="${px0+1}" y="${py0+1}" width="${pSize-2}" height="${pSize-2}" rx="17" fill="none" stroke="url(#glassEdge)" stroke-width="1.2" clip-path="url(#avatarClip)"/>`);
+    parts.push(`<ellipse cx="${px0 + pSize*0.28}" cy="${py0 + 34}" rx="${pSize*0.22}" ry="22" fill="#FFFFFF" opacity="0.10" clip-path="url(#avatarClip)"/>`);
     parts.push(`<rect x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" rx="18" fill="none" stroke="${t.border}" stroke-width="2"/>`);
   } else {
     const pPitch = 9;
