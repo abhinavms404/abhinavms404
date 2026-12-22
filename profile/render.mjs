@@ -1305,16 +1305,17 @@ function buildLink(t, link, index) {
   return { w: W, h: H, body: parts.join('') };
 }
 
-function buildSeparator(t) {
+function buildSeparator(t, index = 0) {
   const W = 1280;
   const H = 12;
   const barW = W - 24;
   const bx = 12;
   const by = 6;
+  const rev = index % 2 === 1;
   const parts = [];
   parts.push(`<rect x="${bx}" y="${by}" width="${barW}" height="1.6" fill="url(#glowg)" opacity=".85"/>`);
   parts.push(
-    `<g clip-path="url(#barclip)"><rect class="splashrun" x="${bx}" y="${by - 1.5}" width="300" height="4.6" fill="url(#splashg)"/></g>`
+    `<g clip-path="url(#barclip)"><rect class="${rev ? 'splashrunR' : 'splashrun'}" x="${bx}" y="${by - 1.5}" width="300" height="4.6" fill="url(#splashg)"/></g>`
   );
   const defs =
     `<linearGradient id="glowg" x1="0" y1="0" x2="1" y2="0">` +
@@ -1324,7 +1325,9 @@ function buildSeparator(t) {
     `<clipPath id="barclip"><rect x="${bx}" y="${by - 3.5}" width="${barW}" height="8.6" rx="4.3"/></clipPath>`;
   const extraCss =
     `@keyframes splashrun{0%{transform:translateX(-320px)}100%{transform:translateX(${barW + 320}px)}}` +
-    `.splashrun{animation:splashrun 0.55s linear infinite both}`;
+    `@keyframes splashrunR{0%{transform:translateX(${barW + 320}px)}100%{transform:translateX(-320px)}}` +
+    `.splashrun{animation:splashrun 0.55s linear infinite both}` +
+    `.splashrunR{animation:splashrunR 0.55s linear infinite both}`;
   return { w: W, h: H, body: parts.join(''), defs, extraCss };
 }
 
@@ -1824,7 +1827,8 @@ for (const themeName of ['light', 'dark']) {
     certifications: buildCertifications(t),
     education: buildEducationTerminal(t),
     experience: buildExperienceTerminal(t),
-    separator: buildSeparator(t),
+    separator: buildSeparator(t, 0),
+    'separator-alt': buildSeparator(t, 1),
     motto: buildMotto(t),
   };
   (config.projects || []).forEach((p, i) => {
