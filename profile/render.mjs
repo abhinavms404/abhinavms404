@@ -581,7 +581,6 @@ function buildHeader(t, themeName, photoA, photoB) {
       const op = i === 0 ? '' : ' opacity="0"';
       parts.push(`<image class="${cls}"${op} x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" preserveAspectRatio="xMidYMid slice" href="${img.uri}" clip-path="url(#avatarClip)"/>`);
     });
-    parts.push(`<rect x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" rx="18" fill="none" stroke="${t.border}" stroke-width="2"/>`);
   } else {
     const pPitch = 9;
     const pCell = 8;
