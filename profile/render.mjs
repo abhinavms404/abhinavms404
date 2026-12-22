@@ -1070,17 +1070,36 @@ function buildExpertise(t) {
   if (!groups.length) return { w: W, h: 120, body: frame(W, 120, t) };
   const lineX = 56;
   const firstY = 102;
-  const step = 68;
-  const n = groups.length;
-  const H = firstY + Math.max(0, n - 1) * step + 54;
+  const lineH = 20;
+  const blockGap = 18;
+  const maxChars = 118; // approx for 13.5px mono-ish width in this card
+  const wrap = (items) => {
+    const out = [];
+    let cur = '';
+    for (const it of items) {
+      const piece = cur ? `  ·  ${it}` : it;
+      if (cur && (cur.length + piece.length) > maxChars) { out.push(cur); cur = it; }
+      else cur += piece;
+    }
+    if (cur) out.push(cur);
+    return out.length ? out : [''];
+  };
+  const wrapped = groups.map(g => wrap(g.items || []));
+  const heights = wrapped.map(lines => 30 + lines.length * lineH);
+  const totalH = heights.reduce((a,b)=>a+b,0) + Math.max(0, groups.length-1) * blockGap;
+  const H = firstY + totalH + 26;
   const parts = [frame(W, H, t), sectionHead(t, 'expertise', 'git log --graph \u00b7 expertise sessions')];
-  const y1 = firstY - 6.5;
-  const y2 = firstY + Math.max(0, n - 1) * step - 6.5;
+  // compute y positions
+  const ys = [];
+  let yy = firstY;
+  for (let i=0;i<groups.length;i++){ ys.push(yy); yy += heights[i] + blockGap; }
+  const y1 = ys[0] - 6.5;
+  const y2 = ys[ys.length-1] - 6.5;
   parts.push(
     `<line x1="${lineX}" y1="${N(y1)}" x2="${lineX}" y2="${N(y2)}" stroke="${t.accentDeep}" stroke-width="2.5" stroke-linecap="butt" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" class="g"/>`
   );
   groups.forEach((g, i) => {
-    const y = firstY + i * step;
+    const y = ys[i];
     const delay = 380 + i * 380;
     const c = g.color || t.accent;
     if (i === 0) {
@@ -1091,11 +1110,13 @@ function buildExpertise(t) {
     parts.push(T(84, y, `${g.id}`, 15, c, { mono: true, weight: 700, cls: `f ${dc(delay + 80)}` }));
     const label = `session: ${esc(g.label.toLowerCase())}`;
     parts.push(T(130, y, label, 17.5, t.text, { weight: 700, cls: `f ${dc(delay + 120)}` }));
-    const status = i === 0 ? 'active' : 'loaded';
+    const status = 'active';
     const statusX = 130 + tw(label, 17.5) + 18;
     parts.push(T(statusX, y, `[${status}]`, 13.5, c, { mono: true, cls: `f ${dc(delay + 160)}`, opacity: '.85' }));
-    const items = (g.items || []).join('  \u00b7  ');
-    parts.push(T(130, y + 24, esc(items), 13.5, t.muted, { cls: `f ${dc(delay + 200)}` }));
+    const lines = wrapped[i];
+    lines.forEach((ln, li) => {
+      parts.push(T(130, y + 24 + li * lineH, esc(ln), 13.5, t.muted, { cls: `f ${dc(delay + 200 + li * 40)}` }));
+    });
   });
   return { w: W, h: H, body: parts.join('') };
 }
