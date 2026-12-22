@@ -1064,6 +1064,94 @@ function terminalCard(t, lines) {
   return { w: W, h: H, body: parts.join('') };
 }
 
+function buildExpertise(t) {
+  const W = 1280;
+  const groups = (config.expertise || []);
+  if (!groups.length) return { w: W, h: 120, body: frame(W, 120, t) };
+  const pad = 40;
+  const gap = 16;
+  const top = 72;
+  const row1 = groups.slice(0, 3);
+  const row2 = groups.slice(3, 5);
+  const colW3 = Math.floor((W - pad * 2 - gap * 2) / 3);
+  const colW2 = Math.floor((W - pad * 2 - gap) / 2);
+  const itemH = 20;
+  const headH = 54;
+  const footH = 30;
+  const row1H = headH + Math.max(...row1.map(g => g.items.length), 1) * itemH + footH;
+  // row2: 5th has many items, render as 2 columns inside
+  const row2H = headH + Math.max(
+    row2[0] ? row2[0].items.length : 0,
+    row2[1] ? Math.ceil(row2[1].items.length / 2) : 0,
+    1
+  ) * itemH + footH;
+  const H = top + row1H + gap + row2H + 28;
+  const defs =
+    `<linearGradient id="eg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--ac)" stop-opacity="0"/><stop offset=".5" stop-color="var(--ac)" stop-opacity=".55"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient>` +
+    `<linearGradient id="eg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
+    `<filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  const extraCss =
+    `@keyframes scanX{0%{transform:translateX(-220px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(${W+220}px);opacity:0}}` +
+    `@keyframes boot{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}` +
+    `@keyframes pulseA{0%,100%{opacity:.25}50%{opacity:.9}}` +
+    `.scan{animation:scanX 6s linear infinite}` +
+    `.boot{animation:boot .6s cubic-bezier(.22,1,.36,1) both}` +
+    `.pulseA{animation:pulseA 2.4s ease-in-out infinite}`;
+  const parts = [frame(W, H, t), sectionHead(t, 'expertise', '$ cat expertise.txt', 40, 52)];
+
+  function panel(g, x, y, w, h, delay, twoCol=false) {
+    const c = g.color || t.accent;
+    let p = `<g class="boot" style="animation-delay:${delay}ms">`;
+    p += `<rect x="${x+2}" y="${y+4}" width="${w-4}" height="${h-2}" rx="14" fill="${c}" opacity=".06"/>`;
+    p += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${t.tile}" stroke="${t.tileBd}" stroke-width="1.2"/>`;
+    p += `<rect x="${x+.6}" y="${y+.6}" width="${w-1.2}" height="${h-1.2}" rx="13.4" fill="none" stroke="${c}" stroke-opacity=".28" stroke-width="1"/>`;
+    p += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="url(#eg2)"/>`;
+    p += `<rect x="${x+14}" y="${y+10}" width="${w-28}" height="2.5" rx="1.2" fill="${c}" opacity=".75"/>`;
+    // icon dot
+    p += `<circle cx="${x+26}" cy="${y+34}" r="5" fill="${c}" opacity=".9" class="pulseA" style="animation-delay:${delay}ms"/>`;
+    p += `<circle cx="${x+26}" cy="${y+34}" r="9" fill="none" stroke="${c}" stroke-opacity=".35"/>`;
+    p += T(x + 42, y + 39, `${g.id} / ${esc(g.label)}`, 13.5, c, { weight: 700 });
+    p += `<line x1="${x+14}" y1="${y+headH-2}" x2="${x+w-14}" y2="${y+headH-2}" stroke="${t.tileBd}" stroke-width="1"/>`;
+    const items = g.items || [];
+    if (twoCol) {
+      const mid = Math.ceil(items.length / 2);
+      const colW = Math.floor((w - 36) / 2);
+      items.forEach((it, i) => {
+        const col = i < mid ? 0 : 1;
+        const row = i < mid ? i : i - mid;
+        const ix = x + 18 + col * (colW + 10);
+        const iy = y + headH + 18 + row * itemH;
+        p += T(ix, iy, '>', 12, c, { weight: 700, opacity: '.8' });
+        p += T(ix + 14, iy, esc(it), 11.5, t.muted, { weight: 400 });
+      });
+    } else {
+      items.forEach((it, i) => {
+        const iy = y + headH + 18 + i * itemH;
+        p += T(x + 18, iy, '>', 12, c, { weight: 700, opacity: '.8' });
+        p += T(x + 32, iy, esc(it), 12.2, t.muted, { weight: 400 });
+      });
+    }
+    // status
+    p += T(x + w - 18, y + h - 12, 'ACTIVE', 10, c, { anchor: 'end', weight: 700, opacity: '.55' });
+    p += `</g>`;
+    return p;
+  }
+
+  row1.forEach((g, i) => {
+    const x = pad + i * (colW3 + gap);
+    parts.push(panel(g, x, top, colW3, row1H, 120 + i * 120, false));
+  });
+  row2.forEach((g, i) => {
+    const x = pad + i * (colW2 + gap);
+    parts.push(panel(g, x, top + row1H + gap, colW2, row2H, 480 + i * 120, i === 1));
+  });
+
+  // scan line
+  parts.push(`<g class="scan"><rect x="-180" y="${top}" width="180" height="${row1H + gap + row2H}" rx="0" fill="url(#eg)" opacity=".18"/><rect x="-2" y="${top}" width="2" height="${row1H + gap + row2H}" fill="var(--ac)" opacity=".35"/></g>`);
+
+  return { w: W, h: H, body: parts.join(''), defs, extraCss };
+}
+
 function buildCertifications(t) {
   const W = 1280;
   const H = 186;
@@ -1083,7 +1171,6 @@ function buildCertifications(t) {
   tile += `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16" fill="var(--tl)"/>`;
   tile += `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="16" fill="url(#glass)" stroke="var(--tb)" stroke-width="1.5"/>`;
   tile += `<rect x="${N(x + 0.8)}" y="${N(y + 0.8)}" width="${N(tileW - 1.6)}" height="${N(tileH - 1.6)}" rx="15.2" fill="none" stroke="var(--ac)" stroke-opacity=".30" stroke-width="1.6"/>`;
-  tile += `<rect x="${N(x + 11)}" y="${N(y + 3)}" width="${N(tileW - 22)}" height="2.2" rx="1.1" fill="var(--sh)" opacity=".7"/>`;
   tile += `<circle cx="${N(cx)}" cy="${N(cy)}" r="26" fill="url(#disc)" stroke="var(--ac)" stroke-opacity=".38" stroke-width="1.4"/>`;
   tile += iconMarkup({ name: 'CompTIA PenTest+', logo: 'profile/logos/comptia-pentest.png' }, cx, cy, 40, t);
   tile += T(x + 92, cy - 4, 'CompTIA PenTest+', 21, t.text, { weight: 700 });
@@ -1752,6 +1839,7 @@ for (const themeName of ['light', 'dark']) {
   const built = {
     header: buildHeader(t, themeName, photo, photoAlt),
     about: buildAbout(t),
+    expertise: buildExpertise(t),
     ...Object.fromEntries(
       Object.entries(Array.isArray(config.stack) ? { stack: config.stack } : (config.stack || {})).map(([g, list]) => [`stack-${g}`, buildStack(t, g, list)])
     ),

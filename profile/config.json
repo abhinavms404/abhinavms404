@@ -451,5 +451,88 @@
       "metaColor": "#D29922",
       "bg": "profile/research/sysadmin.jpg"
     }
+  ],
+  "expertise": [
+    {
+      "id": "01",
+      "label": "OFFENSIVE SECURITY",
+      "color": "#FF4D6A",
+      "icon": "offense",
+      "items": [
+        "Web Application Penetration Testing",
+        "API Security Testing",
+        "Network Reconnaissance & Enumeration",
+        "Vulnerability Assessment",
+        "Exploitation & Privilege Escalation",
+        "Active Directory Enumeration",
+        "Wireless Network Security",
+        "Red Team Fundamentals"
+      ]
+    },
+    {
+      "id": "02",
+      "label": "SECURITY RESEARCH & ANALYSIS",
+      "color": "#B07CFF",
+      "icon": "research",
+      "items": [
+        "Malware Analysis",
+        "Reverse Engineering",
+        "OSINT Investigations",
+        "Android Application Security",
+        "Mobile Application Security",
+        "Digital Forensics",
+        "Static & Dynamic Analysis",
+        "Vulnerability Research"
+      ]
+    },
+    {
+      "id": "03",
+      "label": "SECURITY OPERATIONS",
+      "color": "#4DA3FF",
+      "icon": "soc",
+      "items": [
+        "SIEM Fundamentals",
+        "Security Monitoring & Log Analysis",
+        "Threat Detection",
+        "Incident Investigation",
+        "Network Traffic Analysis",
+        "IDS / IPS Fundamentals",
+        "Threat Intelligence"
+      ]
+    },
+    {
+      "id": "04",
+      "label": "SECURITY ENGINEERING & DEVELOPMENT",
+      "color": "#FFB454",
+      "icon": "eng",
+      "items": [
+        "Python Security Automation",
+        "Custom Security Tool Development",
+        "Security Lab Development",
+        "CTF Challenge Development",
+        "Workflow Automation with n8n"
+      ]
+    },
+    {
+      "id": "05",
+      "label": "SYSTEM ADMINISTRATION & TROUBLESHOOTING",
+      "color": "#3FB950",
+      "icon": "sys",
+      "items": [
+        "Linux Administration",
+        "Linux and Windows Troubleshooting",
+        "Operating System Installation & Configuration",
+        "Software Installation & Configuration",
+        "Application Error Diagnosis & Resolution",
+        "Package Management & Dependency Resolution",
+        "Bootloader Issues & System Recovery",
+        "Driver and Hardware Compatibility",
+        "Network & Connectivity Troubleshooting",
+        "Virtual Machine Setup & Troubleshooting",
+        "System Updates & Maintenance",
+        "Command-Line Diagnostics",
+        "Technical Problem-Solving"
+      ]
+    }
   ]
 }

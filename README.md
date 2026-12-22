@@ -36,64 +36,8 @@ My interests span offensive security, network security, Active Directory, Androi
 
 # 02 / EXPERTISE
 
-## `$ cat expertise.txt`
+<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/expertise.svg?v=6"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/expertise.svg?v=6"><img align="top" width="100%" alt="Expertise capability deck" src="profile/cards/light/expertise.svg?v=6"></picture></div>
 
-### 🔴 OFFENSIVE SECURITY
-
-- Web Application Penetration Testing
-- Network Reconnaissance & Enumeration
-- Vulnerability Assessment
-- Exploitation & Privilege Escalation
-- Active Directory Enumeration
-- Wireless Network Security
-- API Security Testing
-- Red Team Fundamentals
-
-### 🔵 SECURITY OPERATIONS
-
-- SIEM Fundamentals
-- Security Monitoring & Log Analysis
-- Threat Detection
-- Incident Investigation
-- Network Traffic Analysis
-- IDS / IPS Fundamentals
-- Threat Intelligence
-
-### ⚙️ SECURITY ENGINEERING
-
-- Python Security Automation
-- Custom Security Tool Development
-- Linux Administration
-- API Testing
-- Security Lab Development
-- CTF Challenge Development
-- Workflow Automation with n8n
-
-### 🖥️ SYSTEM ADMINISTRATION & TROUBLESHOOTING
-
-- Linux and Windows Troubleshooting
-- Operating System Installation & Configuration
-- Software Installation and Configuration
-- Application Errors & Troubleshooting
-- Package Management & Dependency Resolution
-- Boot Issues & System Recovery
-- Driver and Hardware Compatibility
-- Network and Connectivity Troubleshooting
-- Virtual Machine Setup & Troubleshooting
-- System Updates and Maintenance
-- Command-Line Diagnostics
-- Technical Problem-Solving
-
-### 🧬 RESEARCH & ANALYSIS
-
-- Malware Analysis
-- Reverse Engineering
-- OSINT Investigations
-- Android Application Security
-- Digital Forensics
-- Static & Dynamic Analysis
-- Mobile Application Security
-- Vulnerability Research
 <div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/dark/separator.svg?v=6"><source media="(prefers-color-scheme: light)" srcset="profile/cards/light/separator.svg?v=6"><img align="top" width="100%" alt="section separator" src="profile/cards/light/separator.svg?v=6"></picture></div>
 
 # 03 / TECHNOLOGY ECOSYSTEM
