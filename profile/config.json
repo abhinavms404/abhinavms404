@@ -387,7 +387,7 @@
         "rev",
         "ctf"
       ],
-      "meta": "offensive",
+      "meta": "capture the flag",
       "metaColor": "#F85149",
       "bg": "profile/research/ctf.jpg"
     },
