@@ -1096,7 +1096,10 @@ function buildExpertise(t) {
   const y1 = ys[0] - 6.5;
   const y2 = ys[ys.length-1] - 6.5;
   parts.push(
-    `<line x1="${lineX}" y1="${N(y1)}" x2="${lineX}" y2="${N(y2)}" stroke="${t.accentDeep}" stroke-width="2.5" stroke-linecap="butt" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" class="g"/>`
+    `<line x1="${lineX}" y1="${N(y1)}" x2="${lineX}" y2="${N(y2)}" stroke="${t.accentDeep}" stroke-width="2.5" stroke-linecap="butt" opacity=".35"/>`
+  );
+  parts.push(
+    `<line x1="${lineX}" y1="${N(y1)}" x2="${lineX}" y2="${N(y2)}" stroke="${t.accent}" stroke-width="3.5" stroke-linecap="round" pathLength="1" stroke-dasharray="0.18 0.82" stroke-dashoffset="1" class="grun"/>`
   );
   groups.forEach((g, i) => {
     const y = ys[i];
@@ -1415,7 +1418,7 @@ const KEYFRAMES = `
 @keyframes drop{0%{opacity:0;transform:translateY(-64px)}5%{opacity:1;transform:translateY(0)}86%{opacity:1;transform:translateY(0)}93%,100%{opacity:0;transform:translateY(-64px)}}
 @keyframes flip{0%{opacity:0;transform:scaleX(.05)}5%{opacity:1;transform:scaleX(1)}86%{opacity:1;transform:scaleX(1)}93%,100%{opacity:0;transform:scaleX(.05)}}
 @keyframes fade{0%{opacity:0}4%{opacity:1}86%{opacity:1}93%,100%{opacity:0}}
-@keyframes draw{0%{stroke-dashoffset:1}3%{stroke-dashoffset:1}25%{stroke-dashoffset:0}87%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:1}}
+@keyframes draw{0%{stroke-dashoffset:1}3%{stroke-dashoffset:1}25%{stroke-dashoffset:0}87%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:1}}@keyframes grun{0%{stroke-dashoffset:1;opacity:0}5%{opacity:1}35%{stroke-dashoffset:0;opacity:1}60%{stroke-dashoffset:-0.18;opacity:0}100%{stroke-dashoffset:-0.18;opacity:0}}
 @keyframes twinkle{0%,16%{opacity:0;transform:scale(.2) rotate(0deg)}20%{opacity:1;transform:scale(1.15) rotate(18deg)}24%{opacity:.25;transform:scale(.75) rotate(-8deg)}28%{opacity:1;transform:scale(1.1) rotate(12deg)}33%{opacity:.6;transform:scale(.9) rotate(0deg)}38%,100%{opacity:0;transform:scale(.2) rotate(0deg)}}
 @keyframes ping{0%,10%{opacity:0;transform:scale(.9)}14%{opacity:.95;transform:scale(1.08)}22%{opacity:0;transform:scale(2)}26%{opacity:.9;transform:scale(1.08)}36%{opacity:0;transform:scale(2)}40%{opacity:.85;transform:scale(1.08)}50%,100%{opacity:0;transform:scale(2)}}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
@@ -1431,6 +1434,7 @@ const KEYFRAMES = `
 .flip{animation:flip ${CYCLE}s cubic-bezier(.2,.85,.25,1) infinite both;transform-box:fill-box;transform-origin:center}
 .o{animation:fade ${CYCLE}s linear infinite both}
 .g{animation:draw ${CYCLE}s linear infinite both}
+.grun{animation:grun ${CYCLE}s linear infinite both}
 .tw{animation:twinkle ${CYCLE}s linear infinite both;transform-box:fill-box;transform-origin:center}
 .ping{animation:ping ${CYCLE}s linear infinite both;transform-box:fill-box;transform-origin:center}
 .blink{animation:blink 1.1s steps(1,end) infinite both}
@@ -1495,7 +1499,7 @@ ${paletteCss}
 ${KEYFRAMES}
 ${delayCss}
 ${extraCss}
-@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg,.nameA,.nameB{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}`;
+@media (prefers-reduced-motion: reduce){.p,.f,.drop,.flip,.o,.g,.grun,.tw,.ping,.blink,.ico,.glow,.photoalt,.msg,.nameA,.nameB{animation:none!important}.sweep,.shine{display:none!important}svg{animation:none!important}}`;
   const PAD = 8;
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h + PAD * 2}" viewBox="0 0 ${w} ${h + PAD * 2}" style="${decls[0]}">
