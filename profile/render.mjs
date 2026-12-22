@@ -566,26 +566,35 @@ function buildHeader(t, themeName, photoA, photoB) {
   const H = 420;
   const parts = [frame(W, H, t)];
 
-  // photo grid 40 x 40 (alternates between two avatars)
+  // photo (full image, no palette/color remap)
   const px0 = 36;
   const py0 = 30;
-  const pPitch = 9;
-  const pCell = 8;
-  const altCells = [];
-  for (let r = 0; r < 40; r++) {
-    for (let c = 0; c < 40; c++) {
-      const i = r * 40 + c;
-      const a = photoA[i];
-      const b = (photoB || photoA)[i];
-      const fa = a < 0 ? t.empty : t.face[a];
-      const fb = b < 0 ? t.empty : t.face[b];
-      const x = px0 + c * pPitch;
-      const y = py0 + r * pPitch;
-      parts.push(`<rect x="${x}" y="${y}" width="${pCell}" height="${pCell}" rx="1.6" fill="${fa}" class="p ${dc((c + r) * 5)}"/>`);
-      if (a !== b) altCells.push(`<rect x="${x}" y="${y}" width="${pCell}" height="${pCell}" rx="1.6" fill="${fb}"/>`);
+  const pSize = 360;
+  const pFile = (config.photo && config.photo.file) || 'profile/avatar.jpg';
+  const pImg = LOGO_CACHE.get(pFile);
+  if (pImg) {
+    parts.push(`<defs><clipPath id="avatarClip"><rect x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" rx="18"/></clipPath></defs>`);
+    parts.push(`<image x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" preserveAspectRatio="xMidYMid slice" href="${pImg.uri}" clip-path="url(#avatarClip)"/>`);
+    parts.push(`<rect x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" rx="18" fill="none" stroke="${t.border}" stroke-width="2"/>`);
+  } else {
+    const pPitch = 9;
+    const pCell = 8;
+    const altCells = [];
+    for (let r = 0; r < 40; r++) {
+      for (let c = 0; c < 40; c++) {
+        const i = r * 40 + c;
+        const a = photoA[i];
+        const b = (photoB || photoA)[i];
+        const fa = a < 0 ? t.empty : t.face[a];
+        const fb = b < 0 ? t.empty : t.face[b];
+        const x = px0 + c * pPitch;
+        const y = py0 + r * pPitch;
+        parts.push(`<rect x="${x}" y="${y}" width="${pCell}" height="${pCell}" rx="1.6" fill="${fa}" class="p ${dc((c + r) * 5)}"/>`);
+        if (a !== b) altCells.push(`<rect x="${x}" y="${y}" width="${pCell}" height="${pCell}" rx="1.6" fill="${fb}"/>`);
+      }
     }
+    if (altCells.length) parts.push(`<g class="photoalt">${altCells.join('')}</g>`);
   }
-  if (altCells.length) parts.push(`<g class="photoalt">${altCells.join('')}</g>`);
 
   // name in a 5x7 pixel font: first word 2s, then the second word, on a 4s loop
   const nameWords = String(config.header.name || 'ME')
@@ -1793,6 +1802,7 @@ async function loadPhotoGridFromFile(filePath) {
 
 const photo = await loadPhotoGridFromFile((config.photo && config.photo.file) || 'profile/avatar.jpg');
 const photoAlt = await loadPhotoGridFromFile((config.photo && (config.photo.altFile || config.photo.file2)) || (config.photo && config.photo.file) || 'profile/avatar.jpg');
+await preloadLogo((config.photo && config.photo.file) || 'profile/avatar.jpg');
 await rm(path.join(HERE, 'cards'), { recursive: true, force: true });
 
 const stackGroups = Array.isArray(config.stack) ? { stack: config.stack } : (config.stack || {});
