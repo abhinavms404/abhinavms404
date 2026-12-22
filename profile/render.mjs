@@ -1070,9 +1070,9 @@ function buildExpertise(t) {
   if (!groups.length) return { w: W, h: 120, body: frame(W, 120, t) };
   const lineX = 56;
   const firstY = 102;
-  const lineH = 20;
-  const blockGap = 18;
-  const maxChars = 118; // approx for 13.5px mono-ish width in this card
+  const lineH = 23;
+  const blockGap = 20;
+  const maxChars = 104; // approx for 15.5px text width in this card
   const wrap = (items) => {
     const out = [];
     let cur = '';
@@ -1107,15 +1107,15 @@ function buildExpertise(t) {
     } else {
       parts.push(`<rect x="${N(lineX - 7.5)}" y="${N(y - 14)}" width="15" height="15" rx="3.5" fill="${c}" class="p ${dc(delay)}"/>`);
     }
-    parts.push(T(84, y, `${g.id}`, 15, c, { mono: true, weight: 700, cls: `f ${dc(delay + 80)}` }));
+    parts.push(T(84, y, `${g.id}`, 16, c, { mono: true, weight: 700, cls: `f ${dc(delay + 80)}` }));
     const label = `session: ${g.label.toLowerCase()}`;
-    parts.push(T(130, y, label, 17.5, t.text, { weight: 700, cls: `f ${dc(delay + 120)}` }));
+    parts.push(T(130, y, label, 19, t.text, { weight: 700, cls: `f ${dc(delay + 120)}` }));
     const status = 'active';
-    const statusX = 130 + tw(label, 17.5) + 18;
-    parts.push(T(statusX, y, `[${status}]`, 13.5, c, { mono: true, cls: `f ${dc(delay + 160)}`, opacity: '.85' }));
+    const statusX = 130 + tw(label, 19) + 18;
+    parts.push(T(statusX, y, `[${status}]`, 14, c, { mono: true, cls: `f ${dc(delay + 160)}`, opacity: '.85' }));
     const lines = wrapped[i];
     lines.forEach((ln, li) => {
-      parts.push(T(130, y + 24 + li * lineH, ln, 13.5, t.muted, { cls: `f ${dc(delay + 200 + li * 40)}` }));
+      parts.push(T(130, y + 26 + li * lineH, ln, 15.5, t.muted, { cls: `f ${dc(delay + 200 + li * 40)}` }));
     });
   });
   return { w: W, h: H, body: parts.join('') };
