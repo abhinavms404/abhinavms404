@@ -389,7 +389,8 @@
       ],
       "meta": "capture the flag",
       "metaColor": "#39C5CF",
-      "bg": "profile/research/ctf.jpg"
+      "bg": "profile/research/ctf.jpg",
+      "url": "https://github.com/abhinavms404"
     },
     {
       "name": "Malware Research & Analysis",
@@ -401,7 +402,8 @@
       ],
       "meta": "defensive",
       "metaColor": "#3FB950",
-      "bg": "profile/research/malware.jpg"
+      "bg": "profile/research/malware.jpg",
+      "url": "https://github.com/abhinavms404"
     },
     {
       "name": "Android Security Research",
@@ -413,7 +415,8 @@
       ],
       "meta": "mobile",
       "metaColor": "#A371F7",
-      "bg": "profile/research/android.jpg"
+      "bg": "profile/research/android.jpg",
+      "url": "https://github.com/abhinavms404"
     },
     {
       "name": "Network & Active Directory Security",
@@ -425,7 +428,8 @@
       ],
       "meta": "offensive",
       "metaColor": "#F85149",
-      "bg": "profile/research/network.jpg"
+      "bg": "profile/research/network.jpg",
+      "url": "https://github.com/abhinavms404"
     },
     {
       "name": "Security Automation & Development",
@@ -437,7 +441,8 @@
       ],
       "meta": "engineering",
       "metaColor": "#58A6FF",
-      "bg": "profile/research/automation.jpg"
+      "bg": "profile/research/automation.jpg",
+      "url": "https://github.com/abhinavms404"
     },
     {
       "name": "System Administration & Troubleshooting",
@@ -449,7 +454,8 @@
       ],
       "meta": "sysadmin",
       "metaColor": "#D29922",
-      "bg": "profile/research/sysadmin.jpg"
+      "bg": "profile/research/sysadmin.jpg",
+      "url": "https://github.com/abhinavms404"
     }
   ],
   "expertise": [

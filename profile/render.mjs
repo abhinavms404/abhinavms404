@@ -1252,9 +1252,11 @@ function buildProject(t, project, index) {
     parts.push(`<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" fill="url(#${uid}g)"/>`);
   }
   parts.push(T(30, 48, project.name, 23, t.text, { weight: 700, cls: `f ${dc(80)}` }));
-  parts.push(
-    `<path d="M596 44 L614 26 M600 26 H614 V40" fill="none" stroke="${t.muted}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="o ${dc(140)}"/>`
-  );
+  if (project.url) {
+    parts.push(
+      `<path d="M596 44 L614 26 M600 26 H614 V40" fill="none" stroke="${t.muted}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="o ${dc(140)}"/>`
+    );
+  }
   const lines = wrapText(project.description || '', 570, 16.5, 2);
   lines.forEach((line, i) => {
     parts.push(T(30, 82 + i * 24, line, 16.5, t.muted, { cls: `f ${dc(140 + i * 60)}` }));
