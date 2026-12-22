@@ -570,11 +570,17 @@ function buildHeader(t, themeName, photoA, photoB) {
   const px0 = 36;
   const py0 = 30;
   const pSize = 360;
-  const pFile = (config.photo && config.photo.file) || 'profile/avatar.jpg';
-  const pImg = LOGO_CACHE.get(pFile);
-  if (pImg) {
+  const pFiles = (config.photo && Array.isArray(config.photo.files) && config.photo.files.length)
+    ? config.photo.files
+    : [(config.photo && config.photo.file) || 'profile/avatar.jpg'];
+  const pImgs = pFiles.map((f) => LOGO_CACHE.get(f)).filter(Boolean);
+  if (pImgs.length) {
     parts.push(`<defs><clipPath id="avatarClip"><rect x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" rx="18"/></clipPath><linearGradient id="glassG" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/><stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.05"/><stop offset="100%" stop-color="var(--ac)" stop-opacity="0.05"/></linearGradient><linearGradient id="glassEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.50"/><stop offset="100%" stop-color="var(--ac)" stop-opacity="0.22"/></linearGradient></defs>`);
-    parts.push(`<image x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" preserveAspectRatio="xMidYMid slice" href="${pImg.uri}" clip-path="url(#avatarClip)"/>`);
+    pImgs.forEach((img, i) => {
+      const cls = i === 0 ? 'photoA' : `photoB photoB${i}`;
+      const op = i === 0 ? '' : ' opacity="0"';
+      parts.push(`<image class="${cls}"${op} x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" preserveAspectRatio="xMidYMid slice" href="${img.uri}" clip-path="url(#avatarClip)"/>`);
+    });
     parts.push(`<rect x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" rx="18" fill="url(#glassG)" clip-path="url(#avatarClip)"/>`);
     parts.push(`<rect x="${px0+1}" y="${py0+1}" width="${pSize-2}" height="${pSize-2}" rx="17" fill="none" stroke="url(#glassEdge)" stroke-width="1.2" clip-path="url(#avatarClip)"/>`);
     parts.push(`<ellipse cx="${px0 + pSize*0.28}" cy="${py0 + 34}" rx="${pSize*0.22}" ry="22" fill="#FFFFFF" opacity="0.10" clip-path="url(#avatarClip)"/>`);
@@ -681,7 +687,20 @@ function buildHeader(t, themeName, photoA, photoB) {
     `<stop offset="0.5" stop-color="${t.sheen}" stop-opacity="0.55"/>` +
     `<stop offset="1" stop-color="${t.sheen}" stop-opacity="0"/>` +
     '</linearGradient>';
-  const extraCss = `@keyframes nsA{0%{opacity:1}50%,100%{opacity:0}}@keyframes nsB{0%{opacity:0}50%,100%{opacity:1}}.nameA{animation:nsA 8s steps(1,end) infinite both}.nameB{animation:nsB 8s steps(1,end) infinite both}` + `@keyframes sweep{0%,19%{transform:translateX(0);opacity:0}24%{opacity:.8}40%{transform:translateX(${N(nameW + 180)}px);opacity:0}100%{transform:translateX(${N(nameW + 180)}px);opacity:0}}.sweep{animation:sweep ${CYCLE}s linear infinite both}` + `@keyframes photoswap{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}.photoalt{animation:photoswap ${CYCLE}s ease-in-out infinite both}`;
+  const photoCount = ((config.photo && Array.isArray(config.photo.files) && config.photo.files.length) ? config.photo.files : [(config.photo && config.photo.file) || 'profile/avatar.jpg']).length;
+  const stepPct = 100 / photoCount;
+  const fade = Math.min(6, stepPct * 0.18);
+  let photoCss = '';
+  for (let i = 0; i < photoCount; i++) {
+    const start = i * stepPct;
+    const end = (i + 1) * stepPct;
+    const a = start === 0 ? `0%,${(end - fade).toFixed(3)}%{opacity:1}` : `${(start).toFixed(3)}%{opacity:1}${(end - fade).toFixed(3)}%{opacity:1}`;
+    const b = `${(end).toFixed(3)}%,100%{opacity:0}`;
+    const name = i === 0 ? 'photoA' : `photoB${i}`;
+    const sel = i === 0 ? '.photoA' : `.photoB${i}`;
+    photoCss += `@keyframes ${name}{${start===0?`0%,${(end-fade).toFixed(3)}%{opacity:1}${(end).toFixed(3)}%,${(100-fade).toFixed(3)}%{opacity:0}100%{opacity:1}`:`0%,${(start-fade).toFixed(3)}%{opacity:0}${(start).toFixed(3)}%,${(end-fade).toFixed(3)}%{opacity:1}${(end).toFixed(3)}%,100%{opacity:0}`}}${sel}{animation:${name} ${photoCount * 3}s ease-in-out infinite both}`;
+  }
+  const extraCss = `@keyframes nsA{0%{opacity:1}50%,100%{opacity:0}}@keyframes nsB{0%{opacity:0}50%,100%{opacity:1}}.nameA{animation:nsA 8s steps(1,end) infinite both}.nameB{animation:nsB 8s steps(1,end) infinite both}` + `@keyframes sweep{0%,19%{transform:translateX(0);opacity:0}24%{opacity:.8}40%{transform:translateX(${N(nameW + 180)}px);opacity:0}100%{transform:translateX(${N(nameW + 180)}px);opacity:0}}.sweep{animation:sweep ${CYCLE}s linear infinite both}` + photoCss;
   return { w: W, h: H, body: parts.join(''), defs, extraCss };
 }
 
@@ -1803,9 +1822,12 @@ async function loadPhotoGridFromFile(filePath) {
 /* run                                                                 */
 /* ------------------------------------------------------------------ */
 
-const photo = await loadPhotoGridFromFile((config.photo && config.photo.file) || 'profile/avatar.jpg');
-const photoAlt = await loadPhotoGridFromFile((config.photo && (config.photo.altFile || config.photo.file2)) || (config.photo && config.photo.file) || 'profile/avatar.jpg');
-await preloadLogo((config.photo && config.photo.file) || 'profile/avatar.jpg');
+const photoFiles = (config.photo && Array.isArray(config.photo.files) && config.photo.files.length)
+  ? config.photo.files
+  : [(config.photo && config.photo.file) || 'profile/avatar.jpg'];
+const photo = await loadPhotoGridFromFile(photoFiles[0]);
+const photoAlt = await loadPhotoGridFromFile(photoFiles[1] || photoFiles[0]);
+for (const f of photoFiles) await preloadLogo(f);
 await rm(path.join(HERE, 'cards'), { recursive: true, force: true });
 
 const stackGroups = Array.isArray(config.stack) ? { stack: config.stack } : (config.stack || {});

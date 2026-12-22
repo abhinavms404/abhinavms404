@@ -361,7 +361,7 @@
     }
   ],
   "photo": {
-    "file": "profile/avatar.png",
+    "file": "profile/avatar-1.png",
     "zoom": 1.08,
     "x": 0.465,
     "y": 0.52,
@@ -374,7 +374,13 @@
     "backgroundTolerance": 38,
     "lowPercentile": 2,
     "highPercentile": 98,
-    "gamma": 0.85
+    "gamma": 0.85,
+    "files": [
+      "profile/avatar-1.png",
+      "profile/avatar-2.png",
+      "profile/avatar-3.png",
+      "profile/avatar-4.png"
+    ]
   },
   "cycleSeconds": 12,
   "paletteCycleSeconds": 36,
