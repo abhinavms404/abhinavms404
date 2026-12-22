@@ -1,13 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="510" viewBox="0 0 1280 510">
-<defs><style><![CDATA[
-text{font-family:Georgia,'Times New Roman','DejaVu Serif',serif}
-@keyframes showA{0%,2%{opacity:0}6%,48%{opacity:1}52%,100%{opacity:0}}
-@keyframes showB{0%,52%{opacity:0}56%,98%{opacity:1}100%{opacity:0}}
-.a{animation:showA 10s ease-in-out infinite}
-.b{animation:showB 10s ease-in-out infinite}
-]]></style></defs>
+<defs><style><![CDATA[text{font-family:Georgia,'Times New Roman','DejaVu Serif',serif}]]></style></defs>
 <rect x="1" y="1" width="1278" height="508" rx="18" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
-<g class="a">
 <text x="44" y="52" font-size="30" fill="#c9d1d9">𝕀'𝕞 𝔸𝕓𝕙𝕚𝕟𝕒𝕧 𝕄 𝕊, 𝕒 𝔺𝕪𝕓𝕖𝕣𝕤𝕖𝕔𝕦𝕣𝕚𝕥𝕪 𝕉𝕖𝕤𝕖𝕒𝕣𝕔𝕙𝕖𝕣 𝕨𝕚𝕥𝕙 𝕒 𝔹𝔺𝔸 𝕒𝕟𝕕</text>
 <text x="44" y="96" font-size="30" fill="#c9d1d9">𝔸𝔻𝕀𝕊 𝕓𝕒𝕔𝕜𝕘𝕣𝕠𝕦𝕟𝕕, 𝕖𝕩𝕡𝕖𝕣𝕚𝕖𝕟𝕔𝕖𝕕 𝕚𝕟 𝕔𝕪𝕓𝕖𝕣𝕤𝕖𝕔𝕦𝕣𝕚𝕥𝕪 𝕣𝕖𝕤𝕖𝕒𝕣𝕔𝕙,</text>
 <text x="44" y="140" font-size="30" fill="#c9d1d9">𝕡𝕖𝕟𝕖𝕥𝕣𝕒𝕥𝕚𝕠𝕟 𝕥𝕖𝕤𝕥𝕚𝕟𝕘, 𝕣𝕖𝕧𝕖𝕣𝕤𝕖 𝕖𝕟𝕘𝕚𝕟𝕖𝕖𝕣𝕚𝕟𝕘, 𝕒𝕟𝕕 𝕤𝕪𝕤𝕥𝕖𝕞</text>
@@ -18,17 +11,4 @@ text{font-family:Georgia,'Times New Roman','DejaVu Serif',serif}
 <text x="44" y="360" font-size="30" fill="#c9d1d9">𝕠𝕗𝕗𝕖𝕟𝕤𝕚𝕧𝕖 𝕤𝕖𝕔𝕦𝕣𝕚𝕥𝕪, 𝕟𝕖𝕥𝕨𝕠𝕣𝕜 𝕒𝕟𝕕 𝔸𝕟𝕕𝕣𝕠𝕚𝕕 𝕤𝕖𝕔𝕦𝕣𝕚𝕥𝕪, 𝕞𝕒𝕝𝕨𝕒𝕣𝕖</text>
 <text x="44" y="404" font-size="30" fill="#c9d1d9">𝕒𝕟𝕒𝕝𝕪𝕤𝕚𝕤, 𝕆𝕊𝕀𝕅𝕋, 𝕕𝕚𝕘𝕚𝕥𝕒𝕝 𝕗𝕠𝕣𝕖𝕟𝕤𝕚𝕔𝕤, 𝕒𝕦𝕥𝕠𝕞𝕒𝕥𝕚𝕠𝕟, 𝕒𝕟𝕕 𝕤𝕪𝕤𝕥𝕖𝕞</text>
 <text x="44" y="448" font-size="30" fill="#c9d1d9">𝕥𝕣𝕠𝕦𝕓𝕝𝕖𝕤𝕙𝕠𝕠𝕥𝕚𝕟𝕘.</text>
-</g>
-<g class="b">
-<text x="44" y="52" font-size="30" fill="#c9d1d9">𝐼'𝓂 𝒜𝒷𝒽𝒾𝓃𝒶𝓋 𝑀 𝒮, 𝒶 𝒞𝓎𝒷ℯ𝓇𝓈ℯ𝒸𝓊𝓇𝒾𝓉𝓎 𝑅ℯ𝓈ℯ𝒶𝓇𝒸𝒽ℯ𝓇 𝓌𝒾𝓉𝒽 𝒶 𝐵𝒞𝒜 𝒶𝓃𝒹</text>
-<text x="44" y="96" font-size="30" fill="#c9d1d9">𝒜𝒟𝐼𝒮 𝒷𝒶𝒸𝓀ℊ𝓇ℴ𝓊𝓃𝒹, ℯ𝓍𝓅ℯ𝓇𝒾ℯ𝓃𝒸ℯ𝒹 𝒾𝓃 𝒸𝓎𝒷ℯ𝓇𝓈ℯ𝒸𝓊𝓇𝒾𝓉𝓎 𝓇ℯ𝓈ℯ𝒶𝓇𝒸𝒽,</text>
-<text x="44" y="140" font-size="30" fill="#c9d1d9">𝓅ℯ𝓃ℯ𝓉𝓇𝒶𝓉𝒾ℴ𝓃 𝓉ℯ𝓈𝓉𝒾𝓃ℊ, 𝓇ℯ𝓋ℯ𝓇𝓈ℯ ℯ𝓃ℊ𝒾𝓃ℯℯ𝓇𝒾𝓃ℊ, 𝒶𝓃𝒹 𝓈𝓎𝓈𝓉ℯ𝓂</text>
-<text x="44" y="184" font-size="30" fill="#c9d1d9">𝒶𝒹𝓂𝒾𝓃𝒾𝓈𝓉𝓇𝒶𝓉𝒾ℴ𝓃. 𝒜𝓈 𝒶𝓃 𝑅&amp;𝒟 𝒯ℯ𝒶𝓂 𝑀ℯ𝓂𝒷ℯ𝓇 𝒶𝓃𝒹 𝒞𝓎𝒷ℯ𝓇𝓈ℯ𝒸𝓊𝓇𝒾𝓉𝓎</text>
-<text x="44" y="228" font-size="30" fill="#c9d1d9">𝑅ℯ𝓈ℯ𝒶𝓇𝒸𝒽ℯ𝓇 / 𝒯𝓇𝒶𝒾𝓃ℯ𝓇 𝒶𝓉 𝒪𝒻𝒻ℯ𝓃𝓈ℴ 𝐻𝒶𝒸𝓀ℯ𝓇𝓈 𝒜𝒸𝒶𝒹ℯ𝓂𝓎, 𝐼 𝒸ℴ𝓃𝓉𝓇𝒾𝒷𝓊𝓉ℯ𝒹</text>
-<text x="44" y="272" font-size="30" fill="#c9d1d9">𝓉ℴ 𝓈ℯ𝒸𝓊𝓇𝒾𝓉𝓎 𝓇ℯ𝓈ℯ𝒶𝓇𝒸𝒽, 𝒞𝒯𝐹 𝒹ℯ𝓋ℯ𝓁ℴ𝓅𝓂ℯ𝓃𝓉, 𝓉ℯ𝒸𝒽𝓃𝒾𝒸𝒶𝓁 𝓅𝓇ℴ𝒿ℯ𝒸𝓉𝓈, 𝒶𝓃𝒹</text>
-<text x="44" y="316" font-size="30" fill="#c9d1d9">𝒽𝒶𝓃𝒹𝓈-ℴ𝓃 𝒸𝓎𝒷ℯ𝓇𝓈ℯ𝒸𝓊𝓇𝒾𝓉𝓎 𝓉𝓇𝒶𝒾𝓃𝒾𝓃ℊ. 𝑀𝓎 𝒾𝓃𝓉ℯ𝓇ℯ𝓈𝓉𝓈 𝒾𝓃𝒸𝓁𝓊𝒹ℯ</text>
-<text x="44" y="360" font-size="30" fill="#c9d1d9">ℴ𝒻𝒻ℯ𝓃𝓈𝒾𝓋ℯ 𝓈ℯ𝒸𝓊𝓇𝒾𝓉𝓎, 𝓃ℯ𝓉𝓌ℴ𝓇𝓀 𝒶𝓃𝒹 𝒜𝓃𝒹𝓇ℴ𝒾𝒹 𝓈ℯ𝒸𝓊𝓇𝒾𝓉𝓎, 𝓂𝒶𝓁𝓌𝒶𝓇ℯ</text>
-<text x="44" y="404" font-size="30" fill="#c9d1d9">𝒶𝓃𝒶𝓁𝓎𝓈𝒾𝓈, 𝒪𝒮𝐼𝒩𝒯, 𝒹𝒾ℊ𝒾𝓉𝒶𝓁 𝒻ℴ𝓇ℯ𝓃𝓈𝒾𝒸𝓈, 𝒶𝓊𝓉ℴ𝓂𝒶𝓉𝒾ℴ𝓃, 𝒶𝓃𝒹 𝓈𝓎𝓈𝓉ℯ𝓂</text>
-<text x="44" y="448" font-size="30" fill="#c9d1d9">𝓉𝓇ℴ𝓊𝒷𝓁ℯ𝓈𝒽ℴℴ𝓉𝒾𝓃ℊ.</text>
-</g>
 </svg>
