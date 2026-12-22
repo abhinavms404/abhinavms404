@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="252" viewBox="0 0 1280 252">
+<defs><style><![CDATA[
+text{font-family:Georgia,'Times New Roman','DejaVu Serif',serif}
+.bg{fill:var(--bg)}
+
+@keyframes s0{0%,0.0000%{opacity:0;transform:translateY(6px)}1.5000%{opacity:1;transform:translateY(0)}23.5000%{opacity:1;transform:translateY(0)}26.5000%,100%{opacity:0;transform:translateY(-6px)}}
+.s0{opacity:0;animation:s0 16.00s ease-in-out infinite}
+@keyframes s1{0%,23.5000%{opacity:0;transform:translateY(6px)}26.5000%{opacity:1;transform:translateY(0)}48.5000%{opacity:1;transform:translateY(0)}51.5000%,100%{opacity:0;transform:translateY(-6px)}}
+.s1{opacity:0;animation:s1 16.00s ease-in-out infinite}
+@keyframes s2{0%,48.5000%{opacity:0;transform:translateY(6px)}51.5000%{opacity:1;transform:translateY(0)}73.5000%{opacity:1;transform:translateY(0)}76.5000%,100%{opacity:0;transform:translateY(-6px)}}
+.s2{opacity:0;animation:s2 16.00s ease-in-out infinite}
+@keyframes s3{0%,73.5000%{opacity:0;transform:translateY(6px)}76.5000%{opacity:1;transform:translateY(0)}98.5000%{opacity:1;transform:translateY(0)}100.0000%,100%{opacity:0;transform:translateY(-6px)}}
+.s3{opacity:0;animation:s3 16.00s ease-in-out infinite}]]></style></defs>
+<rect x="1" y="1" width="1278" height="250" rx="18" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<rect x="24" y="14" width="8" height="8" rx="2" fill="#58a6ff"/>
+<text x="42" y="22" font-size="14" fill="#d0d7de" font-family="ui-monospace,Menlo,monospace">about.txt</text>
+
+<g class="s0">
+<text x="44" y="58" font-size="20" fill="#24292f">𝕀'𝕞 𝔸𝔹ℍ𝕀ℕ𝔸𝕍 𝕄 𝕊, 𝕒 ℂ𝕪𝕓𝕖𝕣𝕤𝕖𝕔𝕦𝕣𝕚𝕥𝕪 ℝ𝕖𝕤𝕖𝕒𝕣𝕔𝕙𝕖𝕣 𝕨𝕚𝕥𝕙 𝕒 𝔹𝕒𝕔𝕙𝕖𝕝𝕠𝕣 𝕠𝕗 ℂ𝕠𝕞𝕡𝕦𝕥𝕖𝕣 𝔸𝕡𝕡𝕝𝕚𝕔𝕒𝕥𝕚𝕠𝕟𝕤</text>
+<text x="44" y="88" font-size="20" fill="#24292f">(𝔹ℂ𝔸) 𝕓𝕒𝕔𝕜𝕘𝕣𝕠𝕦𝕟𝕕, 𝕒𝕟 𝔸𝕕𝕧𝕒𝕟𝕔𝕖𝕕 𝔻𝕚𝕡𝕝𝕠𝕞𝕒 𝕚𝕟 𝕀𝕟𝕗𝕠𝕣𝕞𝕒𝕥𝕚𝕠𝕟 𝕊𝕖𝕔𝕦𝕣𝕚𝕥𝕪 (𝔸𝔻𝕀𝕊), 𝕒𝕟𝕕 𝕡𝕣𝕒𝕔𝕥𝕚𝕔𝕒𝕝</text>
+<text x="44" y="118" font-size="20" fill="#24292f">𝕖𝕩𝕡𝕖𝕣𝕚𝕖𝕟𝕔𝕖 𝕚𝕟 𝕔𝕪𝕓𝕖𝕣𝕤𝕖𝕔𝕦𝕣𝕚𝕥𝕪 𝕣𝕖𝕤𝕖𝕒𝕣𝕔𝕙, 𝕡𝕖𝕟𝕖𝕥𝕣𝕒𝕥𝕚𝕠𝕟 𝕥𝕖𝕤𝕥𝕚𝕟𝕘, 𝕣𝕖𝕧𝕖𝕣𝕤𝕖 𝕖𝕟𝕘𝕚𝕟𝕖𝕖𝕣𝕚𝕟𝕘, 𝕤𝕪𝕤𝕥𝕖𝕞</text>
+<text x="44" y="148" font-size="20" fill="#24292f">𝕒𝕕𝕞𝕚𝕟𝕚𝕤𝕥𝕣𝕒𝕥𝕚𝕠𝕟, 𝕒𝕟𝕕 𝕥𝕖𝕔𝕙𝕟𝕚𝕔𝕒𝕝 𝕥𝕣𝕠𝕦𝕓𝕝𝕖𝕤𝕙𝕠𝕠𝕥𝕚𝕟𝕘.</text>
+</g>
+<g class="s1">
+<text x="44" y="58" font-size="20" fill="#24292f">𝐼 𝓌𝒶𝓈 𝓅𝒶𝓇𝓉 𝑜𝒻 𝓉𝒽𝑒 𝑅𝑒𝓈𝑒𝒶𝓇𝒸𝒽 &amp; 𝒟𝑒𝓋𝑒𝓁𝑜𝓅𝓂𝑒𝓃𝓉 (𝑅&amp;𝒟) 𝒯𝑒𝒶𝓂 𝒶𝓉 𝒪𝒻𝒻𝑒𝓃𝓈𝑜 𝐻𝒶𝒸𝓀𝑒𝓇𝓈 𝒜𝒸𝒶𝒹𝑒𝓂𝓎, 𝓌𝒽𝑒𝓇𝑒</text>
+<text x="44" y="88" font-size="20" fill="#24292f">𝐼 𝒸𝑜𝓃𝓉𝓇𝒾𝒷𝓊𝓉𝑒𝒹 𝓉𝑜 𝒸𝓎𝒷𝑒𝓇𝓈𝑒𝒸𝓊𝓇𝒾𝓉𝓎 𝓇𝑒𝓈𝑒𝒶𝓇𝒸𝒽, 𝓈𝑒𝒸𝓊𝓇𝒾𝓉𝓎 𝓁𝒶𝒷𝓈, 𝒞𝒯𝐹 𝒸𝒽𝒶𝓁𝓁𝑒𝓃𝑔𝑒 𝒹𝑒𝓋𝑒𝓁𝑜𝓅𝓂𝑒𝓃𝓉,</text>
+<text x="44" y="118" font-size="20" fill="#24292f">𝓉𝑒𝒸𝒽𝓃𝒾𝒸𝒶𝓁 𝓅𝓇𝑜𝒿𝑒𝒸𝓉𝓈, 𝒶𝓃𝒹 𝑒𝓍𝓅𝑒𝓇𝒾𝓂𝑒𝓃𝓉𝒶𝓁 𝓈𝑒𝒸𝓊𝓇𝒾𝓉𝓎 𝓈𝑜𝓁𝓊𝓉𝒾𝑜𝓃𝓈.</text>
+</g>
+<g class="s2">
+<text x="44" y="58" font-size="20" fill="#24292f">𝕀 𝕒𝕝𝕤𝕠 𝕨𝕠𝕣𝕜𝕖𝕕 𝕒𝕤 𝕒 ℂ𝕪𝕓𝕖𝕣𝕤𝕖𝕔𝕦𝕣𝕚𝕥𝕪 ℝ𝕖𝕤𝕖𝕒𝕣𝕔𝕙𝕖𝕣 / 𝕋𝕣𝕒𝕚𝕟𝕖𝕣 𝕒𝕥 𝕆𝕗𝕗𝕖𝕟𝕤𝕠 ℍ𝕒𝕔𝕜𝕖𝕣𝕤 𝔸𝕔𝕒𝕕𝕖𝕞𝕪,</text>
+<text x="44" y="88" font-size="20" fill="#24292f">𝕔𝕠𝕟𝕕𝕦𝕔𝕥𝕚𝕟𝕘 𝕥𝕖𝕔𝕙𝕟𝕚𝕔𝕒𝕝 𝕤𝕖𝕤𝕤𝕚𝕠𝕟𝕤, 𝕞𝕖𝕟𝕥𝕠𝕣𝕚𝕟𝕘 𝕤𝕥𝕦𝕕𝕖𝕟𝕥𝕤, 𝕒𝕟𝕕 𝕕𝕖𝕝𝕚𝕧𝕖𝕣𝕚𝕟𝕘 𝕡𝕣𝕒𝕔𝕥𝕚𝕔𝕒𝕝</text>
+<text x="44" y="118" font-size="20" fill="#24292f">𝕔𝕪𝕓𝕖𝕣𝕤𝕖𝕔𝕦𝕣𝕚𝕥𝕪 𝕥𝕣𝕒𝕚𝕟𝕚𝕟𝕘.</text>
+</g>
+<g class="s3">
+<text x="44" y="58" font-size="20" fill="#24292f">𝑀𝓎 𝒾𝓃𝓉𝑒𝓇𝑒𝓈𝓉𝓈 𝓈𝓅𝒶𝓃 𝑜𝒻𝒻𝑒𝓃𝓈𝒾𝓋𝑒 𝓈𝑒𝒸𝓊𝓇𝒾𝓉𝓎, 𝓃𝑒𝓉𝓌𝑜𝓇𝓀 𝓈𝑒𝒸𝓊𝓇𝒾𝓉𝓎, 𝒜𝒸𝓉𝒾𝓋𝑒 𝒟𝒾𝓇𝑒𝒸𝓉𝑜𝓇𝓎, 𝒜𝓃𝒹𝓇𝑜𝒾𝒹</text>
+<text x="44" y="88" font-size="20" fill="#24292f">𝓈𝑒𝒸𝓊𝓇𝒾𝓉𝓎, 𝓂𝒶𝓁𝓌𝒶𝓇𝑒 𝒶𝓃𝒶𝓁𝓎𝓈𝒾𝓈, 𝒹𝒾𝑔𝒾𝓉𝒶𝓁 𝒻𝑜𝓇𝑒𝓃𝓈𝒾𝒸𝓈, 𝒪𝒮𝐼𝒩𝒯, 𝓈𝑒𝒸𝓊𝓇𝒾𝓉𝓎 𝒶𝓊𝓉𝑜𝓂𝒶𝓉𝒾𝑜𝓃, 𝓈𝓎𝓈𝓉𝑒𝓂</text>
+<text x="44" y="118" font-size="20" fill="#24292f">𝒶𝒹𝓂𝒾𝓃𝒾𝓈𝓉𝓇𝒶𝓉𝒾𝑜𝓃, 𝑜𝓅𝑒𝓇𝒶𝓉𝒾𝓃𝑔 𝓈𝓎𝓈𝓉𝑒𝓂 𝓉𝓇𝑜𝓊𝒷𝓁𝑒𝓈𝒽𝑜𝑜𝓉𝒾𝓃𝑔, 𝓈𝑜𝒻𝓉𝓌𝒶𝓇𝑒 𝒾𝓃𝓈𝓉𝒶𝓁𝓁𝒶𝓉𝒾𝑜𝓃 𝒶𝓃𝒹</text>
+<text x="44" y="148" font-size="20" fill="#24292f">𝒸𝑜𝓃𝒻𝒾𝑔𝓊𝓇𝒶𝓉𝒾𝑜𝓃, 𝒶𝓅𝓅𝓁𝒾𝒸𝒶𝓉𝒾𝑜𝓃 𝓉𝓇𝑜𝓊𝒷𝓁𝑒𝓈𝒽𝑜𝑜𝓉𝒾𝓃𝑔, 𝒶𝓃𝒹 𝓉𝑒𝒸𝒽𝓃𝒾𝒸𝒶𝓁 𝓅𝓇𝑜𝒷𝓁𝑒𝓂-𝓈𝑜𝓁𝓋𝒾𝓃𝑔 𝒶𝒸𝓇𝑜𝓈𝓈</text>
+<text x="44" y="178" font-size="20" fill="#24292f">𝒹𝒾𝒻𝒻𝑒𝓇𝑒𝓃𝓉 𝒸𝑜𝓂𝓅𝓊𝓉𝒾𝓃𝑔 𝑒𝓃𝓋𝒾𝓇𝑜𝓃𝓂𝑒𝓃𝓉𝓈.</text>
+</g>
+</svg>
