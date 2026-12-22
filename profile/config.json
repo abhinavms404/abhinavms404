@@ -515,22 +515,35 @@
     },
     {
       "id": "05",
-      "label": "SYSTEM ADMINISTRATION & TROUBLESHOOTING",
+      "label": "SYSTEM ADMINISTRATION",
       "color": "#3FB950",
       "icon": "sys",
       "items": [
         "Linux Administration",
-        "Linux and Windows Troubleshooting",
         "Operating System Installation & Configuration",
         "Software Installation & Configuration",
-        "Application Error Diagnosis & Resolution",
-        "Package Management & Dependency Resolution",
-        "Bootloader Issues & System Recovery",
-        "Driver and Hardware Compatibility",
-        "Network & Connectivity Troubleshooting",
-        "Virtual Machine Setup & Troubleshooting",
+        "Package Management",
         "System Updates & Maintenance",
-        "Command-Line Diagnostics",
+        "Bootloader Management",
+        "Virtual Machine Setup & Configuration",
+        "Driver & Hardware Configuration",
+        "Command-Line Operations"
+      ]
+    },
+    {
+      "id": "06",
+      "label": "SYSTEM & SOFTWARE TROUBLESHOOTING",
+      "color": "#F0883E",
+      "icon": "troubleshoot",
+      "items": [
+        "Linux and Windows Troubleshooting",
+        "Application Error Diagnosis & Resolution",
+        "Package & Dependency Resolution",
+        "Bootloader Issues & System Recovery",
+        "Network & Connectivity Troubleshooting",
+        "Virtual Machine Troubleshooting",
+        "Driver & Hardware Compatibility Issues",
+        "System Diagnostics",
         "Technical Problem-Solving"
       ]
     }
