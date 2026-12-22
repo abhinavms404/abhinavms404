@@ -1323,7 +1323,8 @@ function buildSeparator(t) {
     `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#FF2D55" stop-opacity=".9"/><stop offset=".27" stop-color="#FF7A00" stop-opacity=".95"/><stop offset=".4" stop-color="#FFE600"/><stop offset=".52" stop-color="#FFFFFF"/><stop offset=".64" stop-color="#22FF88"/><stop offset=".76" stop-color="#00E5FF"/><stop offset=".9" stop-color="#C64BFF" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
     `<clipPath id="barclip"><rect x="${bx}" y="${by - 3.5}" width="${barW}" height="8.6" rx="4.3"/></clipPath>`;
   const extraCss =
-    `.splashrun{animation:splashrun 1.1s linear infinite both}`;
+    `@keyframes splashrun{0%{transform:translateX(-320px)}100%{transform:translateX(${barW + 320}px)}}` +
+    `.splashrun{animation:splashrun 0.55s linear infinite both}`;
   return { w: W, h: H, body: parts.join(''), defs, extraCss };
 }
 
