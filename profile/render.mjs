@@ -1004,7 +1004,7 @@ function buildStreak(t) {
 function buildProjectsHeading(t) {
   const W = 1280;
   const H = 92;
-  const parts = [frame(W, H, t), sectionHead(t, 'projects', "four things i've been building", 40, 52)];
+  const parts = [frame(W, H, t), sectionHead(t, 'projects', '', 40, 52)];
   return { w: W, h: H, body: parts.join('') };
 }
 
