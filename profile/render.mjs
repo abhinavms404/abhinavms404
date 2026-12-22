@@ -1541,7 +1541,7 @@ function buildReadme(forceTheme, base) {
   const links = (config.links || []).filter((l) => l.url);
   const rows = [];
   rows.push(row(img('header', `${h.fullName} \u2014 ${h.role}`, 100)));
-  rows.push(row(img('about', `About ${h.fullName}`, 100)));
+  rows.push(row(img('about', `About ${h.fullName} \u2014 recent work as a git log`, 100)));
   const stackGroups = Array.isArray(config.stack) ? { stack: config.stack } : (config.stack || {});
   for (const [group, list] of Object.entries(stackGroups)) {
     rows.push(row(img(`stack-${group}`, `${group[0].toUpperCase() + group.slice(1)} \u2014 ${(list || []).map((s) => s.name).join(', ')}`, 100)));
