@@ -581,6 +581,10 @@ function buildHeader(t, themeName, photoA, photoB) {
       const op = i === 0 ? '' : ' opacity="0"';
       parts.push(`<image class="${cls}"${op} x="${px0}" y="${py0}" width="${pSize}" height="${pSize}" preserveAspectRatio="xMidYMid slice" href="${img.uri}" clip-path="url(#avatarClip)"/>`);
     });
+    const pStar = 'M0 -7C.65 -2.3 2.3 -.65 7 0C2.3 .65 .65 2.3 0 7C-.65 2.3 -2.3 .65 -7 0C-2.3 -.65 -.65 -2.3 0 -7Z';
+    for (const [sx,sy,ss,sd] of [[18,56,2.8,120],[408,44,3.4,860],[20,382,2.6,1540],[404,388,3.2,2280]]) {
+      parts.push(`<g transform="translate(${sx},${sy}) scale(${N(ss/7)})"><path d="${pStar}" fill="${t.accent}" class="tw ${dc(sd)}"/></g>`);
+    }
   } else {
     const pPitch = 9;
     const pCell = 8;
